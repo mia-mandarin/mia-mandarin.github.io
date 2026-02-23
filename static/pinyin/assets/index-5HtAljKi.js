@@ -14469,8 +14469,7 @@ ${Ln.getHTML()}
         img { max-width: 100%; height: auto; }
         hr {
             border: none;
-            border-top: 2px dashed #cbd5e1;
-            margin: 20px 0;
+            margin: 0;
             page-break-after: always;
             break-after: page;
         }
