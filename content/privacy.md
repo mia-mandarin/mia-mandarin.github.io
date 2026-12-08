@@ -1,0 +1,80 @@
+---
+title: "Privacy Policy"
+description: "How Mia Zhao Mandarin collects, uses and protects your personal information."
+layout: "legal"
+lastmod: 2026-12-08
+---
+
+This policy explains what personal information Mia Zhao Mandarin ("we", "us") collects when you use miazhao.com, the student portal and the lesson booking system, and what we do with it. We are a small online Mandarin teaching business based in Canada.
+
+If you have any question about this policy or your information, email [mia@miazhao.com](mailto:mia@miazhao.com).
+
+## Information we collect
+
+**Account details.** Your email address, and your name and time zone if you provide them. An account is created the first time you sign in.
+
+**Sign-in information.** If you sign in with an emailed code, we store a hashed copy of the code until it is used or expires. If you sign in with Google, we receive your name, your email address and your Google account identifier. We do not receive your Google password. We never ask for access to your Google Calendar, Gmail, contacts or files, and we do not collect anything from them.
+
+**Lessons and bookings.** The lessons you book, reschedule or cancel, your lesson credits, recurring lesson times, and any notes or requests you send us.
+
+**Payments.** Payments are processed by Stripe. We receive a record of what you bought, the amount, the payment status and a Stripe customer reference. We never see or store your full card number.
+
+**Messages.** Emails you send us, and a log of the service emails we send you (for example sign-in codes, confirmations and reminders).
+
+**Technical data.** Our hosting provider processes your IP address and browser details in order to deliver the site and protect it from abuse.
+
+## How we use it
+
+- To sign you in and keep your account secure.
+- To schedule, confirm, reschedule and cancel lessons, and to send you confirmations and reminders.
+- To take payments, track your lesson credits and manage your monthly plan.
+- To reply to your questions and requests.
+- To keep records that tax and accounting rules require.
+
+We do not sell your personal information, we do not use it for advertising, and we do not run third-party advertising or analytics trackers on this site.
+
+## Cookies
+
+The student portal sets one essential cookie that keeps you signed in for up to 30 days, plus a short-lived cookie during Google sign-in. Your browser also keeps a pending booking choice in its own storage while you sign in or pay. We do not use advertising or tracking cookies.
+
+## Service providers we share it with
+
+We share information only with the providers that run the service for us, and only as far as each one needs:
+
+- **Cloudflare** hosts the booking system and its database.
+- **Stripe** processes payments and manages monthly plans.
+- **Google** provides Google sign-in and the Google Meet link for lessons. When you book, the lesson is added to the teacher's own calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
+- **Resend** delivers our service emails.
+- **GitHub Pages** hosts the public website, and the site loads fonts from Google Fonts.
+
+These providers may process information outside Canada, including in the United States. We may also disclose information when the law requires it.
+
+## Google user data
+
+The information we receive from Google sign-in (your name, email address and Google account identifier) is used only to create your account and sign you in. We do not use it for advertising, and we do not transfer it to anyone except the service providers listed above as needed to run the service, or when the law requires it.
+
+We do not request access to students' Google Calendars or collect any calendar data from students. The only calendar connected to the booking system is the teacher's own, so that lessons appear on it and booked times are not offered twice.
+
+Our use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements.
+
+## How long we keep it
+
+We keep your account, booking and credit records for as long as your account is open. Sign-in codes expire after 10 minutes and sessions after 30 days without use. Payment and tax records are kept for as long as the law requires, which is generally six years in Canada. When you ask us to delete your account, we delete or anonymize the rest.
+
+## Your choices and rights
+
+You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete your account, by emailing [mia@miazhao.com](mailto:mia@miazhao.com). We reply within 30 days. Depending on where you live, you may have further rights under local privacy law, including the right to complain to your privacy regulator.
+
+Service emails about your account and lessons are part of the service. We do not send marketing email without your consent.
+
+## Security
+
+Sign-in sessions and codes are stored in hashed form, calendar access tokens are encrypted, and all traffic uses HTTPS. No system is perfectly secure, so we will tell you promptly if a breach puts your information at real risk.
+
+## Children
+
+Students under 16 should have a parent or guardian create the account, make bookings and handle payments on their behalf.
+
+## Changes
+
+If we change this policy, we will update this page and the date at the top. For significant changes we will also email students with an active account.

@@ -1,0 +1,60 @@
+{{ define "styles" }}
+<style>
+    article h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 0.65rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .meta {
+        color: var(--ink-muted);
+        font-size: 0.88rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .content h2:first-of-type {
+        margin-top: 1rem;
+    }
+
+    .legal-footer {
+        margin-top: 3rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        color: var(--ink-muted);
+        font-size: 0.88rem;
+    }
+
+    .legal-footer a {
+        color: var(--ink-soft);
+    }
+</style>
+{{ end }}
+
+{{ define "main" }}
+    {{ partial "nav.html" . }}
+
+    <article>
+        <h1>{{ .Title }}</h1>
+
+        <div class="meta">Last updated {{ .Lastmod.Format "January 2, 2006" }}</div>
+
+        <div class="content">
+            {{ .Content }}
+        </div>
+
+        <div class="legal-footer">
+            <a href="{{ "/" | relURL }}">Home</a>
+            <a href="{{ "/privacy/" | relURL }}">Privacy Policy</a>
+            <a href="{{ "/terms/" | relURL }}">Terms of Service</a>
+        </div>
+    </article>
+{{ end }}

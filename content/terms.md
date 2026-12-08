@@ -1,0 +1,76 @@
+---
+title: "Terms of Service"
+description: "The terms that apply when you book and take lessons with Mia Zhao Mandarin."
+layout: "legal"
+lastmod: 2026-12-08
+---
+
+These terms apply when you use miazhao.com, the student portal and the lesson booking system, and when you take lessons with Mia Zhao Mandarin ("we", "us"). By creating an account, booking a lesson or making a purchase, you agree to them.
+
+Questions? Email [mia@miazhao.com](mailto:mia@miazhao.com).
+
+## The service
+
+We offer live online Mandarin lessons, taught one-on-one or in pairs by video call, together with study tools on this website. Lessons are for personal, non-commercial learning.
+
+## Your account
+
+You sign in with an emailed code or with Google. Please use an email address you control, keep access to it secure, and keep your details up to date. You are responsible for bookings and purchases made from your account. If you are under 16, a parent or guardian must manage the account and payments.
+
+## Booking lessons
+
+- Lessons are booked through the website or the student portal, at the times shown as available. A booking is confirmed when you receive a confirmation email.
+- The trial lesson is offered once per student.
+- Lessons start and end at the scheduled time. If you arrive late, the lesson still ends at its scheduled time.
+- If you have a monthly plan, you can set up recurring weekly lesson times.
+
+## Rescheduling and cancelling
+
+- You can reschedule or cancel a lesson yourself up to the notice period shown in your student portal, currently 24 hours before the start time. The lesson credit is returned to your account.
+- Inside the notice period, a cancellation or a missed lesson uses the lesson credit. If something unexpected happens, you can send an exception request from the portal, and we will consider it at our discretion.
+- If we need to cancel or move a lesson, we will tell you by email and return the credit so you can pick a new time.
+
+## Prices, payments and credits
+
+- Prices are shown in Canadian dollars at checkout, with any applicable taxes. Payments are processed by Stripe.
+- Lessons are sold as single lessons, lesson packs and monthly plans. Each purchase adds lesson credits to your account, and one credit books one lesson of the matching type.
+- Credits may have an expiry date. Where they do, it is shown when you buy and in your student portal. Expired credits cannot be used.
+- Credits are for the account holder and cannot be transferred, resold or exchanged for cash.
+
+## Monthly plans
+
+A monthly plan renews automatically each month and charges your payment method until you cancel. You can cancel or change a plan at any time from the billing page in your student portal. Cancelling stops future renewals, and the plan stays active until the end of the period you have paid for.
+
+## Refunds
+
+Refunds are not automatic and cannot be requested through the website or the student portal. To ask for one, email [mia@miazhao.com](mailto:mia@miazhao.com) from the address on your account and tell us which purchase it concerns and why.
+
+Every request is reviewed by a person and decided case by case, taking into account how many lessons have been taken and how long ago the purchase was made. We will reply by email with the decision, and an approved refund is returned to the original payment method.
+
+Completed lessons, lessons cancelled inside the notice period and monthly plan periods that have already started are generally not refunded. Nothing in these terms limits your rights under consumer protection law.
+
+## Conduct
+
+Please be respectful in lessons and in messages. Do not record a lesson without the teacher's agreement, and do not misuse the booking system, for example by holding times you do not intend to use or by trying to access another person's account. We may suspend or close an account that breaks these terms, and we will refund unused, unexpired credits if we close an account for any other reason.
+
+## Teaching materials
+
+Lesson materials, worksheets, videos and the study tools on this site belong to Mia Zhao or are used with permission. You may use them for your own study. Please do not republish, share publicly or sell them.
+
+## Availability and liability
+
+We work to keep the website and booking system available, but we cannot promise they will be free of interruptions or errors, and video calls depend on services and connections we do not control. If a lesson cannot take place because of a problem on our side, we will reschedule it or return the credit.
+
+We do not guarantee any particular learning result or exam outcome. To the extent the law allows, our total liability for any claim connected with the service is limited to the amount you paid us in the three months before the claim arose.
+
+## Privacy
+
+Our [Privacy Policy](/privacy/) explains how we handle your personal information.
+
+## Changes to these terms
+
+We may update these terms. We will change the date at the top of this page, and for significant changes we will email students with an active account. Changes do not affect lessons you have already paid for unless the law requires it.
+
+## Governing law
+
+These terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there. Any dispute will be handled by the courts of Ontario, unless consumer protection law where you live gives you the right to bring it elsewhere.
