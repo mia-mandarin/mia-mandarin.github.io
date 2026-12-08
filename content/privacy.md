@@ -43,7 +43,7 @@ We share information only with the providers that run the service for us, and on
 
 - **Cloudflare** hosts the booking system and its database.
 - **Stripe** processes payments and manages monthly plans.
-- **Google** provides Google sign-in and the Google Meet link for lessons. When you book, the lesson is added to the teacher's own calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
+- **Google** provides Google sign-in, and Google Calendar and Google Meet for scheduling lessons. When you book, the lesson is added to the teacher's own Google Calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
 - **Resend** delivers our service emails.
 - **GitHub Pages** hosts the public website, and the site loads fonts from Google Fonts.
 
@@ -53,7 +53,19 @@ These providers may process information outside Canada, including in the United 
 
 The information we receive from Google sign-in (your name, email address and Google account identifier) is used only to create your account and sign you in. We do not use it for advertising, and we do not transfer it to anyone except the service providers listed above as needed to run the service, or when the law requires it.
 
-We do not request access to students' Google Calendars or collect any calendar data from students. The only calendar connected to the booking system is the teacher's own, so that lessons appear on it and booked times are not offered twice.
+### Google Calendar
+
+The booking system connects to Google Calendar only for the teacher account that runs it. Students are never asked for calendar access, and we do not collect any calendar data from students.
+
+When the teacher connects a Google account, the system asks for permission to view calendars and to manage calendar events. It uses that access to:
+
+- **Read the list of calendars** on the connected account, so the teacher can choose which ones count as busy and which one receives lessons.
+- **Read busy and free times** on the chosen calendars, so that times already taken are not offered for booking. Only the start and end of busy periods are read, not event titles, descriptions or guests.
+- **Create, update and delete lesson events** on the chosen calendar, each with a Google Meet link and the student's email address as a guest.
+
+We store the connected account's email address and Google account identifier, encrypted access tokens, the calendars chosen, and the identifiers of the lesson events the system created. Busy times are held in memory briefly to work out availability and are not saved. Calendar data is not used for advertising, is not sold, and is not shared with anyone other than Google.
+
+The teacher can disconnect the account at any time in the admin console, which revokes the access and deletes the stored tokens. Access can also be removed at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
 Our use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements.
 
