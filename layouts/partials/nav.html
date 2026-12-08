@@ -1,7 +1,13 @@
-<div class="nav-links">
-    <a href="{{ "/" | relURL }}" class="nav-link">Home</a>
-    <a href="{{ "/#lessons" | relURL }}" class="nav-link">Lessons</a>
-    <a href="{{ "/#approach" | relURL }}" class="nav-link">Approach</a>
-    <a href="{{ "/#book" | relURL }}" class="nav-link">Book</a>
-    <a href="https://words.miazhao.com/" class="nav-link" target="_blank" rel="noopener" aria-label="Vocabulary practice, opens in a new tab">Vocabulary ↗</a>
+<div class="subpage-brand">
+    <a href="{{ "/" | relURL }}" class="subpage-brand-link">
+        <img src="{{ "/logo.png" | relURL }}" alt="Mia Zhao" onerror="this.onerror=null;this.src='{{ "/static/logo.png" | relURL }}';">
+        <span class="subpage-brand-name">Mia Zhao</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+        <a href="{{ "/" | relURL }}" class="nav-link">Home</a>
+        <a href="{{ "/#about" | relURL }}" class="nav-link">About</a>
+        <a href="{{ "/#lessons" | relURL }}" class="nav-link">Lessons</a>
+        <a href="{{ "/#tools" | relURL }}" class="nav-link">Tools</a>
+        <a href="{{ "/#book" | relURL }}" class="nav-link nav-cta">Book a Trial</a>
+    </nav>
 </div>

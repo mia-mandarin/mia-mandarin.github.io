@@ -1,0 +1,122 @@
+# Site content & pricing configuration for Mia Zhao Mandarin
+# Edit this file to update pricing, trial duration, portrait photo, tools, or FAQs
+# without touching any HTML templates.
+
+brand:
+  name: "Mia Zhao"
+  chinese_name: "Mingxia"
+  role: "Mandarin Teacher"
+  location: "Canada"
+  email_primary: "mia@miazhao.com"
+  email_backup: "miazhaomandarin@gmail.com"
+  youtube_intro_embed: "https://www.youtube.com/embed/q0MTX_50vpY?rel=0&controls=1&modestbranding=1&playsinline=1&enablejsapi=1"
+  socials:
+    youtube: "https://www.youtube.com/@miazhaomandarin"
+    instagram: "https://www.instagram.com/miazhaomandarin"
+    tiktok: "https://www.tiktok.com/@miazhaomandarin"
+
+stats:
+  years: "5+"
+  lessons: "1,500+"
+  rating: "5.0"
+
+about:
+  # To change your portrait photo, place an image in static/images/ and update the path below.
+  # Leave empty ("") to show the stationery fallback card instead.
+  photo: "/images/mia-portrait.jpg"
+  photo_caption: "Mia (Mingxia) Zhao"
+  headline: "Meet Mia."
+  subline: "Mingxia Zhao · Mandarin Teacher"
+  bio: "I graduated in Chinese Language & Literature from China's #1-ranked program (Beijing Normal University), hold a Mandarin Level 1-B certificate, and have been teaching online from Canada for 5+ years. Expect calm English explanations, real conversation, and clear notes after every class."
+  highlights:
+    - value: "#1 in China"
+      label: "Chinese Literature B.A."
+    - value: "Level 1-B"
+      label: "Certified Teacher"
+    - value: "1,500+"
+      label: "Lessons Taught"
+
+tracks:
+  - num: "01"
+    name: "From Zero"
+    subtitle: "Pinyin, tones, and your first real sentences."
+  - num: "02"
+    name: "Conversation"
+    subtitle: "Natural speaking with gentle, real-time tone fixes."
+  - num: "03"
+    name: "Custom Goals"
+    subtitle: "HSK, travel, family, or picking Mandarin back up."
+
+pricing:
+  # Update duration, price, or packages below anytime.
+  # Leave price: "" if you ever want to hide a price label cleanly.
+  trial:
+    badge: "1-on-1 Trial"
+    title: "Trial Lesson"
+    duration: "30 min"
+    price: "CAD$29"
+    includes:
+      - "Quick level & tone check"
+      - "Live speaking practice"
+      - "Simple custom study plan"
+    cta: "Pick a Time"
+  private:
+    badge: "1-on-1 Regular"
+    title: "50-Min Lesson"
+    duration: "50 min"
+    single_price: "CAD$49"
+    single_label: "single class"
+    includes:
+      - "Tailored 1-on-1 live coaching"
+      - "Organized after-class notes"
+      - "Custom review tools included"
+    packages:
+      - name: "5-Lesson Pack"
+        price: "CAD$239"
+      - name: "10-Lesson Pack"
+        price: "CAD$469"
+    packages_note: "Email Mia to book a pack"
+    packages_email_subject: "Mandarin Lesson Pack"
+    cta: "Book 50-Min Class"
+  duo:
+    badge: "2-Person Lessons"
+    title: "Learn with a partner or friend."
+    note: "Shared 50-minute online sessions for two learners."
+    # Write e.g. "$XX / session" or "$XX / person", or leave "" to hide the figure.
+    price: "CAD$69"
+    price_label: "per 50-min duo"
+    cta: "Email Mia"
+    email_subject: "2-Person Mandarin Lessons"
+
+tools:
+  # preview_type can be "page" (live iframe), "image" (screenshot), or "youtube" (embed URL like https://www.youtube.com/embed/VIDEO_ID)
+  - tag: "词汇"
+    title: "Vocabulary Practice"
+    description: "Flashcards and word review between lessons."
+    url: "https://words.miazhao.com/"
+    external: true
+    new_tab: true
+    cta: "Open App"
+    preview_type: "page"
+    preview_url: "https://words.miazhao.com/"
+    preview_label: "Live preview · words.miazhao.com"
+  - tag: "拼音"
+    title: "Pinyin Annotator"
+    description: "Add instant pinyin and tone marks to any text."
+    url: "/pinyin/"
+    external: false
+    new_tab: true
+    cta: "Open Tool"
+    preview_type: "image"
+    preview_url: "/images/pinyin-preview.jpg"
+    preview_label: "Preview · Pinyin Annotator"
+
+faqs:
+  - q: "Can I start from zero?"
+    a: "Yes! Most of my students start with zero Mandarin—I explain tones and grammar clearly in English."
+  - q: "What happens in the trial?"
+    a: "We chat about your goals, practice speaking together, and map out a simple plan for your next steps."
+  - q: "Do I need textbooks?"
+    a: "No—I prepare all materials for your level and send organized notes after every class."
+  - q: "How do time zones & rescheduling work?"
+    a: "I teach from Canada with hours across North America and worldwide. The calendar auto-adjusts to your time zone, with easy rescheduling."

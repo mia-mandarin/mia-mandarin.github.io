@@ -1,1015 +1,1732 @@
 {{ define "styles" }}
 <style>
-    :root {
-        --ink: #111713;
-        --soft-ink: #526056;
-        --line: #d7ded5;
-        --cream: #fbf7ee;
-        --paper: #fffdfa;
-        --sage: #2f6144;
-        --sage-dark: #183725;
-        --sage-soft: #eaf2e9;
-        --gold: #b77c2b;
-        --gold-soft: #fff0d2;
-        --red: #b24a3a;
-        --shadow: 0 24px 60px rgba(24, 55, 37, 0.12);
-    }
-
-    body {
-        background: var(--cream);
-        padding: 0;
-        color: var(--ink);
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
-    body::before {
-        display: none;
-    }
-
-    .container {
-        max-width: none;
-        width: 100%;
-    }
-
-    .site-shell {
+    /* ========================================================================
+       Mia Zhao Mandarin — Playful Pop-Stationery Editorial System
+       ======================================================================== */
+    .page-shell {
         min-height: 100vh;
-        background:
-            linear-gradient(90deg, rgba(24, 55, 37, 0.04) 1px, transparent 1px),
-            linear-gradient(180deg, rgba(24, 55, 37, 0.04) 1px, transparent 1px),
-            linear-gradient(180deg, var(--cream) 0%, #ffffff 44%, #f6faf5 100%);
-        background-size: 72px 72px, 72px 72px, auto;
+        background: transparent;
+        color: var(--ink);
+        overflow-x: clip;
     }
 
-    .topbar {
+    .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Sticky Floating iOS Liquid Glass Header (full-width at top, 1180px capsule on scroll) */
+    .site-header {
         position: sticky;
         top: 0;
-        z-index: 20;
-        border-bottom: 1px solid rgba(24, 55, 37, 0.14);
-        background: rgba(251, 247, 238, 0.92);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        z-index: 45;
+        width: 100%;
+        padding: 0;
+        background: transparent;
+        pointer-events: none;
+        transition: padding 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .topbar-inner {
-        max-width: 1180px;
+    .site-header.is-scrolled {
+        padding: 0.75rem 1.25rem 0;
+    }
+
+    .header-inner {
+        pointer-events: auto;
+        position: relative;
+        width: 100%;
+        max-width: 2400px;
         margin: 0 auto;
-        padding: 0.95rem 1.25rem;
+        padding: 0.72rem max(1.5rem, calc((100vw - 1160px) / 2));
+        border-radius: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
+        overflow: hidden;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.56) 0%,
+            rgba(255, 252, 246, 0.32) 52%,
+            rgba(255, 255, 255, 0.48) 100%
+        );
+        backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+        -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+        border: 1px solid transparent;
+        border-bottom-color: rgba(255, 255, 255, 0.75);
+        box-shadow:
+            inset 0 -1px 0 rgba(31, 36, 33, 0.05),
+            0 6px 20px rgba(31, 36, 33, 0.04);
+        transition:
+            max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+            border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+            padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+            background 0.28s ease,
+            box-shadow 0.28s ease,
+            border-color 0.28s ease;
+    }
+
+    .header-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.48) 0%,
+            rgba(255, 255, 255, 0.08) 46%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .site-header.is-scrolled .header-inner {
+        max-width: 1180px;
+        padding: 0.52rem 0.65rem 0.52rem 1rem;
+        border-radius: 999px;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.68) 0%,
+            rgba(255, 252, 246, 0.46) 52%,
+            rgba(255, 255, 255, 0.62) 100%
+        );
+        border-color: rgba(255, 255, 255, 0.88);
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+            inset 0 -1px 0 rgba(31, 36, 33, 0.08),
+            0 16px 40px rgba(31, 36, 33, 0.12),
+            0 3px 10px rgba(31, 36, 33, 0.05);
+    }
+
+    .brand,
+    .header-nav,
+    .mobile-book-btn {
+        position: relative;
+        z-index: 1;
     }
 
     .brand {
         display: inline-flex;
         align-items: center;
-        gap: 0.85rem;
-        color: var(--sage-dark);
+        gap: 0.65rem;
         text-decoration: none;
+        color: var(--ink);
+        flex-shrink: 0;
     }
 
     .brand-mark {
-        width: 48px;
-        height: 48px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
-        display: block;
         object-fit: cover;
-        border: 2px solid rgba(24, 55, 37, 0.16);
-        background: #fffaf1;
-        box-shadow: 0 12px 26px rgba(24, 55, 37, 0.18);
+        display: block;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .brand-text {
-        display: flex;
-        flex-direction: column;
-        gap: 0.1rem;
-        line-height: 1.05;
+    .brand:hover .brand-mark {
+        transform: rotate(-8deg) scale(1.08);
     }
 
     .brand-name {
-        color: var(--sage-dark);
-        font-size: 1.12rem;
-        font-weight: 850;
-        letter-spacing: 0;
-    }
-
-    .brand-role {
-        color: rgba(24, 55, 37, 0.68);
-        font-size: 0.72rem;
+        font-size: 1.02rem;
         font-weight: 800;
-        letter-spacing: 0;
+        letter-spacing: -0.02em;
+        color: var(--ink);
     }
 
-    .nav-links {
+    .header-nav {
         display: flex;
-        justify-content: flex-end;
         align-items: center;
-        gap: 0.2rem;
-        margin: 0;
-        flex-wrap: wrap;
-        padding: 0.25rem;
-        border: 1px solid rgba(24, 55, 37, 0.12);
-        border-radius: 999px;
-        background: rgba(255, 253, 250, 0.72);
+        gap: 0.25rem;
     }
 
-    .nav-link {
+    .header-nav a {
         display: inline-flex;
         align-items: center;
-        padding: 0.55rem 0.82rem;
+        padding: 0.48rem 0.88rem;
         border-radius: 999px;
+        font-size: 0.87rem;
+        font-weight: 600;
+        color: var(--ink-soft);
         text-decoration: none;
-        color: var(--soft-ink);
+        transition: background 0.2s ease, color 0.18s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .header-nav a:hover,
+    .header-nav a.is-active {
+        background: rgba(255, 255, 255, 0.68);
+        color: var(--ink);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.96),
+            0 4px 12px rgba(31, 36, 33, 0.07);
+    }
+
+    .header-nav a.nav-book {
+        margin-left: 0.35rem;
+        background: var(--accent);
+        color: #ffffff;
         font-weight: 700;
-        font-size: 0.88rem;
-        transition: all 0.2s ease;
-        border: 1px solid transparent;
+        padding: 0.56rem 1.15rem;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.38),
+            0 8px 18px rgba(224, 82, 56, 0.26);
     }
 
-    .nav-link:hover {
-        color: var(--sage-dark);
-        background: rgba(50, 99, 67, 0.08);
-        border-color: rgba(50, 99, 67, 0.14);
+    .header-nav a.nav-book:hover,
+    .header-nav a.nav-book.is-active {
+        background: var(--accent-dark);
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.42),
+            0 12px 24px rgba(224, 82, 56, 0.34);
     }
 
-    .nav-email {
-        color: var(--sage-dark);
-    }
-
-    .nav-email:hover {
-        background: #ffe7b8;
-        border-color: rgba(183, 124, 43, 0.28);
-    }
-
-    .nav-external {
-        margin-left: 0.2rem;
-        color: #9a641f;
-    }
-
-    .nav-external::after {
-        content: "↗";
-        margin-left: 0.3rem;
-        font-size: 0.82em;
-    }
-
-    .nav-external:hover {
-        color: #7d4d14;
-        background: rgba(183, 124, 43, 0.1);
-        border-color: rgba(183, 124, 43, 0.24);
-    }
-
-    .nav-cta {
-        background: var(--sage-dark);
-        color: white;
-        border-color: var(--sage-dark);
-        box-shadow: 0 10px 24px rgba(24, 55, 37, 0.18);
-    }
-
-    .nav-cta:hover {
-        background: var(--sage);
-        color: white;
-    }
-
-    .mobile-book-cta {
+    .mobile-book-btn {
         display: none;
     }
 
-    main {
-        overflow: hidden;
-    }
-
-    .section {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: 5.5rem 1.25rem;
-    }
-
-    .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
-        align-items: center;
-        gap: 4.5rem;
-        min-height: calc(100vh - 72px);
-        padding-top: 4.5rem;
-        padding-bottom: 5.75rem;
-    }
-
-    .eyebrow {
+    /* Chunky Pill Buttons & Tactile Micro-Interactions */
+    .btn {
         display: inline-flex;
         align-items: center;
-        width: fit-content;
-        padding: 0.45rem 0.7rem;
-        border-radius: 8px;
-        border-left: 4px solid var(--red);
-        background: rgba(255, 253, 250, 0.76);
-        color: var(--sage-dark);
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0;
-        text-transform: uppercase;
-        margin-bottom: 1.35rem;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 52px;
+        padding: 0.88rem 1.65rem;
+        border-radius: 999px;
+        font-family: var(--font-body);
+        font-size: 0.96rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.25s ease;
     }
 
-    h1,
-    h2,
-    h3,
-    p {
-        margin: 0;
+    .btn:active {
+        transform: scale(0.96);
     }
 
-    h1 {
-        max-width: 680px;
+    .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 12px 28px rgba(224, 82, 56, 0.26);
+    }
+
+    .btn-primary:hover {
+        background: var(--accent-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 16px 32px rgba(224, 82, 56, 0.34);
+    }
+
+    .btn-outline {
+        background: transparent;
         color: var(--ink);
-        font-size: 4.8rem;
-        line-height: 0.96;
-        letter-spacing: 0;
-        font-weight: 850;
+        border-color: var(--ink);
     }
 
-    .hero-copy {
-        max-width: 600px;
-        margin-top: 1.5rem;
-        padding-left: 1rem;
-        border-left: 1px solid var(--gold);
-        color: var(--soft-ink);
+    .btn-outline:hover {
+        background: var(--ink);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    .btn-arrow {
+        display: inline-block;
+        transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn:hover .btn-arrow-down {
+        transform: translateY(3px);
+    }
+
+    .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 0.5rem 0.4rem;
+        transition: color 0.16s ease;
+    }
+
+    .text-link:hover {
+        color: var(--accent);
+    }
+
+    .text-link:hover .btn-arrow-right {
+        transform: translateX(4px);
+    }
+
+    /* ========================================================================
+       1. High-Impact Asymmetric Hero + Organic Blob Portrait & Stickers
+       ======================================================================== */
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.96fr);
+        align-items: center;
+        gap: 3.75rem;
+        min-height: min(740px, calc(100vh - 76px));
+        padding: 2rem 0 4rem;
+        text-align: left;
+    }
+
+    .hero-sparkle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+    }
+
+    .hero-sparkle svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: clamp(3rem, 5.5vw, 4.85rem);
+        font-weight: 800;
+        line-height: 1.01;
+        letter-spacing: -0.04em;
+        color: var(--ink);
+        max-width: 530px;
+        margin: 0 0 1.15rem;
+    }
+
+    .hero-sub {
         font-size: 1.12rem;
-        line-height: 1.7;
+        line-height: 1.62;
+        color: var(--ink-soft);
+        max-width: 400px;
+        margin: 0 0 2.1rem;
+        font-weight: 500;
     }
 
     .hero-actions {
         display: flex;
         align-items: center;
-        gap: 0.85rem;
+        justify-content: flex-start;
+        gap: 1.25rem;
         flex-wrap: wrap;
-        margin-top: 2rem;
+        margin-bottom: 1.6rem;
     }
 
-    .button {
+    .hero-proof {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+    }
+
+    .hero-proof .stars {
+        color: var(--accent);
+    }
+
+    /* Organic Blob Mask + Floating Stickers */
+    .hero-visual {
+        position: relative;
+        max-width: 470px;
+        width: 100%;
+        justify-self: center;
+        padding: 1.15rem;
+        animation: heroFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    .hero-blob-backdrop {
+        position: absolute;
+        inset: 1.6rem 0.55rem 0.45rem 1.75rem;
+        border-radius: 56% 44% 48% 52% / 48% 58% 42% 52%;
+        background: linear-gradient(135deg, #ffd4b8 0%, #c7ebd6 100%);
+        animation: blobMorphBack 13s ease-in-out infinite alternate;
+        z-index: 0;
+    }
+
+    .hero-blob-frame {
+        position: relative;
+        z-index: 1;
+        aspect-ratio: 4 / 5;
+        max-height: 570px;
+        width: 100%;
+        border-radius: 44% 56% 52% 48% / 42% 46% 54% 58%;
+        overflow: hidden;
+        box-shadow: 0 26px 60px rgba(31, 36, 33, 0.15);
+        background: var(--sand);
+        animation: blobMorph 11s ease-in-out infinite alternate;
+    }
+
+    .hero-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-visual:hover .hero-photo {
+        transform: scale(1.035);
+    }
+
+    .sticker {
+        position: absolute;
+        z-index: 3;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        min-height: 48px;
-        padding: 0.9rem 1.2rem;
-        border-radius: 8px;
-        text-decoration: none;
+        gap: 0.35rem;
+        background: #ffffff;
+        color: var(--ink);
+        border-radius: 999px;
+        box-shadow: 0 12px 28px rgba(31, 36, 33, 0.14);
         font-weight: 800;
-        border: 1px solid var(--sage-dark);
-        transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        user-select: none;
+        transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .button-primary {
-        background: var(--sage-dark);
-        color: white;
-        box-shadow: 0 18px 34px rgba(24, 55, 37, 0.22);
-        min-height: 56px;
-        padding: 1rem 1.45rem;
+    .sticker-hello {
+        top: 1.5rem;
+        left: 0.1rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.06rem;
+        padding: 0.44rem 0.95rem 0.48rem;
+        border-radius: 20px;
+        line-height: 1.08;
+        transform: rotate(-7deg);
+        animation: stickerFloat 5.5s ease-in-out infinite alternate;
+    }
+
+    .hello-pinyin {
+        font-family: var(--font-body);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+    }
+
+    .hello-hanzi {
+        font-family: var(--font-zh);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--accent);
+    }
+
+    .hero-visual:hover .sticker-hello {
+        animation: helloWave 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        box-shadow: 0 16px 34px rgba(31, 36, 33, 0.18);
+    }
+
+    .sticker-canada {
+        bottom: 2.25rem;
+        left: -0.25rem;
+        padding: 0.52rem 0.95rem;
+        font-size: 0.82rem;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        transform: rotate(2.5deg);
+    }
+
+    .hero-visual:hover .sticker-canada {
+        transform: translate(3px, -4px) rotate(0deg) scale(1.05);
+    }
+
+    .portrait-fallback {
+        width: 100%;
+        height: 100%;
+        background: var(--sand);
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .portrait-fallback img {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* Keyframes */
+    .hero-stagger {
+        animation: heroRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms) both;
+    }
+
+    @keyframes heroRise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroFade {
+        from { opacity: 0; transform: scale(0.95) translateY(12px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes blobMorph {
+        0%   { border-radius: 44% 56% 52% 48% / 42% 46% 54% 58%; }
+        50%  { border-radius: 49% 51% 45% 55% / 48% 41% 59% 52%; }
+        100% { border-radius: 42% 58% 55% 45% / 46% 50% 50% 54%; }
+    }
+
+    @keyframes blobMorphBack {
+        0%   { border-radius: 56% 44% 48% 52% / 48% 58% 42% 52%; }
+        100% { border-radius: 48% 52% 56% 44% / 54% 44% 56% 46%; }
+    }
+
+    @keyframes stickerFloat {
+        0%   { transform: rotate(-7deg) translateY(0); }
+        100% { transform: rotate(-5deg) translateY(-5px); }
+    }
+
+    @keyframes helloWave {
+        0%   { transform: rotate(-7deg) translateY(0) scale(1); }
+        35%  { transform: rotate(-13deg) translateY(-9px) scale(1.09); }
+        70%  { transform: rotate(4deg) translateY(-5px) scale(1.06); }
+        100% { transform: rotate(-2deg) translateY(-6px) scale(1.07); }
+    }
+
+    /* Scroll reveals (progressive enhancement via .has-motion) */
+    .has-motion .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+
+    .has-motion .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* ========================================================================
+       Section Spacing, Waves & Headings
+       ======================================================================== */
+    .section {
+        padding: 4.75rem 0;
+    }
+
+    .section-title {
+        font-size: clamp(2rem, 3.8vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        margin-bottom: 0.55rem;
+    }
+
+    .section-title-row {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
+
+    .hand-doodle {
+        width: 28px;
+        height: 28px;
+        color: var(--accent);
+        flex-shrink: 0;
+    }
+
+    .section-sub {
         font-size: 1.02rem;
+        color: var(--ink-soft);
+        max-width: 500px;
+        line-height: 1.6;
     }
 
-    .button-primary:hover {
-        background: var(--sage);
-        transform: translateY(-2px);
-    }
-
-    .button-secondary {
-        background: rgba(255, 253, 250, 0.72);
-        color: var(--sage-dark);
-    }
-
-    .button-secondary:hover {
-        background: white;
-        transform: translateY(-2px);
-    }
-
-    .profile-card {
+    .wave-band {
         position: relative;
-        border: 1px solid rgba(24, 55, 37, 0.16);
-        border-radius: 8px;
-        background: rgba(255, 253, 250, 0.86);
-        box-shadow: var(--shadow);
-        padding: 0.9rem;
+        background: rgba(244, 234, 216, 0.68);
+        padding: 3.75rem 0 4rem;
     }
 
-    .profile-card::before {
-        display: none;
+    .wave-edge {
+        display: block;
+        width: 100%;
+        height: 44px;
+        color: rgba(244, 234, 216, 0.68);
     }
 
-    .profile-video {
+    /* ========================================================================
+       2. About Mia (Intro Video + Crisp Bio)
+       ======================================================================== */
+    .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 3.5rem;
+        align-items: center;
+    }
+
+    .cinema-frame {
         position: relative;
         aspect-ratio: 16 / 9;
-        border-radius: 6px;
-        background: linear-gradient(145deg, rgba(47, 97, 68, 0.95), rgba(24, 55, 37, 0.96));
+        border-radius: 24px;
         overflow: hidden;
-        color: white;
+        background: var(--ink);
+        box-shadow: var(--shadow-lift);
     }
 
-    .profile-video iframe,
-    .profile-video video {
+    .cinema-frame iframe {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         border: 0;
-        object-fit: cover;
         display: block;
-        background: var(--sage-dark);
     }
 
-    .profile-socials {
+    .cinema-strip {
         display: flex;
-        justify-content: flex-start;
         align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 0.25rem 0;
         flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-top: 1rem;
     }
 
-    .profile-social-link {
-        width: 40px;
-        height: 40px;
+    .cinema-label {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+    }
+
+    .cinema-links {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .social-pill {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--surface);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border-radius: 8px;
-        border: 1px solid rgba(24, 55, 37, 0.1);
-        background: white;
-        color: var(--sage-dark);
-        box-shadow: 0 10px 22px rgba(24, 55, 37, 0.09);
-        transition: all 0.2s ease;
+        text-decoration: none;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .profile-social-link:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 16px 30px rgba(24, 55, 37, 0.14);
+    .social-pill:hover {
+        transform: translateY(-3px) scale(1.06);
     }
 
-    .profile-social-link svg {
-        width: 22px;
-        height: 22px;
+    .social-pill svg {
+        width: 17px;
+        height: 17px;
         display: block;
     }
 
-    .profile-social-link.youtube {
-        color: #ff0033;
-    }
+    .social-pill.youtube { color: #e11d2a; }
+    .social-pill.instagram { color: #b83376; }
+    .social-pill.tiktok { color: #1f2421; }
 
-    .profile-social-link.instagram {
-        color: #c13584;
-    }
-
-    .profile-social-link.tiktok {
-        color: #111111;
-    }
-
-    .profile-primary-email {
-        flex: 1 1 210px;
+    .email-pill-group {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        min-height: 40px;
-        padding: 0.45rem 0.72rem;
-        border-radius: 8px;
-        border: 1px solid rgba(24, 55, 37, 0.16);
-        color: black;
-        text-decoration: none;
-        box-shadow: 0 10px 22px rgba(24, 55, 37, 0.09);
-        transition: all 0.2s ease;
+        height: 36px;
+        border-radius: 999px;
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .profile-primary-email:hover {
-        box-shadow: 0 16px 30px rgba(24, 55, 37, 0.14);
+    .email-pill-group:hover {
         transform: translateY(-2px);
     }
 
-    .profile-primary-email span {
-        min-width: 0;
+    .email-pill {
+        display: inline-flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 0.7rem 0 0.9rem;
+        color: var(--ink);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.16s ease;
     }
 
-    .profile-primary-email strong {
+    .email-pill:hover {
+        color: var(--accent);
+    }
+
+    .email-pill-copy {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 0 0.72rem 0 0.55rem;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink-muted);
+        cursor: pointer;
+        transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .email-pill-copy:hover {
+        color: var(--ink);
+        background: var(--paper);
+    }
+
+    .email-pill-copy.is-copied {
+        color: var(--emerald);
+    }
+
+    .email-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        vertical-align: middle;
+    }
+
+    .copy-email-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.28rem;
+        height: 26px;
+        padding: 0 0.5rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink-soft);
+        font-family: var(--font-body);
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .copy-email-btn:hover {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--ink-muted);
+    }
+
+    .copy-email-btn.is-copied {
+        background: var(--tint-mint);
+        color: var(--emerald-dark);
+        border-color: #9ed7ba;
+    }
+
+    .copy-email-btn svg,
+    .email-pill-copy svg {
+        width: 13px;
+        height: 13px;
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .copy-email-btn svg.copy-icon-check,
+    .email-pill-copy svg.copy-icon-check {
         display: none;
     }
 
-    .profile-primary-email small {
+    .copy-email-btn.is-copied svg.copy-icon-doc,
+    .email-pill-copy.is-copied svg.copy-icon-doc {
+        display: none;
+    }
+
+    .copy-email-btn.is-copied svg.copy-icon-check,
+    .email-pill-copy.is-copied svg.copy-icon-check {
         display: block;
-        margin-top: 0;
-        color: black;
-        font-size: 0.82rem;
-        font-weight: 800;
-        line-height: 1;
-        white-space: nowrap;
     }
 
-    .profile-primary-email svg {
-        width: 18px;
-        height: 18px;
-        flex: 0 0 auto;
-    }
-
-    .profile-details {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-        margin-top: 1rem;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        z-index: 1;
-    }
-
-    .mini-stat {
-        padding: 1rem 0.85rem;
-        border-right: 1px solid var(--line);
-        background: transparent;
-    }
-
-    .mini-stat:last-child {
-        border-right: 0;
-    }
-
-    .mini-stat strong {
-        display: block;
-        color: var(--sage-dark);
-        font-size: 1.3rem;
-        line-height: 1;
-        margin-bottom: 0.35rem;
-    }
-
-    .mini-stat span {
-        color: var(--soft-ink);
-        font-size: 0.78rem;
-        line-height: 1.35;
-    }
-
-    .credential-list {
-        display: grid;
-        gap: 0.6rem;
-        margin: 1rem 0 0;
-        padding: 0;
-        list-style: none;
-        position: relative;
-        z-index: 1;
-    }
-
-    .credential-list li {
-        border-bottom: 1px solid rgba(24, 55, 37, 0.1);
-        padding: 0 0 0.65rem;
-        color: var(--soft-ink);
-        font-size: 0.9rem;
-        line-height: 1.45;
-    }
-
-    .section-heading {
-        max-width: none;
-        margin-bottom: 2rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid rgba(24, 55, 37, 0.18);
-        display: grid;
-        grid-template-columns: 170px minmax(0, 1fr);
-        column-gap: 2rem;
-        align-items: start;
-    }
-
-    .section-label {
-        color: var(--gold);
-        font-size: 0.78rem;
-        font-weight: 850;
-        text-transform: uppercase;
-        letter-spacing: 0;
-        margin-bottom: 0.65rem;
-    }
-
-    h2 {
-        color: var(--ink);
-        font-size: 3.05rem;
-        line-height: 1.05;
-        letter-spacing: 0;
-        font-weight: 850;
-    }
-
-    .section-intro {
-        grid-column: 2;
-        max-width: 690px;
-        margin-top: 0.9rem;
-        color: var(--soft-ink);
-        font-size: 1.02rem;
-        line-height: 1.7;
-    }
-
-    .lesson-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    .lesson-card,
-    .method-card,
-    .booking-panel,
-    .tool-card {
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        box-shadow: 0 18px 44px rgba(24, 55, 37, 0.07);
-    }
-
-    .lesson-card {
-        padding: 1.35rem;
-        display: flex;
-        flex-direction: column;
-        min-height: 260px;
-        border-top: 4px solid var(--sage-dark);
-    }
-
-    .lesson-card .number {
-        width: fit-content;
-        padding: 0.32rem 0.5rem;
-        border-radius: 6px;
-        background: var(--gold-soft);
-        color: var(--gold);
-        font-weight: 850;
-        font-size: 0.78rem;
-        letter-spacing: 0;
-        text-transform: uppercase;
-        margin-bottom: 1.25rem;
-    }
-
-    .lesson-card h3 {
-        color: var(--sage-dark);
-        font-size: 1.3rem;
-        line-height: 1.2;
-        margin-bottom: 0.85rem;
-    }
-
-    .lesson-card p {
-        color: var(--soft-ink);
-        line-height: 1.7;
-    }
-
-    .lesson-card ul {
-        margin: auto 0 0;
-        padding: 1.25rem 0 0 1.1rem;
-        color: var(--soft-ink);
-    }
-
-    .lesson-card li {
-        margin-bottom: 0.45rem;
-    }
-
-    .proof-grid {
-        display: grid;
-        grid-template-columns: 0.85fr 1.15fr;
-        gap: 1rem;
-        align-items: stretch;
-    }
-
-    .proof-card {
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        background:
-            linear-gradient(135deg, rgba(24, 55, 37, 0.94), rgba(47, 97, 68, 0.92)),
-            var(--sage-dark);
-        box-shadow: var(--shadow);
-        padding: 1.5rem;
-    }
-
-    .rating-number {
-        display: block;
-        color: white;
-        font-size: 4rem;
-        line-height: 0.95;
-        letter-spacing: 0;
-        font-weight: 900;
-        margin-bottom: 0.75rem;
-    }
-
-    .proof-card p {
-        color: rgba(255, 255, 255, 0.78);
-        line-height: 1.7;
-    }
-
-    .review-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    .review-card {
-        border-radius: 8px;
-        background: var(--paper);
-        border: 1px solid rgba(183, 124, 43, 0.25);
-        padding: 1.2rem;
-        border-top: 4px solid var(--gold);
-    }
-
-    .review-card blockquote {
-        margin: 0 0 1rem;
-        color: var(--ink);
-        font-weight: 750;
-        line-height: 1.5;
-    }
-
-    .review-card cite {
-        color: var(--soft-ink);
-        font-size: 0.88rem;
-        font-style: normal;
+    .copy-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1.4rem;
+        z-index: 70;
+        padding: 0.62rem 1.1rem;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 0.84rem;
         font-weight: 700;
+        box-shadow: 0 14px 32px rgba(31, 36, 33, 0.22);
+        pointer-events: none;
+        opacity: 0;
+        transform: translateX(-50%) translateY(12px);
+        transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .all-reviews {
-        margin-top: 1.25rem;
-        border-top: 1px solid rgba(24, 55, 37, 0.16);
-        padding-top: 1.25rem;
+    .copy-toast.is-visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
     }
 
-    .all-reviews-header {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 1rem;
+    .about-subline {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--accent);
         margin-bottom: 1rem;
     }
 
-    .all-reviews-header h3 {
-        color: var(--sage-dark);
-        font-size: 1.35rem;
+    .about-bio {
+        font-size: 1.03rem;
+        line-height: 1.7;
+        color: var(--ink-soft);
+        margin-bottom: 2rem;
+    }
+
+    .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .stat-item strong {
+        display: block;
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        line-height: 1.15;
+        margin-bottom: 0.2rem;
+    }
+
+    .stat-item span {
+        display: block;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        font-weight: 500;
+        line-height: 1.38;
+    }
+
+    /* ========================================================================
+       3. Lessons & Pricing (Playful Tilt Cards + Leaf-Emerald & Butter)
+       ======================================================================== */
+    .tracks-strip {
+        margin: 2rem 0 1.75rem;
+        background: var(--surface);
+        border-radius: 24px;
+        padding: 1.85rem 2.25rem;
+        box-shadow: var(--shadow-card);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    .track-item-num {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        background: var(--tint-peach);
+        padding: 0.22rem 0.55rem;
+        border-radius: 999px;
+        margin-bottom: 0.55rem;
+    }
+
+    .track-item h3 {
+        font-size: 1.16rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        margin-bottom: 0.3rem;
+    }
+
+    .track-item p {
+        font-size: 0.91rem;
+        line-height: 1.55;
+        color: var(--ink-soft);
+    }
+
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.6rem;
+        align-items: stretch;
+    }
+
+    .price-card {
+        border-radius: 26px;
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, background-color 0.3s ease, color 0.25s ease;
+    }
+
+    .price-card-featured {
+        background-color: #d5ecfb;
+        background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 60%);
+        color: var(--ink);
+        box-shadow: 0 16px 38px rgba(39, 136, 216, 0.14);
+        transform: rotate(-0.85deg);
+    }
+
+    .price-card-featured:hover,
+    .price-card-featured:focus-within {
+        background-color: #b3defa;
+        transform: rotate(0deg) translateY(-6px);
+        box-shadow: 0 22px 46px rgba(39, 136, 216, 0.22);
+    }
+
+    .price-card-light {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow-card);
+        transform: rotate(0.85deg);
+    }
+
+    .price-card-light:hover {
+        transform: rotate(0deg) translateY(-6px);
+        box-shadow: var(--shadow-lift);
+    }
+
+    .price-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.15rem;
+    }
+
+    .price-eyebrow {
+        display: block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.35rem;
+    }
+
+    .price-card-featured .price-eyebrow {
+        color: #1267a6;
+    }
+
+    .price-card-light .price-eyebrow {
+        color: var(--accent);
+    }
+
+    .price-card h3 {
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
         line-height: 1.15;
     }
 
-    .all-reviews-header span {
-        color: var(--gold);
+    .price-figure {
+        text-align: right;
+        flex-shrink: 0;
+    }
+
+    .price-figure strong {
+        display: block;
+        font-size: 2.15rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+    }
+
+    .price-figure span {
+        display: block;
         font-size: 0.78rem;
-        font-weight: 850;
-        text-transform: uppercase;
+        font-weight: 600;
+        opacity: 0.8;
+        margin-top: 0.28rem;
+    }
+
+    .clean-list {
+        list-style: none;
+        display: grid;
+        gap: 0.55rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .clean-list li {
+        position: relative;
+        padding-left: 1.3rem;
+        font-size: 0.93rem;
+    }
+
+    .clean-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        font-weight: 800;
+    }
+
+    .price-card-featured .clean-list li {
+        color: var(--ink-soft);
+    }
+
+    .price-card-featured .clean-list li::before {
+        color: #1267a6;
+    }
+
+    .price-card-light .clean-list li {
+        color: var(--ink-soft);
+    }
+
+    .price-card-light .clean-list li::before {
+        color: var(--emerald);
+    }
+
+    .pack-list {
+        background: var(--paper);
+        border-radius: 16px;
+        padding: 0.35rem 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .pack-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 0;
+        font-size: 0.9rem;
+    }
+
+    .pack-row + .pack-row {
+        border-top: 1px solid var(--line);
+    }
+
+    .pack-row strong {
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .pack-row span {
+        font-weight: 800;
+        color: var(--accent-dark);
+    }
+
+    .pack-email-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.65rem;
+        padding: 0.68rem 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .pack-email {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.16s ease;
+    }
+
+    .pack-email:hover {
+        color: var(--accent-dark);
+    }
+
+    .duo-cta-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+    }
+
+    .copy-email-btn-lg {
+        height: 50px;
+        padding: 0 1.05rem;
+        font-size: 0.86rem;
+        background: rgba(255, 255, 255, 0.72);
+    }
+
+    .price-action {
+        margin-top: auto;
+    }
+
+    .duo-banner {
+        margin-top: 1.75rem;
+        background-color: #fcf1cf;
+        border-radius: 24px;
+        padding: 1.85rem 2.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        flex-wrap: wrap;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.28s ease;
+    }
+
+    .duo-banner:hover,
+    .duo-banner:focus-within {
+        background-color: #fde398;
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-card);
+    }
+
+    .duo-copy {
+        max-width: 520px;
+    }
+
+    .duo-copy .price-eyebrow {
+        color: var(--accent-dark);
+    }
+
+    .duo-copy h3 {
+        font-size: 1.32rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-bottom: 0.25rem;
+    }
+
+    .duo-copy p {
+        font-size: 0.94rem;
+        line-height: 1.55;
+        color: var(--ink-soft);
+    }
+
+    .duo-aside {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        margin-left: auto;
+    }
+
+    .duo-price {
+        text-align: right;
+    }
+
+    .duo-price strong {
+        display: block;
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        line-height: 1;
+    }
+
+    .duo-price span {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        margin-top: 0.26rem;
+    }
+
+    /* ========================================================================
+       4. Free Study Tools (Inside Playful Wave Band)
+       ======================================================================== */
+    .tools-grid {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.6rem;
+    }
+
+    .tool-card {
+        position: relative;
+        z-index: 1;
+        border-radius: 26px;
+        padding: 2rem;
+        text-decoration: none;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 60%);
+        transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    .tool-card.tone-peach {
+        background-color: #fbd7c7;
+        color: var(--ink);
+        box-shadow: 0 14px 32px rgba(214, 69, 43, 0.12);
+        transform: rotate(-1deg);
+    }
+
+    .tool-card.tone-peach p,
+    .tool-card.tone-sage p {
+        color: var(--ink-soft);
+    }
+
+    .tool-card.tone-peach .tool-tag,
+    .tool-card.tone-sage .tool-tag {
+        background-color: rgba(255, 255, 255, 0.85);
+        color: var(--ink);
+    }
+
+    .tool-card.tone-peach .tool-cta,
+    .tool-card.tone-sage .tool-cta {
+        color: var(--ink);
+    }
+
+    .tool-card.tone-sage {
+        background-color: #e4dcfb;
+        color: var(--ink);
+        box-shadow: 0 14px 32px rgba(108, 76, 230, 0.12);
+        transform: rotate(1deg);
+    }
+
+    .tool-card:hover,
+    .tool-card:focus-visible {
+        z-index: 25;
+        transform: rotate(0deg) translateY(-6px);
+        box-shadow: var(--shadow-lift);
+    }
+
+    .tool-card.tone-peach:hover,
+    .tool-card.tone-peach:focus-visible {
+        background-color: #f7b79c;
+        box-shadow: 0 22px 46px rgba(214, 69, 43, 0.22);
+    }
+
+    .tool-card.tone-sage:hover,
+    .tool-card.tone-sage:focus-visible {
+        background-color: #cbbcf9;
+        box-shadow: 0 22px 46px rgba(108, 76, 230, 0.22);
+    }
+
+    /* Tool Hover Preview Popover (desktop fine pointer only) */
+    .tool-preview {
+        position: absolute;
+        bottom: calc(100% + 14px);
+        left: 50%;
+        width: 360px;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 24px 56px rgba(31, 36, 33, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(-50%) translateY(10px) scale(0.96);
+        transform-origin: bottom center;
+        transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.24s ease;
+        z-index: 30;
+    }
+
+    .tool-preview::after {
+        content: "";
+        position: absolute;
+        top: calc(100% - 7px);
+        left: 50%;
+        width: 14px;
+        height: 14px;
+        background: var(--surface);
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        transform: translateX(-50%) rotate(45deg);
+    }
+
+    .tool-card:hover .tool-preview,
+    .tool-card:focus-visible .tool-preview {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .tool-preview-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.52rem 0.85rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .preview-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .preview-dot-coral { background: #f2846f; }
+    .preview-dot-butter { background: #f3c86a; }
+    .preview-dot-mint { background: #6cc299; }
+
+    .tool-preview-label {
+        margin-left: 0.3rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-muted);
         white-space: nowrap;
-    }
-
-    .review-progress {
-        height: 3px;
-        border-radius: 999px;
-        background: rgba(24, 55, 37, 0.05);
         overflow: hidden;
-        margin-top: 0.25rem;
-        margin-bottom: 0.85rem;
+        text-overflow: ellipsis;
     }
 
-    .review-progress-bar {
-        width: 0;
+    .tool-preview-stage {
+        position: relative;
+        width: 100%;
+        height: 216px;
+        overflow: hidden;
+        border-radius: 0 0 15px 15px;
+        background: linear-gradient(110deg, var(--paper) 25%, #f7efe2 45%, var(--paper) 65%);
+        background-size: 200% 100%;
+        animation: previewShimmer 1.4s ease-in-out infinite;
+    }
+
+    .tool-preview-stage.is-youtube {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .tool-preview-stage.is-image {
+        background: #ffffff;
+        animation: none;
+    }
+
+    .tool-preview-img {
+        width: 100%;
         height: 100%;
-        border-radius: inherit;
-        background: rgba(24, 55, 37, 0.22);
-        transform-origin: left center;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
     }
 
-    .review-progress-bar.is-running {
-        animation: review-progress 6s linear forwards;
+    .tool-preview-stage iframe {
+        border: 0;
+        display: block;
+        opacity: 0;
+        transition: opacity 0.32s ease;
     }
 
-    .review-progress-bar.is-paused {
-        animation-play-state: paused;
+    .tool-preview-stage.is-page iframe {
+        width: 1080px;
+        height: 648px;
+        transform: scale(0.33333);
+        transform-origin: top left;
     }
 
-    @keyframes review-progress {
-        from {
-            width: 0;
-        }
+    .tool-preview-stage.is-youtube iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
 
-        to {
-            width: 100%;
-        }
+    .tool-preview-stage iframe.is-loaded {
+        opacity: 1;
+    }
+
+    @keyframes previewShimmer {
+        0%   { background-position: 100% 0; }
+        100% { background-position: -100% 0; }
+    }
+
+    .tool-tag {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        padding: 0.25rem 0.72rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        font-family: var(--font-zh);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 1rem;
+    }
+
+    .tool-card h3 {
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.45rem;
+    }
+
+    .tool-card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        margin-bottom: 1.5rem;
+    }
+
+    .tool-cta {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: var(--ink);
+    }
+
+    .tool-arrow {
+        display: inline-block;
+        transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tool-card:hover .tool-arrow {
+        transform: translate(3px, -3px);
+    }
+
+    /* ========================================================================
+       5. Student Reviews
+       ======================================================================== */
+    .reviews-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .reviews-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+    }
+
+    .rating-pill {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--surface);
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        box-shadow: var(--shadow-card);
+    }
+
+    .rating-pill .stars {
+        color: var(--accent);
+        margin-right: 0.3rem;
+    }
+
+    .rail-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .rail-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow-card);
+        transition: background 0.16s ease, color 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .rail-btn:hover {
+        background: var(--ink);
+        color: #ffffff;
+        transform: scale(1.06);
+    }
+
+    .rail-counter {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        min-width: 3.3rem;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
     }
 
     .review-rail {
         display: grid;
         grid-auto-flow: column;
-        grid-auto-columns: minmax(320px, 410px);
-        gap: 1rem;
+        grid-auto-columns: minmax(300px, 360px);
+        gap: 1.25rem;
         overflow-x: auto;
-        overscroll-behavior-inline: contain;
-        scroll-snap-type: inline mandatory;
-        padding: 0.15rem 0 1rem;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        padding: 0.55rem 0.2rem 1.25rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-strong) transparent;
     }
 
     .review-rail::-webkit-scrollbar {
-        height: 10px;
-    }
-
-    .review-rail::-webkit-scrollbar-track {
-        background: rgba(24, 55, 37, 0.08);
-        border-radius: 999px;
+        height: 6px;
     }
 
     .review-rail::-webkit-scrollbar-thumb {
-        background: var(--sage);
+        background: var(--line-strong);
         border-radius: 999px;
     }
 
-    .full-review-card {
+    .review-card {
         scroll-snap-align: start;
-        min-height: 320px;
+        background: var(--surface);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
-        border: 1px solid var(--line);
-        border-top: 4px solid var(--sage-dark);
-        border-radius: 8px;
-        background: rgba(255, 253, 250, 0.94);
-        box-shadow: 0 18px 44px rgba(24, 55, 37, 0.07);
-        padding: 1.2rem;
+        min-height: 210px;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .review-card:nth-child(odd) {
+        transform: rotate(-0.6deg);
+    }
+
+    .review-card:nth-child(even) {
+        transform: rotate(0.6deg);
+    }
+
+    .review-card:hover {
+        transform: rotate(0deg) translateY(-5px);
+        box-shadow: var(--shadow-lift);
     }
 
     .review-meta {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        color: var(--soft-ink);
-        font-size: 0.82rem;
-        margin-bottom: 1rem;
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
     }
 
-    .review-meta strong {
-        display: block;
-        color: var(--sage-dark);
-        font-size: 1rem;
+    .reviewer-name {
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: var(--ink);
+    }
+
+    .review-date {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        margin-left: 0.45rem;
     }
 
     .review-stars {
-        color: var(--gold);
-        font-weight: 900;
+        color: var(--accent);
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
         white-space: nowrap;
     }
 
-    .full-review-card blockquote {
-        margin: 0;
-        color: var(--ink);
-        line-height: 1.62;
-        font-size: 0.98rem;
+    .review-body {
+        font-size: 0.94rem;
+        line-height: 1.68;
+        color: var(--ink-soft);
     }
 
-    .review-quote {
-        color: var(--ink);
-        line-height: 1.62;
-        font-size: 0.98rem;
-    }
-
-    .review-quote p {
+    .review-body p {
         margin: 0;
     }
 
-    .review-quote strong {
-        color: var(--sage-dark);
-        font-weight: 900;
-        background: linear-gradient(180deg, transparent 58%, rgba(183, 124, 43, 0.24) 0);
-        padding: 0 0.04em;
+    .review-body strong {
+        color: var(--ink);
+        font-weight: 700;
     }
 
-    .review-source-note {
-        margin-top: 0.75rem;
-        color: var(--soft-ink);
-        font-size: 0.88rem;
-    }
-
-    .band {
-        background:
-            linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-            linear-gradient(180deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-            var(--sage-dark);
-        background-size: 72px 72px, 72px 72px, auto;
-        color: white;
-    }
-
-    .band .section-label,
-    .band h2 {
-        color: white;
-    }
-
-    .band .section-intro {
-        color: rgba(255, 255, 255, 0.76);
-    }
-
-    .method-grid {
+    /* ========================================================================
+       6. FAQ
+       ======================================================================== */
+    .faq-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
+        grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+        gap: 3rem;
+        align-items: start;
     }
 
-    .method-card {
-        padding: 1.4rem;
-        background: rgba(255, 253, 250, 0.08);
-        border-color: rgba(255, 255, 255, 0.16);
-        box-shadow: none;
+    .faq-list {
+        background: var(--surface);
+        border-radius: 24px;
+        padding: 0.5rem 1.75rem;
+        box-shadow: var(--shadow-card);
     }
 
-    .method-card strong {
-        display: block;
-        color: white;
-        font-size: 1.05rem;
-        margin-bottom: 0.7rem;
-    }
-
-    .method-card p {
-        color: rgba(255, 255, 255, 0.72);
-        line-height: 1.65;
-        font-size: 0.95rem;
-    }
-
-    .booking-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .booking-copy {
-        padding-right: 0;
-        max-width: none;
-    }
-
-    .booking-paths {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-        margin-top: 1.75rem;
-        grid-column: 1 / -1;
-    }
-
-    .booking-path-card {
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 1.35rem;
-        box-shadow: 0 18px 44px rgba(24, 55, 37, 0.07);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        border-top: 4px solid var(--line);
-    }
-
-    .booking-path-card.featured {
-        background: linear-gradient(180deg, #f4faf3, var(--paper));
-        border-color: rgba(50, 99, 67, 0.2);
-        border-top-color: var(--sage);
-    }
-
-    .booking-path-label {
-        display: block;
-        color: var(--gold);
-        font-size: 0.74rem;
-        font-weight: 850;
-        letter-spacing: 0;
-        text-transform: uppercase;
-        margin-bottom: 0.65rem;
-    }
-
-    .booking-path-card h3 {
-        color: var(--sage-dark);
-        font-size: 1.25rem;
-        line-height: 1.2;
-        margin-bottom: 0.6rem;
-    }
-
-    .booking-path-card p {
-        color: var(--soft-ink);
-        line-height: 1.65;
-        margin-bottom: 1rem;
-    }
-
-    .booking-path-card .button {
-        margin-top: auto;
-    }
-
-    .booking-panel {
-        padding: 1.35rem;
-        scroll-margin-top: 6rem;
-        border-top: 4px solid var(--sage-dark);
-    }
-
-    .booking-panel.is-highlighted {
-        animation: booking-panel-pulse 1.4s ease-out;
-    }
-
-    @keyframes booking-panel-pulse {
-        0% {
-            border-color: rgba(183, 124, 43, 0.9);
-            box-shadow: 0 0 0 0 rgba(183, 124, 43, 0.38), 0 18px 44px rgba(24, 55, 37, 0.07);
-            background: var(--cream);
-        }
-
-        45% {
-            border-color: rgba(183, 124, 43, 0.9);
-            box-shadow: 0 0 0 12px rgba(183, 124, 43, 0), 0 20px 48px rgba(24, 55, 37, 0.12);
-            background: var(--gold-soft);
-        }
-
-        100% {
-            border-color: var(--line);
-            box-shadow: 0 18px 44px rgba(24, 55, 37, 0.07);
-            background: var(--paper);
-        }
-    }
-
-    .booking-panel h3 {
-        font-size: 1.35rem;
-        color: var(--sage-dark);
-        margin-bottom: 0.75rem;
-    }
-
-    .booking-panel p {
-        color: var(--soft-ink);
-        line-height: 1.7;
-        margin-bottom: 1rem;
-    }
-
-    .private-lesson-button {
-        cursor: pointer;
-        font-family: inherit;
-    }
-
-    .cal-inline-shell {
-        width: 100%;
-        background: transparent;
-    }
-
-    #my-cal-inline-trial {
-        width: 100%;
-        overflow: visible;
-    }
-
-    .tools-section {
-        padding-top: 2rem;
-    }
-
-    .tool-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    .tool-card {
-        padding: 1.25rem;
-        color: inherit;
-        text-decoration: none;
-        transition: all 0.2s ease;
-    }
-
-    .tool-card:hover {
-        transform: translateY(-2px);
-        border-color: rgba(50, 99, 67, 0.3);
-    }
-
-    .tool-card strong {
-        display: block;
-        color: var(--sage-dark);
-        font-size: 1.05rem;
-        margin-bottom: 0.45rem;
-    }
-
-    .tool-card span {
-        color: var(--soft-ink);
-        line-height: 1.55;
-        font-size: 0.95rem;
-    }
-
-    footer {
+    .faq-item + .faq-item {
         border-top: 1px solid var(--line);
-        background: white;
     }
 
-    .footer-inner {
-        max-width: 1180px;
-        margin: 0 auto;
-        padding: 2rem 1.25rem;
+    .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 1.2rem 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        color: var(--soft-ink);
-        font-size: 0.92rem;
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: var(--ink);
     }
 
-    .footer-inner a {
-        color: var(--sage-dark);
-        font-weight: 800;
+    .faq-item summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq-icon {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.16s ease;
+        flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-icon {
+        transform: rotate(45deg);
+        color: var(--accent);
+    }
+
+    .faq-answer {
+        padding: 0 1.5rem 1.25rem 0;
+        color: var(--ink-soft);
+        font-size: 0.93rem;
+        line-height: 1.65;
+    }
+
+    .faq-item[open] .faq-answer {
+        animation: faqFade 0.28s ease-out;
+    }
+
+    @keyframes faqFade {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================================================
+       7. Booking
+       ======================================================================== */
+    .book-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 1.75rem;
+        flex-wrap: wrap;
+    }
+
+    .returning-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+    }
+
+    .returning-bar span {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+    }
+
+    .returning-bar .btn {
+        min-height: 40px;
+        padding: 0.45rem 1.05rem;
+        font-size: 0.85rem;
+    }
+
+    .calendar-shell {
+        background: var(--surface);
+        border-radius: 26px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-card);
+        scroll-margin-top: 5.5rem;
+    }
+
+    .calendar-shell.is-highlighted {
+        animation: calendar-pulse 1.25s ease-out;
+    }
+
+    @keyframes calendar-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(224, 82, 56, 0.35), var(--shadow-card); }
+        50% { box-shadow: 0 0 0 12px rgba(224, 82, 56, 0), var(--shadow-lift); }
+        100% { box-shadow: var(--shadow-card); }
+    }
+
+    #my-cal-inline-trial {
+        width: 100%;
+        min-height: 480px;
+        overflow: visible;
+    }
+
+    .book-email-note {
+        margin-top: 1.15rem;
+        text-align: center;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+    }
+
+    .book-email-note a {
+        color: var(--ink);
+        font-weight: 700;
         text-decoration: none;
+    }
+
+    .book-email-note a:hover {
+        color: var(--accent);
+    }
+
+    /* ========================================================================
+       Footer & Back to Top
+       ======================================================================== */
+    .site-footer {
+        padding: 2.5rem 0 3rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+    }
+
+    .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 1.15rem;
+        flex-wrap: wrap;
+    }
+
+    .footer-links a {
+        color: var(--ink-soft);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .footer-links a:hover {
+        color: var(--accent);
     }
 
     .back-to-top {
         position: fixed;
         right: 1.25rem;
         bottom: 1.25rem;
-        z-index: 30;
+        z-index: 35;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 44px;
-        padding: 0.75rem 0.95rem;
-        border-radius: 8px;
-        border: 1px solid rgba(24, 55, 37, 0.18);
-        background: var(--sage-dark);
-        color: white;
-        font-weight: 850;
+        height: 40px;
+        padding: 0 0.95rem;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 0.82rem;
+        font-weight: 700;
         text-decoration: none;
-        box-shadow: 0 16px 34px rgba(24, 55, 37, 0.24);
+        box-shadow: var(--shadow-card);
         opacity: 0;
         pointer-events: none;
         transform: translateY(8px);
@@ -1023,575 +1740,1049 @@
     }
 
     .back-to-top:hover {
-        background: var(--sage);
-        transform: translateY(-2px);
+        background: var(--accent);
     }
 
-    @media (max-width: 920px) {
-        .topbar-inner {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-
-        .nav-links {
-            justify-content: flex-start;
-        }
-
-        .hero {
+    /* ========================================================================
+       Responsive & Reduced Motion
+       ======================================================================== */
+    @media (max-width: 900px) {
+        .hero,
+        .about-grid,
+        .faq-grid,
+        .tracks-strip,
+        .pricing-grid,
+        .tools-grid {
             grid-template-columns: 1fr;
-            gap: 2rem;
         }
 
         .hero {
             min-height: 0;
-            padding-top: 3.5rem;
+            gap: 2.25rem;
+            padding: 1.75rem 0 3rem;
         }
 
-        h1 {
-            font-size: 4rem;
+        .about-grid {
+            gap: 2.25rem;
         }
 
-        h2 {
-            font-size: 2.55rem;
+        .hero-visual {
+            max-width: 400px;
         }
 
-        .section-heading {
-            grid-template-columns: 1fr;
-            row-gap: 0.4rem;
-        }
-
-        .section-intro {
-            grid-column: auto;
-        }
-
-        .lesson-grid,
-        .method-grid,
-        .review-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .proof-grid {
-            grid-template-columns: 1fr;
+        .price-card-featured,
+        .price-card-light,
+        .tool-card.tone-peach,
+        .tool-card.tone-sage,
+        .review-card:nth-child(odd),
+        .review-card:nth-child(even) {
+            transform: none;
         }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
+        .wrap,
+        .header-inner,
+        .footer-inner {
+            padding-left: 1.1rem;
+            padding-right: 1.1rem;
+        }
+
         .section {
-            padding: 3.5rem 1rem;
+            padding: 3.25rem 0;
         }
 
-        .topbar {
-            position: static;
+        .site-header {
+            padding: 0;
         }
 
-        .topbar-inner {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            align-items: center;
-            padding: 0.9rem 1rem;
+        .site-header.is-scrolled {
+            padding: 0.5rem 0.65rem 0;
         }
 
-        .brand {
-            min-width: 0;
+        .header-inner {
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            border-radius: 0;
+            padding: 0.65rem 1rem;
         }
 
-        .mobile-book-cta {
+        .site-header.is-scrolled .header-inner {
+            border-radius: 22px;
+            padding: 0.62rem 0.85rem;
+        }
+
+        .mobile-book-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            grid-column: 2;
-            grid-row: 1;
-            min-height: 40px;
-            padding: 0.55rem 0.8rem;
+            padding: 0.48rem 0.92rem;
             border-radius: 999px;
-            background: var(--sage-dark);
-            color: white;
+            background: var(--accent);
+            color: #ffffff;
             font-size: 0.82rem;
-            font-weight: 850;
+            font-weight: 700;
             text-decoration: none;
-            box-shadow: 0 10px 22px rgba(24, 55, 37, 0.18);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 14px rgba(224, 82, 56, 0.24);
         }
 
-        .nav-links {
-            grid-column: 1 / -1;
-            border-radius: 8px;
+        .header-nav {
             width: 100%;
-            justify-content: flex-start;
+            overflow-x: auto;
+            padding-top: 0.45rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
         }
 
-        .nav-link {
-            padding: 0.5rem 0.7rem;
+        .header-nav a {
+            white-space: nowrap;
             font-size: 0.82rem;
+            padding: 0.4rem 0.7rem;
         }
 
-        .nav-cta {
+        .header-nav a.nav-book {
             display: none;
         }
 
-        .profile-socials {
-            display: grid;
-            grid-template-columns: 40px 40px 40px minmax(0, 1fr);
-            align-items: center;
-            gap: 0.55rem;
+        .hero-visual {
+            padding: 0.75rem 0.5rem 1.25rem;
         }
 
-        .profile-primary-email {
+        .sticker-hello {
+            top: 0.75rem;
+            left: 0;
+            padding: 0.36rem 0.8rem 0.4rem;
+        }
+
+        .hello-hanzi {
+            font-size: 0.96rem;
+        }
+
+        .sticker-canada {
+            bottom: 1.1rem;
+            left: 0;
+            font-size: 0.78rem;
+            padding: 0.44rem 0.85rem;
+        }
+
+        .stat-row {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tracks-strip,
+        .price-card,
+        .tool-card,
+        .duo-banner {
+            padding: 1.5rem;
+        }
+
+        .duo-aside {
+            margin-left: 0;
             width: 100%;
-            min-width: 0;
-            padding: 0.45rem 0.55rem;
-            gap: 0.4rem;
+            justify-content: space-between;
         }
 
-        .profile-primary-email small {
-            font-size: 0.74rem;
+        .duo-price {
+            text-align: left;
         }
 
-        h1 {
-            font-size: 3rem;
-            line-height: 1;
-        }
-
-        h2 {
-            font-size: 2.1rem;
-        }
-
-        .hero-copy {
-            font-size: 1.05rem;
-        }
-
-        .all-reviews-header {
-            align-items: flex-start;
-            flex-direction: column;
+        .cinema-frame {
+            border-radius: 16px;
         }
 
         .review-rail {
-            grid-auto-columns: minmax(280px, 86vw);
+            grid-auto-columns: minmax(270px, 84vw);
         }
 
-        .back-to-top {
-            right: 1rem;
-            bottom: 1rem;
-            min-height: 40px;
-            padding: 0.65rem 0.8rem;
-            font-size: 0.9rem;
+        .calendar-shell {
+            padding: 0.9rem;
         }
 
-        .profile-details,
-        .lesson-grid,
-        .method-grid,
-        .review-grid,
-        .booking-paths,
-        .tool-grid {
-            grid-template-columns: 1fr;
+        .wave-edge {
+            height: 28px;
+        }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+        .tool-preview {
+            display: none !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-stagger,
+        .hero-visual,
+        .hero-blob-frame,
+        .hero-blob-backdrop,
+        .sticker-hello,
+        .hero-visual:hover .sticker-hello,
+        .tool-preview-stage,
+        .faq-item[open] .faq-answer {
+            animation: none !important;
         }
 
-        .footer-inner {
-            align-items: flex-start;
-            flex-direction: column;
+        .has-motion .reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+
+        .btn,
+        .site-header,
+        .header-inner,
+        .hero-photo,
+        .tool-card,
+        .tool-preview,
+        .tool-preview-stage iframe,
+        .review-card,
+        .price-card,
+        .duo-banner,
+        .btn-arrow,
+        .tool-arrow,
+        .sticker,
+        .brand-mark {
+            transition: none !important;
         }
     }
 </style>
 {{ end }}
 
 {{ define "main" }}
-<div class="site-shell" id="top">
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a href="{{ "/" | relURL }}" class="brand" aria-label="Mia Zhao Mandarin Home">
-                <img src="{{ "/logo.jpg" | relURL }}" alt="Mia Zhao logo" class="brand-mark" onerror="this.onerror=null;this.src='{{ "/static/logo.jpg" | relURL }}';">
-                <span class="brand-text">
-                    <span class="brand-name">Mia Zhao</span>
-                    <span class="brand-role">Mandarin Teacher</span>
-                </span>
+{{- $d := hugo.Data.site -}}
+{{- $reviews := where site.RegularPages "Section" "reviews" -}}
+<div class="page-shell" id="top">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{{ "/" | relURL }}" class="brand" aria-label="{{ $d.brand.name }} Mandarin Home">
+                <img src="{{ "/logo.png" | relURL }}" alt="{{ $d.brand.name }}" class="brand-mark" onerror="this.onerror=null;this.src='{{ "/static/logo.png" | relURL }}';">
+                <span class="brand-name">{{ $d.brand.name }}</span>
             </a>
-            <a href="#book" class="mobile-book-cta">Book a Lesson</a>
-            <nav class="nav-links" aria-label="Primary navigation">
-                <a href="#lessons" class="nav-link">Lessons</a>
-                <a href="#results" class="nav-link">Reviews</a>
-                <a href="#approach" class="nav-link">Approach</a>
-                <a href="mailto:mia@miazhao.com" class="nav-link nav-email" title="Primary: mia@miazhao.com. Backup: miazhaomandarin@gmail.com">Email</a>
-                <a href="https://words.miazhao.com/" class="nav-link nav-external" target="_blank" rel="noopener" aria-label="Vocabulary practice, opens in a new tab">Vocabulary</a>
-                <a href="#book" class="nav-link nav-cta">Book a Lesson</a>
+
+            <a href="#book" class="mobile-book-btn">Book a Trial</a>
+
+            <nav class="header-nav" aria-label="Primary navigation">
+                <a href="#about">About</a>
+                <a href="#lessons">Lessons</a>
+                <a href="#tools">Tools</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#book" class="nav-book">Book a Trial</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="section hero">
+        <!-- 1. HERO (MINIMAL COPY + ORGANIC BLOB PORTRAIT & STICKERS) -->
+        <section class="wrap hero">
             <div>
-                <div class="eyebrow">PERSONALIZED ONLINE MANDARIN LESSONS</div>
-                <h1>Make sense of<br>Mandarin.<br>Make it your own.</h1>
-                <p class="hero-copy">
-                    Build clear pronunciation, useful sentences, and real confidence with private Mandarin lessons
-                    shaped around your goals.
-                </p>
-                <div class="hero-actions">
-                    <a href="#book" class="button button-primary">Book a trial lesson</a>
+                <span class="hero-sparkle hero-stagger" style="--stagger: 0ms;" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2c.6 4.7 4.3 8.4 9 9-4.7.6-8.4 4.3-9 9-.6-4.7-4.3-8.4-9-9 4.7-.6 8.4-4.3 9-9z"/>
+                    </svg>
+                </span>
+                <h1 class="hero-stagger" style="--stagger: 60ms;">Real Mandarin,<br>with Mia.</h1>
+                <p class="hero-sub hero-stagger" style="--stagger: 120ms;">Solo 1-on-1 &amp; 2-person online classes. Clear tones, real speaking, zero pressure.</p>
+                <div class="hero-actions hero-stagger" style="--stagger: 180ms;">
+                    <a href="#book" class="btn btn-primary">Book a Trial</a>
+                    <a href="#about" class="text-link watch-intro-link">Watch intro <span class="btn-arrow btn-arrow-right" aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-proof hero-stagger" style="--stagger: 240ms;">
+                    <span class="stars" aria-hidden="true">★</span>
+                    {{ $d.stats.rating }} · {{ len $reviews }} reviews · {{ $d.stats.lessons }} lessons
                 </div>
             </div>
 
-            <aside class="profile-card" aria-label="Mia Zhao teacher profile">
-                <div class="profile-video">
-                    <iframe
-                        src="https://www.youtube.com/embed/q0MTX_50vpY?rel=0&controls=1&modestbranding=1&playsinline=1"
-                        title="Mia Zhao introduction video"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="profile-socials" aria-label="Social media links">
-                    <a href="https://www.youtube.com/@miazhaomandarin" class="profile-social-link youtube" target="_blank" rel="noopener" aria-label="Mia Zhao on YouTube">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor" d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5a3 3 0 0 0-2.1 2.1A31.5 31.5 0 0 0 2 12a31.5 31.5 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 22 12a31.5 31.5 0 0 0-.4-4.8z"/>
-                            <path fill="white" d="M10 15.4V8.6l5.8 3.4L10 15.4z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.instagram.com/miazhaomandarin" class="profile-social-link instagram" target="_blank" rel="noopener" aria-label="Mia Zhao on Instagram">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="17" cy="7" r="1.2" fill="currentColor"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.tiktok.com/@miazhaomandarin" class="profile-social-link tiktok" target="_blank" rel="noopener" aria-label="Mia Zhao on TikTok">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="currentColor" d="M16.6 3.4c.5 2.2 1.8 3.5 4 3.8v3.1a7 7 0 0 1-3.9-1.2v6.3c0 3.3-2.2 5.5-5.4 5.5-3 0-5.3-1.9-5.3-4.7 0-3 2.4-4.9 5.8-4.9.4 0 .7 0 1 .1v3.1a4 4 0 0 0-1.2-.2c-1.4 0-2.4.7-2.4 1.8 0 1.1.9 1.8 2.1 1.8 1.4 0 2.2-.8 2.2-2.5V3.4h3.1z"/>
-                        </svg>
-                    </a>
-                    <a href="mailto:mia@miazhao.com" class="profile-primary-email" aria-label="Email Mia Zhao at mia@miazhao.com">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z"/>
-                            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/>
-                        </svg>
-                        <span>
-                            <strong>Email Mia</strong>
-                            <small>mia@miazhao.com</small>
-                        </span>
-                    </a>
-                </div>
-                <div class="profile-details">
-                    <div class="mini-stat">
-                        <strong>5+</strong>
-                        <span>years teaching</span>
+            <div class="hero-visual">
+                <div class="hero-blob-backdrop" aria-hidden="true"></div>
+                <div class="hero-blob-frame" id="portraitFrame">
+                    {{ if $d.about.photo }}
+                    <img
+                        src="{{ $d.about.photo | relURL }}"
+                        alt="{{ $d.about.photo_caption }}"
+                        class="hero-photo"
+                        id="portraitImg"
+                        onerror="document.getElementById('portraitImg').style.display='none';document.getElementById('portraitFallback').style.display='flex';">
+                    <div class="portrait-fallback" id="portraitFallback" style="display: none;">
+                        <img src="{{ "/logo.png" | relURL }}" alt="{{ $d.brand.name }}">
+                        <p><strong>{{ $d.brand.name }} ({{ $d.brand.chinese_name }})</strong></p>
                     </div>
-                    <div class="mini-stat">
-                        <strong>1,100+</strong>
-                        <span>online lessons</span>
+                    {{ else }}
+                    <div class="portrait-fallback">
+                        <img src="{{ "/logo.png" | relURL }}" alt="{{ $d.brand.name }}">
+                        <p><strong>{{ $d.brand.name }} ({{ $d.brand.chinese_name }})</strong></p>
                     </div>
-                    <div class="mini-stat">
-                        <strong>5.0</strong>
-                        <span>student rating</span>
-                    </div>
-                </div>
-                <ul class="credential-list">
-                    <li>B.A. in Chinese Language and Literature, Beijing Normal University.</li>
-                    <li>Mandarin Proficiency Test Level 1-B; certified high school Chinese teacher.</li>
-                    <li>Clear English support for complete beginners.</li>
-                </ul>
-            </aside>
-        </section>
-
-        <section class="section" id="lessons">
-            <div class="section-heading">
-                <p class="section-label">Lessons</p>
-                <h2>Private Mandarin lessons for your goals.</h2>
-                <p class="section-intro">
-                    Start from zero, improve conversation, or prepare for a specific goal. Every class gives you
-                    clear practice and usable Chinese.
-                </p>
-            </div>
-
-            <div class="lesson-grid">
-                <article class="lesson-card">
-                    <div class="number">Option 01</div>
-                    <h3>Foundation Mandarin</h3>
-                    <p>Start with pinyin, tones, core grammar, and everyday sentences you can use right away.</p>
-                    <ul>
-                        <li>Pronunciation from lesson one</li>
-                        <li>Clear sentence patterns</li>
-                        <li>Practice between classes</li>
-                    </ul>
-                </article>
-
-                <article class="lesson-card">
-                    <div class="number">Option 02</div>
-                    <h3>Conversation Coaching</h3>
-                    <p>Turn what you know into smoother, more natural speaking with correction and guided practice.</p>
-                    <ul>
-                        <li>Useful speaking topics</li>
-                        <li>Real-life role play</li>
-                        <li>Personal vocabulary notes</li>
-                    </ul>
-                </article>
-
-                <article class="lesson-card">
-                    <div class="number">Option 03</div>
-                    <h3>Goal-Focused Chinese</h3>
-                    <p>Prepare for HSK, AP Chinese, business, travel, family, or heritage learning with a focused plan.</p>
-                    <ul>
-                        <li>Custom study plan</li>
-                        <li>Exam or life-use support</li>
-                        <li>Regular progress checks</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="results">
-            <div class="section-heading">
-                <p class="section-label">Student feedback</p>
-                <h2>Learners stay because lessons are clear, prepared, and easy to follow.</h2>
-                <p class="section-intro">
-                    Students often mention Mia's patience, structure, pronunciation support, and organized notes after class.
-                </p>
-            </div>
-
-            <div class="proof-grid">
-                <article class="proof-card">
-                    <strong class="rating-number">5.0</strong>
-                    <p>22 public reviews and 1,100+ online lessons taught when this page was refreshed.</p>
-                </article>
-
-                <div class="review-grid">
-                    <article class="review-card">
-                        <blockquote>"Patient, well-prepared, and clear."</blockquote>
-                        <cite>Common student review themes</cite>
-                    </article>
-                    <article class="review-card">
-                        <blockquote>"Manageable and enjoyable."</blockquote>
-                        <cite>Beginner learning experience</cite>
-                    </article>
-                    <article class="review-card">
-                        <blockquote>"Super kind, very patient."</blockquote>
-                        <cite>HSK progress feedback</cite>
-                    </article>
-                </div>
-            </div>
-
-            {{ $reviews := where site.RegularPages "Section" "reviews" }}
-            <div class="all-reviews" aria-label="All reviews">
-                <div class="all-reviews-header">
-                    <h3>All reviews</h3>
-                    <span>{{ len $reviews }} reviews</span>
-                </div>
-
-                <div class="review-rail" tabindex="0" aria-label="Scrollable list of student reviews">
-                    {{ range $reviews.ByDate.Reverse }}
-                    {{ $reviewer := .Params.reviewer | default .Title }}
-                    {{ $displayReviewer := $reviewer }}
-                    {{ $displayReviewer = printf "%s****" (upper (printf "%.1s" $reviewer)) }}
-                    <article class="full-review-card">
-                        <div class="review-meta">
-                            <div>
-                                <strong>{{ $displayReviewer }}</strong>
-                                <span>{{ .Date.Format "January 2, 2006" }}</span>
-                            </div>
-                            <span class="review-stars">{{ .Params.rating | default "5.0" }}</span>
-                        </div>
-                        <div class="review-quote">{{ .Content }}</div>
-                    </article>
                     {{ end }}
                 </div>
-                <div class="review-progress" aria-hidden="true">
-                    <div class="review-progress-bar"></div>
+                <span class="sticker sticker-hello" aria-hidden="true">
+                    <span class="hello-pinyin">nǐ hǎo</span>
+                    <span class="hello-hanzi">你好!</span>
+                </span>
+                <span class="sticker sticker-canada">🇨🇦 Based in {{ $d.brand.location }}</span>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT MIA + INTRO VIDEO -->
+        <section class="section" id="about">
+            <div class="wrap about-grid">
+                <div class="reveal">
+                    <div class="cinema-frame">
+                        <iframe
+                            id="introVideo"
+                            src="{{ $d.brand.youtube_intro_embed }}"
+                            title="Mia Zhao Mandarin introduction video"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="cinema-strip">
+                        <span class="cinema-label">Meet {{ $d.brand.name }} ({{ $d.brand.chinese_name }})</span>
+                        <div class="cinema-links">
+                            <a href="{{ $d.brand.socials.youtube }}" class="social-pill youtube" target="_blank" rel="noopener" aria-label="YouTube">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="currentColor" d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5a3 3 0 0 0-2.1 2.1A31.5 31.5 0 0 0 2 12a31.5 31.5 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 22 12a31.5 31.5 0 0 0-.4-4.8z"/>
+                                    <path fill="#fff" d="M10 15.4V8.6l5.8 3.4L10 15.4z"/>
+                                </svg>
+                            </a>
+                            <a href="{{ $d.brand.socials.instagram }}" class="social-pill instagram" target="_blank" rel="noopener" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="17" cy="7" r="1.2" fill="currentColor"/>
+                                </svg>
+                            </a>
+                            <a href="{{ $d.brand.socials.tiktok }}" class="social-pill tiktok" target="_blank" rel="noopener" aria-label="TikTok">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="currentColor" d="M16.6 3.4c.5 2.2 1.8 3.5 4 3.8v3.1a7 7 0 0 1-3.9-1.2v6.3c0 3.3-2.2 5.5-5.4 5.5-3 0-5.3-1.9-5.3-4.7 0-3 2.4-4.9 5.8-4.9.4 0 .7 0 1 .1v3.1a4 4 0 0 0-1.2-.2c-1.4 0-2.4.7-2.4 1.8 0 1.1.9 1.8 2.1 1.8 1.4 0 2.2-.8 2.2-2.5V3.4h3.1z"/>
+                                </svg>
+                            </a>
+                            <span class="email-pill-group">
+                                <a href="mailto:{{ $d.brand.email_primary }}" class="email-pill">{{ $d.brand.email_primary }}</a>
+                                <button type="button" class="email-pill-copy" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy email">
+                                    <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                    <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal" style="--delay: 90ms;">
+                    <h2 class="section-title">{{ $d.about.headline }}</h2>
+                    <p class="about-subline">{{ $d.about.subline }}</p>
+                    <p class="about-bio">{{ $d.about.bio }}</p>
+
+                    <div class="stat-row">
+                        {{ range $d.about.highlights }}
+                        <div class="stat-item">
+                            <strong>{{ .value }}</strong>
+                            <span>{{ .label }}</span>
+                        </div>
+                        {{ end }}
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="band" id="approach">
-            <div class="section">
-                <div class="section-heading">
-                    <p class="section-label">How lessons work</p>
-                    <h2>Clear structure. Real conversation. Better pronunciation.</h2>
-                    <p class="section-intro">
-                        Each lesson has one job: understand the point, practice it out loud, and know what to review next.
-                    </p>
+        <!-- 3. LESSONS & PRICING -->
+        <section class="section" id="lessons">
+            <div class="wrap">
+                <div class="reveal">
+                    <h2 class="section-title">Lessons &amp; Pricing.</h2>
+                    <p class="section-sub">Standard options are solo 1-on-1. Learning together? See 2-person lessons below.</p>
                 </div>
 
-                <div class="method-grid">
-                    <article class="method-card">
-                        <strong>Pronunciation first</strong>
-                        <p>Train tones, rhythm, and pinyin early so your Chinese sounds stable.</p>
-                    </article>
-                    <article class="method-card">
-                        <strong>Real conversation</strong>
-                        <p>Practice introductions, opinions, plans, routines, and stories you actually need.</p>
-                    </article>
-                    <article class="method-card">
-                        <strong>Simple grammar</strong>
-                        <p>Learn patterns you can use immediately, without long rule lists.</p>
-                    </article>
-                    <article class="method-card">
-                        <strong>After-class support</strong>
-                        <p>Get notes and review tools so practice continues after class.</p>
-                    </article>
+                <div class="tracks-strip reveal" style="--delay: 60ms;">
+                    {{ range $d.tracks }}
+                    <div class="track-item">
+                        <span class="track-item-num">{{ .num }}</span>
+                        <h3>{{ .name }}</h3>
+                        <p>{{ .subtitle }}</p>
+                    </div>
+                    {{ end }}
                 </div>
-            </div>
-        </section>
 
-        <section class="section" id="book">
-            <div class="booking-grid">
-                <div class="booking-copy section-heading">
-                    <p class="section-label">Book</p>
-                    <h2>Start with the right lesson.</h2>
-                    <p class="section-intro">
-                        New students usually begin with a trial. Returning students can book a full private lesson directly.
-                    </p>
+                <div class="pricing-grid">
+                    <!-- Trial Lesson (Lively Leaf-Emerald) -->
+                    <article class="price-card price-card-featured reveal" style="--delay: 80ms;">
+                        <div class="price-top">
+                            <div>
+                                <span class="price-eyebrow">{{ $d.pricing.trial.badge }}</span>
+                                <h3>{{ $d.pricing.trial.title }}</h3>
+                            </div>
+                            {{ if or $d.pricing.trial.price $d.pricing.trial.duration }}
+                            <div class="price-figure">
+                                {{ with $d.pricing.trial.price }}<strong>{{ . }}</strong>{{ end }}
+                                {{ with $d.pricing.trial.duration }}<span>{{ . }}</span>{{ end }}
+                            </div>
+                            {{ end }}
+                        </div>
+                        <ul class="clean-list">
+                            {{ range $d.pricing.trial.includes }}
+                            <li>{{ . }}</li>
+                            {{ end }}
+                        </ul>
+                        <div class="price-action">
+                            <a href="#trial-calendar" class="btn btn-primary trial-calendar-link">{{ $d.pricing.trial.cta }} <span class="btn-arrow btn-arrow-down" aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
 
-                    <div class="booking-paths">
-                        <article class="booking-path-card featured">
-                            <span class="booking-path-label">New students</span>
-                            <h3>Book a trial lesson</h3>
-                            <p>Choose a time, share your goals, and get a simple plan for your next steps.</p>
-                            <a href="#trial-calendar" class="button button-primary trial-calendar-link">Book a trial lesson</a>
-                        </article>
-
-                        <article class="booking-path-card">
-                            <span class="booking-path-label">Returning students</span>
-                            <h3>Book a 50-minute private lesson</h3>
-                            <p>For current or returning students ready for a regular one-on-one lesson.</p>
+                    <!-- 50-Min Private Lesson (Crisp White) -->
+                    <article class="price-card price-card-light reveal" style="--delay: 140ms;">
+                        <div class="price-top">
+                            <div>
+                                <span class="price-eyebrow">{{ $d.pricing.private.badge }}</span>
+                                <h3>{{ $d.pricing.private.title }}</h3>
+                            </div>
+                            {{ if or $d.pricing.private.single_price $d.pricing.private.duration }}
+                            <div class="price-figure">
+                                {{ with $d.pricing.private.single_price }}<strong>{{ . }}</strong>{{ end }}
+                                {{ with $d.pricing.private.duration }}<span>{{ . }} · {{ $d.pricing.private.single_label }}</span>{{ end }}
+                            </div>
+                            {{ end }}
+                        </div>
+                        <ul class="clean-list">
+                            {{ range $d.pricing.private.includes }}
+                            <li>{{ . }}</li>
+                            {{ end }}
+                        </ul>
+                        {{ with $d.pricing.private.packages }}
+                        <div class="pack-list">
+                            {{ range . }}
+                            <div class="pack-row">
+                                <strong>{{ .name }}</strong>
+                                {{ with .price }}<span>{{ . }}</span>{{ end }}
+                            </div>
+                            {{ end }}
+                            {{ with $d.pricing.private.packages_note }}
+                            <div class="pack-email-row">
+                                <a href="mailto:{{ $d.brand.email_primary }}?subject={{ $d.pricing.private.packages_email_subject | urlquery }}" class="pack-email">
+                                    <span>{{ . }}</span>
+                                    <span aria-hidden="true">→</span>
+                                </a>
+                                <button type="button" class="copy-email-btn" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy {{ $d.brand.email_primary }}">
+                                    <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                    <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span class="copy-btn-text">Copy {{ $d.brand.email_primary }}</span>
+                                </button>
+                            </div>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                        <div class="price-action">
                             <button
                                 type="button"
-                                class="button button-secondary private-lesson-button"
+                                class="btn btn-outline"
                                 data-cal-link="mia-zhao/mandarin-50"
                                 data-cal-namespace="mandarin-50"
                                 data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
-                                Book a private lesson
+                                {{ $d.pricing.private.cta }}
                             </button>
-                        </article>
+                        </div>
+                    </article>
+                </div>
+
+                {{ with $d.pricing.duo }}
+                <div class="duo-banner reveal" style="--delay: 80ms;">
+                    <div class="duo-copy">
+                        <span class="price-eyebrow">{{ .badge }}</span>
+                        <h3>{{ .title }}</h3>
+                        <p>{{ .note }}</p>
+                    </div>
+                    <div class="duo-aside">
+                        {{ if or .price .price_label }}
+                        <div class="duo-price">
+                            {{ with .price }}<strong>{{ . }}</strong>{{ end }}
+                            {{ with .price_label }}<span>{{ . }}</span>{{ end }}
+                        </div>
+                        {{ end }}
+                        <div class="duo-cta-group">
+                            <a href="mailto:{{ $d.brand.email_primary }}?subject={{ .email_subject | urlquery }}" class="btn btn-outline">{{ .cta }}</a>
+                            <button type="button" class="copy-email-btn copy-email-btn-lg" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy {{ $d.brand.email_primary }}">
+                                <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                                <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span class="copy-btn-text">Copy {{ $d.brand.email_primary }}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </section>
+
+        <!-- 4. FREE STUDY TOOLS (SOFT WAVE BAND) -->
+        <svg class="wave-edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="currentColor" d="M0,32 C320,0 560,48 960,18 C1180,2 1340,28 1440,16 L1440,48 L0,48 Z"/>
+        </svg>
+        <section class="wave-band" id="tools">
+            <div class="wrap">
+                <div class="reveal">
+                    <div class="section-title-row">
+                        <h2 class="section-title">Free Study Tools.</h2>
+                        <svg class="hand-doodle" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <path d="M5 20c5-8 14-12 22-7M22 8l5 5-6 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="section-sub">Built for my students—free for anyone to try.</p>
+                </div>
+
+                <div class="tools-grid">
+                    {{ range $index, $tool := $d.tools }}
+                    <a href="{{ if $tool.external }}{{ $tool.url }}{{ else }}{{ $tool.url | relURL }}{{ end }}"
+                       class="tool-card reveal {{ if eq $index 0 }}tone-peach{{ else }}tone-sage{{ end }}"
+                       style="--delay: {{ mul $index 90 }}ms;"
+                       {{ if or $tool.external $tool.new_tab }}target="_blank" rel="noopener"{{ end }}>
+                        <span class="tool-tag">{{ $tool.tag }}</span>
+                        <h3>{{ $tool.title }}</h3>
+                        <p>{{ $tool.description }}</p>
+                        <span class="tool-cta">{{ $tool.cta }} <span class="tool-arrow" aria-hidden="true">{{ if or $tool.external $tool.new_tab }}↗{{ else }}→{{ end }}</span></span>
+                        {{ with $tool.preview_url }}
+                        {{- $previewSrc := cond (hasPrefix . "http") . (. | relURL) -}}
+                        {{- $isYt := eq $tool.preview_type "youtube" -}}
+                        {{- $isImg := eq $tool.preview_type "image" -}}
+                        <div class="tool-preview" aria-hidden="true">
+                            <div class="tool-preview-bar">
+                                <span class="preview-dot preview-dot-coral"></span>
+                                <span class="preview-dot preview-dot-butter"></span>
+                                <span class="preview-dot preview-dot-mint"></span>
+                                <span class="tool-preview-label">{{ $tool.preview_label | default $tool.title }}</span>
+                            </div>
+                            {{ if $isImg }}
+                            <div class="tool-preview-stage is-image">
+                                <img
+                                    src="{{ $previewSrc }}"
+                                    alt="{{ $tool.title }} preview"
+                                    class="tool-preview-img"
+                                    loading="lazy">
+                            </div>
+                            {{ else }}
+                            <div class="tool-preview-stage {{ if $isYt }}is-youtube{{ else }}is-page{{ end }}">
+                                <iframe
+                                    data-preview-src="{{ $previewSrc }}"
+                                    title="{{ $tool.title }} preview"
+                                    tabindex="-1"
+                                    loading="lazy"></iframe>
+                            </div>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </a>
+                    {{ end }}
+                </div>
+            </div>
+        </section>
+        <svg class="wave-edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="currentColor" d="M0,0 L1440,0 L1440,20 C1140,46 860,6 480,30 C240,44 90,22 0,32 Z"/>
+        </svg>
+
+        <!-- 5. STUDENT REVIEWS -->
+        <section class="section" id="reviews">
+            <div class="wrap">
+                <div class="reviews-head reveal">
+                    <div>
+                        <h2 class="section-title">Student Words.</h2>
+                        <p class="section-sub">From real 1-on-1 students.</p>
+                    </div>
+
+                    <div class="reviews-controls">
+                        <span class="rating-pill"><span class="stars" aria-hidden="true">★</span>{{ $d.stats.rating }} · {{ len $reviews }} reviews</span>
+                        <div class="rail-nav" aria-label="Review controls">
+                            <button type="button" class="rail-btn" id="reviewPrev" aria-label="Previous review">←</button>
+                            <span class="rail-counter" id="reviewCounter">1 / {{ len $reviews }}</span>
+                            <button type="button" class="rail-btn" id="reviewNext" aria-label="Next review">→</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="booking-panel" id="trial-calendar">
-                    <h3>Book your trial lesson</h3>
-                    <p>Choose a time below, then answer a few quick questions to confirm.</p>
+                <div class="review-rail" id="reviewRail" tabindex="0" aria-label="Student reviews">
+                    {{ range $reviews.ByDate.Reverse }}
+                    {{ $reviewer := .Params.reviewer | default .Title }}
+                    {{ $displayReviewer := printf "%s****" (upper (printf "%.1s" $reviewer)) }}
+                    <article class="review-card">
+                        <div class="review-meta">
+                            <div>
+                                <span class="reviewer-name">{{ $displayReviewer }}</span>
+                                <span class="review-date">{{ .Date.Format "Jan 2006" }}</span>
+                            </div>
+                            <span class="review-stars" aria-label="5 stars">★★★★★</span>
+                        </div>
+                        <div class="review-body">{{ .Content }}</div>
+                    </article>
+                    {{ end }}
+                </div>
+            </div>
+        </section>
 
-                    <div class="cal-inline-shell">
-                        <div id="my-cal-inline-trial"></div>
+        <!-- 6. FAQ -->
+        <section class="section" id="faq">
+            <div class="wrap faq-grid">
+                <div class="reveal">
+                    <h2 class="section-title">Quick Answers.</h2>
+                    <p class="section-sub">Have a question? Reach out anytime.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="email-pill-group">
+                            <a href="mailto:{{ $d.brand.email_primary }}" class="email-pill">{{ $d.brand.email_primary }}</a>
+                            <button type="button" class="email-pill-copy" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy email">
+                                <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                                <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </button>
+                        </span>
                     </div>
                 </div>
+
+                <div class="faq-list reveal" style="--delay: 80ms;">
+                    {{ range $index, $item := $d.faqs }}
+                    <details class="faq-item" {{ if eq $index 0 }}open{{ end }}>
+                        <summary>
+                            <span>{{ $item.q }}</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="faq-answer">{{ $item.a }}</div>
+                    </details>
+                    {{ end }}
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BOOKING -->
+        <section class="section" id="book">
+            <div class="wrap">
+                <div class="book-head reveal">
+                    <div>
+                        <h2 class="section-title">Book your trial.</h2>
+                        <p class="section-sub">Pick a time in your local time zone.</p>
+                    </div>
+
+                    <div class="returning-bar">
+                        <span>Returning student?</span>
+                        <button
+                            type="button"
+                            class="btn btn-outline"
+                            data-cal-link="mia-zhao/mandarin-50"
+                            data-cal-namespace="mandarin-50"
+                            data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
+                            Book 50-Min Class
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-shell reveal" style="--delay: 70ms;" id="trial-calendar">
+                    <div id="my-cal-inline-trial"></div>
+                </div>
+
+                <p class="book-email-note">
+                    Questions first?
+                    <span class="email-inline">
+                        <a href="mailto:{{ $d.brand.email_primary }}">{{ $d.brand.email_primary }}</a>
+                        <button type="button" class="copy-email-btn" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy email">
+                            <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span class="copy-btn-text">Copy</span>
+                        </button>
+                    </span>
+                </p>
             </div>
         </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <div class="footer-inner">
-            <p>&copy; 2026 Mia Zhao. Independent online Mandarin lessons.</p>
-            <p>Contact: <a href="mailto:mia@miazhao.com">mia@miazhao.com</a> / <a href="mailto:miazhaomandarin@gmail.com">miazhaomandarin@gmail.com</a></p>
+            <div class="footer-brand">
+                <span>&copy; 2026 {{ $d.brand.name }} ({{ $d.brand.chinese_name }}) · Based in {{ $d.brand.location }}.</span>
+            </div>
+            <div class="footer-links">
+                <span class="email-inline">
+                    <a href="mailto:{{ $d.brand.email_primary }}">{{ $d.brand.email_primary }}</a>
+                    <button type="button" class="copy-email-btn" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy email">
+                        <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </button>
+                </span>
+                <span class="email-inline">
+                    <a href="mailto:{{ $d.brand.email_backup }}">{{ $d.brand.email_backup }}</a>
+                    <button type="button" class="copy-email-btn" data-copy-email="{{ $d.brand.email_backup }}" aria-label="Copy {{ $d.brand.email_backup }}" title="Copy backup email">
+                        <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </button>
+                </span>
+                <a href="https://words.miazhao.com/" target="_blank" rel="noopener">Vocabulary ↗</a>
+                <a href="{{ "/pinyin/" | relURL }}" target="_blank" rel="noopener">Pinyin Tool ↗</a>
+                <a href="{{ $d.brand.socials.youtube }}" target="_blank" rel="noopener">YouTube ↗</a>
+            </div>
         </div>
-</footer>
-<a href="#top" class="back-to-top" aria-label="Back to top">Top</a>
+    </footer>
+
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+    <a href="#top" class="back-to-top" aria-label="Back to top">↑ Top</a>
 </div>
 
 <script type="text/javascript">
-    document.querySelectorAll(".trial-calendar-link").forEach(function (link) {
-        link.addEventListener("click", function (event) {
-            var calendarPanel = document.querySelector("#trial-calendar");
-            if (!calendarPanel) {
+    (function () {
+        var introFrame = document.getElementById("introVideo");
+        var introPlayer = null;
+        var introPlayerReady = false;
+        var pendingPlay = false;
+        var fallbackTimer = null;
+
+        function triggerPlayWithFallback() {
+            if (!introFrame) {
                 return;
             }
+            if (introPlayerReady && introPlayer && typeof introPlayer.playVideo === "function") {
+                try {
+                    introPlayer.playVideo();
+                } catch (e) {}
+            } else {
+                pendingPlay = true;
+                if (introFrame.contentWindow) {
+                    introFrame.contentWindow.postMessage(JSON.stringify({
+                        event: "command",
+                        func: "playVideo",
+                        args: []
+                    }), "*");
+                }
+            }
 
+            if (fallbackTimer) {
+                window.clearTimeout(fallbackTimer);
+            }
+            fallbackTimer = window.setTimeout(function () {
+                if (introPlayerReady && introPlayer && typeof introPlayer.getPlayerState === "function") {
+                    var state = introPlayer.getPlayerState();
+                    if (state !== 1 && state !== 3) {
+                        if (typeof introPlayer.mute === "function") {
+                            introPlayer.mute();
+                        }
+                        if (typeof introPlayer.playVideo === "function") {
+                            introPlayer.playVideo();
+                        }
+                    }
+                    return;
+                }
+                if (!introFrame.dataset.autoplayed) {
+                    introFrame.dataset.autoplayed = "1";
+                    try {
+                        var url = new URL(introFrame.src);
+                        url.searchParams.set("autoplay", "1");
+                        url.searchParams.set("mute", "1");
+                        url.searchParams.set("enablejsapi", "1");
+                        introFrame.src = url.toString();
+                    } catch (e) {
+                        var sep = introFrame.src.indexOf("?") === -1 ? "?" : "&";
+                        introFrame.src = introFrame.src + sep + "autoplay=1&mute=1&enablejsapi=1";
+                    }
+                }
+            }, 900);
+        }
+
+        function initIntroPlayer() {
+            if (!introFrame || introPlayer || !window.YT || !window.YT.Player) {
+                return;
+            }
+            introPlayer = new window.YT.Player("introVideo", {
+                events: {
+                    onReady: function () {
+                        introPlayerReady = true;
+                        if (pendingPlay) {
+                            pendingPlay = false;
+                            triggerPlayWithFallback();
+                        }
+                    }
+                }
+            });
+        }
+
+        if (introFrame) {
+            if (window.YT && window.YT.Player) {
+                initIntroPlayer();
+            } else {
+                var prevReady = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = function () {
+                    if (typeof prevReady === "function") {
+                        prevReady();
+                    }
+                    initIntroPlayer();
+                };
+                if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+                    var apiScript = document.createElement("script");
+                    apiScript.src = "https://www.youtube.com/iframe_api";
+                    apiScript.async = true;
+                    document.head.appendChild(apiScript);
+                }
+            }
+        }
+
+        document.querySelectorAll(".watch-intro-link").forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                var aboutSection = document.querySelector("#about");
+                if (!aboutSection) {
+                    return;
+                }
+                event.preventDefault();
+                aboutSection.scrollIntoView({ behavior: "smooth", block: "center" });
+                window.history.replaceState(null, "", "#about");
+                triggerPlayWithFallback();
+            });
+        });
+    })();
+
+    document.querySelectorAll(".trial-calendar-link").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            var calendarShell = document.querySelector("#trial-calendar");
+            if (!calendarShell) {
+                return;
+            }
             event.preventDefault();
-            calendarPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            calendarShell.scrollIntoView({ behavior: "smooth", block: "start" });
             window.history.replaceState(null, "", "#trial-calendar");
-
-            calendarPanel.classList.remove("is-highlighted");
-            void calendarPanel.offsetWidth;
-            calendarPanel.classList.add("is-highlighted");
+            calendarShell.classList.remove("is-highlighted");
+            void calendarShell.offsetWidth;
+            calendarShell.classList.add("is-highlighted");
         });
     });
 
-    document.querySelectorAll(".review-rail").forEach(function (rail) {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    (function () {
+        var rail = document.getElementById("reviewRail");
+        var prevBtn = document.getElementById("reviewPrev");
+        var nextBtn = document.getElementById("reviewNext");
+        var counter = document.getElementById("reviewCounter");
+        if (!rail) {
             return;
         }
 
-        var progressBar = rail.parentElement.querySelector(".review-progress-bar");
-        var cards = Array.prototype.slice.call(rail.querySelectorAll(".full-review-card"));
+        var cards = Array.prototype.slice.call(rail.querySelectorAll(".review-card"));
+        var total = cards.length;
         var currentIndex = 0;
-        var isPaused = false;
-        var resumeTimer;
-        var autoplayTimer;
-        var autoplayDelay = 6000;
 
-        function restartProgress() {
-            if (!progressBar) {
+        function updateCounter() {
+            if (counter && total) {
+                counter.textContent = (currentIndex + 1) + " / " + total;
+            }
+        }
+
+        function goTo(index) {
+            if (!total) {
                 return;
             }
-
-            progressBar.classList.remove("is-running", "is-paused");
-            void progressBar.offsetWidth;
-            progressBar.classList.add("is-running");
+            currentIndex = (index + total) % total;
+            var target = cards[currentIndex];
+            rail.scrollTo({
+                left: target.offsetLeft - rail.offsetLeft,
+                behavior: "smooth"
+            });
+            updateCounter();
         }
 
-        function scheduleNext() {
-            window.clearTimeout(autoplayTimer);
-            autoplayTimer = window.setTimeout(function () {
-                if (isPaused || !cards.length || rail.scrollWidth <= rail.clientWidth) {
-                    scheduleNext();
+        if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+                goTo(currentIndex - 1);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+                goTo(currentIndex + 1);
+            });
+        }
+
+        rail.addEventListener("scroll", function () {
+            var nearest = 0;
+            var minDist = Infinity;
+            cards.forEach(function (card, idx) {
+                var dist = Math.abs((card.offsetLeft - rail.offsetLeft) - rail.scrollLeft);
+                if (dist < minDist) {
+                    minDist = dist;
+                    nearest = idx;
+                }
+            });
+            currentIndex = nearest;
+            updateCounter();
+        }, { passive: true });
+
+        updateCounter();
+    })();
+
+    var siteHeader = document.querySelector(".site-header");
+    var backToTop = document.querySelector(".back-to-top");
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.header-nav a[href^="#"]'));
+    var navSections = navLinks.map(function (link) {
+        var target = document.querySelector(link.getAttribute("href"));
+        return target ? { link: link, target: target } : null;
+    }).filter(Boolean);
+
+    var syncScrollState = function () {
+        var y = window.scrollY;
+        if (siteHeader) {
+            siteHeader.classList.toggle("is-scrolled", y > 20);
+        }
+        if (backToTop) {
+            backToTop.classList.toggle("is-visible", y > 480);
+        }
+        if (navSections.length) {
+            var active = null;
+            var offset = y + 140;
+            navSections.forEach(function (item) {
+                if (item.target.offsetTop <= offset) {
+                    active = item.link;
+                }
+            });
+            navSections.forEach(function (item) {
+                item.link.classList.toggle("is-active", item.link === active);
+            });
+        }
+    };
+    syncScrollState();
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+
+    // Scroll-triggered reveals with progressive enhancement
+    (function () {
+        var reveals = document.querySelectorAll(".reveal");
+        if (!reveals.length) {
+            return;
+        }
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+            return;
+        }
+        document.documentElement.classList.add("has-motion");
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+        reveals.forEach(function (el) {
+            observer.observe(el);
+        });
+    })();
+
+    // Lazy-load tool hover previews on desktop fine pointer
+    (function () {
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            return;
+        }
+        document.querySelectorAll(".tool-card").forEach(function (card) {
+            var loadPreview = function () {
+                if (window.innerWidth <= 760) {
                     return;
                 }
+                var frame = card.querySelector("iframe[data-preview-src]");
+                if (!frame || frame.getAttribute("src")) {
+                    return;
+                }
+                frame.addEventListener("load", function () {
+                    frame.classList.add("is-loaded");
+                }, { once: true });
+                frame.setAttribute("src", frame.getAttribute("data-preview-src"));
+            };
+            card.addEventListener("mouseenter", loadPreview, { once: true });
+            card.addEventListener("focusin", loadPreview, { once: true });
+        });
+    })();
 
-                currentIndex = (currentIndex + 1) % cards.length;
-                rail.scrollTo({ left: cards[currentIndex].offsetLeft - rail.offsetLeft, behavior: "smooth" });
-                restartProgress();
-                scheduleNext();
-            }, autoplayDelay);
+    // One-click copy for every email link
+    (function () {
+        var toast = document.getElementById("copyToast");
+        var toastTimer;
+
+        function showToast(text) {
+            if (!toast) {
+                return;
+            }
+            toast.textContent = text;
+            toast.classList.add("is-visible");
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(function () {
+                toast.classList.remove("is-visible");
+            }, 2000);
         }
 
-        function pause() {
-            isPaused = true;
-            window.clearTimeout(resumeTimer);
-            if (progressBar) {
-                progressBar.classList.add("is-paused");
+        function fallbackCopy(text) {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+            } finally {
+                document.body.removeChild(ta);
             }
         }
 
-        function resumeSoon() {
-            window.clearTimeout(resumeTimer);
-            resumeTimer = window.setTimeout(function () {
-                isPaused = false;
-                if (progressBar) {
-                    progressBar.classList.remove("is-paused");
+        document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+            var labelEl = btn.querySelector(".copy-btn-text");
+            var originalLabel = labelEl ? labelEl.textContent : "";
+            var resetTimer;
+
+            btn.addEventListener("click", function () {
+                var email = btn.getAttribute("data-copy-email");
+                if (!email) {
+                    return;
                 }
-            }, 1200);
-        }
+                var finish = function () {
+                    btn.classList.add("is-copied");
+                    if (labelEl) {
+                        labelEl.textContent = "Copied";
+                    }
+                    showToast("Copied " + email);
+                    window.clearTimeout(resetTimer);
+                    resetTimer = window.setTimeout(function () {
+                        btn.classList.remove("is-copied");
+                        if (labelEl) {
+                            labelEl.textContent = originalLabel;
+                        }
+                    }, 1800);
+                };
 
-        rail.addEventListener("mouseenter", pause);
-        rail.addEventListener("mouseleave", resumeSoon);
-        rail.addEventListener("focusin", pause);
-        rail.addEventListener("focusout", resumeSoon);
-        rail.addEventListener("touchstart", pause, { passive: true });
-        rail.addEventListener("touchend", resumeSoon, { passive: true });
-        rail.addEventListener("wheel", resumeSoon, { passive: true });
-        rail.addEventListener("scroll", function () {
-            var nearestIndex = 0;
-            var smallestDistance = Infinity;
-
-            cards.forEach(function (card, index) {
-                var distance = Math.abs(card.offsetLeft - rail.offsetLeft - rail.scrollLeft);
-                if (distance < smallestDistance) {
-                    smallestDistance = distance;
-                    nearestIndex = index;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(finish, function () {
+                        fallbackCopy(email);
+                        finish();
+                    });
+                } else {
+                    fallbackCopy(email);
+                    finish();
                 }
             });
-
-            currentIndex = nearestIndex;
-        }, { passive: true });
-
-        restartProgress();
-        scheduleNext();
-    });
-
-    var backToTop = document.querySelector(".back-to-top");
-    if (backToTop) {
-        var updateBackToTop = function () {
-            backToTop.classList.toggle("is-visible", window.scrollY > 420);
-        };
-
-        updateBackToTop();
-        window.addEventListener("scroll", updateBackToTop, { passive: true });
-    }
+        });
+    })();
 
     (function (C, A, L) {
         let p = function (a, ar) { a.q.push(ar); };
@@ -1629,11 +2820,11 @@
 
     Cal.ns.trial("inline", {
         elementOrSelector: "#my-cal-inline-trial",
-        config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true" },
-        calLink: "mia-zhao/trial",
+        config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true", "theme": "light" },
+        calLink: "mia-zhao/trial"
     });
 
-    Cal.ns.trial("ui", { "hideEventTypeDetails": false, "layout": "month_view" });
-    Cal.ns["mandarin-50"]("ui", { "hideEventTypeDetails": false, "layout": "month_view" });
+    Cal.ns.trial("ui", { "hideEventTypeDetails": false, "layout": "month_view", "theme": "light" });
+    Cal.ns["mandarin-50"]("ui", { "hideEventTypeDetails": false, "layout": "month_view", "theme": "light" });
 </script>
 {{ end }}

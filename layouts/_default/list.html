@@ -1,71 +1,47 @@
 {{ define "styles" }}
 <style>
-    header {
-        text-align: center;
-        margin-bottom: 3rem;
+    .list-header {
+        margin-bottom: 2rem;
     }
 
-    h1 {
-        font-family: 'ZCOOL+KuaiLe', cursive;
-        font-size: 3rem;
-        color: var(--primary);
-        margin-bottom: 0.5rem;
-        letter-spacing: -1px;
+    .list-header h1 {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 0.35rem;
     }
 
     .subtitle {
-        color: var(--text-muted);
-        font-size: 1.1rem;
-        font-weight: 500;
-    }
-
-    .section-title {
-        font-size: 0.875rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--text-muted);
-        margin-bottom: 1.5rem;
-        padding-left: 0.5rem;
+        color: var(--ink-soft);
+        font-size: 1rem;
     }
 
     .search-container {
-        max-width: 600px;
-        margin: 0 auto 2rem;
+        margin: 0 0 2rem;
         position: relative;
     }
 
     .search-input {
         width: 100%;
-        padding: 0.875rem 1rem 0.875rem 2.75rem;
+        padding: 0.78rem 1rem;
         font-size: 0.95rem;
-        font-family: 'Inter', sans-serif;
-        border: 2px solid #e5e7eb;
-        border-radius: 50px;
-        background: rgba(255, 255, 255, 0.9);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-        transition: all 0.2s ease;
+        font-family: var(--font-body);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--ink);
         outline: none;
+        transition: border-color 0.18s ease, background 0.18s ease;
     }
 
     .search-input:focus {
-        border-color: var(--primary);
-        box-shadow: 0 4px 20px rgba(45, 90, 39, 0.15);
-        background: white;
+        border-color: var(--bamboo);
+        background: var(--surface);
     }
 
     .search-input::placeholder {
-        color: var(--text-muted);
-    }
-
-    .search-icon {
-        position: absolute;
-        left: 1rem;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--text-muted);
-        font-size: 1rem;
-        pointer-events: none;
+        color: var(--ink-muted);
     }
 
     .search-results {
@@ -73,12 +49,13 @@
         top: calc(100% + 0.5rem);
         left: 0;
         right: 0;
-        background: white;
-        border-radius: 12px;
-        box-shadow: var(--shadow-hover);
-        max-height: 400px;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-lift);
+        max-height: 360px;
         overflow-y: auto;
-        z-index: 100;
+        z-index: 30;
         display: none;
     }
 
@@ -88,8 +65,7 @@
 
     .search-result-item {
         padding: 0.75rem 1rem;
-        border-bottom: 1px solid #f3f4f6;
-        transition: background 0.15s ease;
+        border-bottom: 1px solid var(--line);
     }
 
     .search-result-item:last-child {
@@ -97,24 +73,24 @@
     }
 
     .search-result-item:hover {
-        background: var(--primary-light);
+        background: var(--surface-warm);
     }
 
     .search-result-item a {
         display: block;
         text-decoration: none;
-        color: var(--secondary);
+        color: var(--ink);
     }
 
     .search-result-title {
-        font-weight: 600;
-        font-size: 0.9rem;
+        font-weight: 700;
+        font-size: 0.92rem;
         margin-bottom: 0.2rem;
     }
 
     .search-result-date {
-        font-size: 0.75rem;
-        color: var(--text-muted);
+        font-size: 0.76rem;
+        color: var(--ink-muted);
     }
 
     .search-result-tags {
@@ -125,151 +101,99 @@
     }
 
     .search-tag {
-        font-size: 0.7rem;
-        padding: 0.15rem 0.5rem;
-        background: var(--primary-light);
-        color: var(--secondary);
-        border-radius: 10px;
+        font-size: 0.72rem;
+        padding: 0.12rem 0.5rem;
+        background: var(--bamboo-soft);
+        color: var(--bamboo-dark);
+        border-radius: 999px;
     }
 
     .search-no-results {
-        padding: 1.25rem;
+        padding: 1.1rem;
         text-align: center;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-    }
-
-    .nav-links {
-        display: flex;
-        justify-content: center;
-        gap: 0.75rem;
-        margin-bottom: 2.5rem;
-        flex-wrap: wrap;
+        color: var(--ink-muted);
+        font-size: 0.88rem;
     }
 
     .blog-post {
-        background: var(--card-bg);
-        border-radius: var(--radius);
-        padding: 2rem;
-        margin-bottom: 2rem;
-        box-shadow: var(--shadow-md);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        border: 1px solid rgba(0, 0, 0, 0.03);
-        position: relative;
-        overflow: hidden;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        transition: border-color 0.18s ease, transform 0.18s ease;
     }
 
     .blog-post:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-hover);
-        border-color: var(--primary-light);
-    }
-
-    .blog-post::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 4px;
-        height: 100%;
-        background: var(--primary);
-        opacity: 0;
-        transition: opacity 0.3s;
-    }
-
-    .blog-post:hover::before {
-        opacity: 1;
+        transform: translateY(-1px);
+        border-color: var(--bamboo);
     }
 
     .post-title {
-        font-size: 1.5rem;
-        color: var(--secondary);
-        margin-bottom: 0.5rem;
-        font-weight: 700;
+        font-family: var(--font-display);
+        font-size: 1.38rem;
+        font-weight: 600;
+        margin-bottom: 0.35rem;
     }
 
     .post-title a {
-        color: inherit;
+        color: var(--ink);
         text-decoration: none;
-        transition: color 0.2s ease;
     }
 
     .post-title a:hover {
-        color: var(--primary);
+        color: var(--bamboo);
     }
 
     .post-meta {
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
+        color: var(--ink-muted);
+        font-size: 0.84rem;
+        margin-bottom: 0.85rem;
     }
 
     .post-excerpt {
-        color: #374151;
-        line-height: 1.8;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        line-height: 1.68;
     }
 
     .youtube-link {
         display: inline-flex;
         align-items: center;
-        margin-top: 1rem;
-        color: #991b1b;
+        margin-top: 0.85rem;
+        color: var(--cinnabar);
         text-decoration: none;
-        font-weight: 600;
-        transition: all 0.2s ease;
+        font-weight: 700;
+        font-size: 0.88rem;
     }
 
     .youtube-link:hover {
-        transform: translateX(4px);
+        text-decoration: underline;
     }
 
     .empty-state {
         text-align: center;
-        padding: 4rem 2rem;
-        color: var(--text-muted);
-    }
-
-    @media (max-width: 640px) {
-        h1 {
-            font-size: 2rem;
-        }
-
-        .nav-links {
-            gap: 0.5rem;
-        }
-
-        .blog-post {
-            padding: 1.5rem;
-        }
-
-        .post-title {
-            font-size: 1.25rem;
-        }
+        padding: 3rem 1.5rem;
+        color: var(--ink-muted);
     }
 </style>
 {{ end }}
 
 {{ define "main" }}
-    {{ if .IsHome }}
-    <header>
-        <h1>Mia's Mandarin Toolbox</h1>
-        <p class="subtitle">Premium tools for learning and teaching Mandarin Chinese</p>
-    </header>
-    {{ else if .Title }}
-    <header>
-        <h1>📚 {{ .Title }}</h1>
+    {{ partial "nav.html" . }}
+
+    {{ if .Title }}
+    <header class="list-header">
+        <h1>{{ .Title }}</h1>
         {{ if eq .Title "Blog" }}
-        <p class="subtitle">Chinese Learning Tips & Insights</p>
+        <p class="subtitle">Chinese learning notes, tips &amp; resources</p>
         {{ end }}
     </header>
     {{ end }}
 
-    {{ partial "nav.html" . }}
-
     {{ if eq .Title "Blog" }}
     <div class="search-container">
-        <span class="search-icon">🔍</span>
-        <input type="text" class="search-input" id="searchInput" placeholder="Search articles..." autocomplete="off">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search articles by title or tag..." autocomplete="off">
         <div class="search-results" id="searchResults"></div>
     </div>
     {{ end }}
@@ -281,7 +205,7 @@
                 <a href="{{ .RelPermalink }}">{{ .Title }}</a>
             </h2>
             <div class="post-meta">
-                📅 {{ .Date.Format "January 2, 2006" }}{{ with .Params.author }} • by {{ . }}{{ end }}
+                {{ .Date.Format "January 2, 2006" }}{{ with .Params.author }} · by {{ . }}{{ end }}
             </div>
             <div class="post-excerpt">
                 <p>{{ .Summary }}</p>
@@ -296,19 +220,19 @@
             {{ with .Params.youtube }}
             {{ if reflect.IsSlice . }}
                 {{ $firstUrl := index . 0 }}
-                <a href="{{ $firstUrl }}" class="youtube-link" target="_blank">📹 Watch Video Tutorial</a>
+                <a href="{{ $firstUrl }}" class="youtube-link" target="_blank" rel="noopener">Watch Video Tutorial ↗</a>
             {{ else }}
-            <a href="{{ . }}" class="youtube-link" target="_blank">📹 Watch Video Tutorial</a>
+            <a href="{{ . }}" class="youtube-link" target="_blank" rel="noopener">Watch Video Tutorial ↗</a>
             {{ end }}
             {{ else with .Params.medium }}
-            <a href="{{ . }}" class="youtube-link" target="_blank">📝 Read on Medium</a>
+            <a href="{{ . }}" class="youtube-link" target="_blank" rel="noopener">Read on Medium ↗</a>
             {{ end }}
         </article>
         {{ end }}
 
         {{ if not .Pages }}
         <div class="empty-state">
-            <p>No posts yet. Check back soon!</p>
+            <p>No posts yet. Check back soon.</p>
         </div>
         {{ end }}
     </main>
@@ -316,19 +240,20 @@
     {{ if eq .Title "Blog" }}
     <script>
         window.searchData = [];
-        fetch('/search.json')
-            .then(response => response.json())
-            .then(data => {
+        fetch('{{ "/search.json" | relURL }}')
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
                 window.searchData = data;
                 initSearch();
             })
-            .catch(err => console.error('Failed to load search data:', err));
+            .catch(function (err) { console.error('Failed to load search data:', err); });
 
         function initSearch() {
             const searchInput = document.getElementById('searchInput');
             const searchResults = document.getElementById('searchResults');
+            if (!searchInput || !searchResults) return;
 
-            searchInput.addEventListener('input', function(e) {
+            searchInput.addEventListener('input', function (e) {
                 const query = e.target.value.trim().toLowerCase();
 
                 if (query.length < 2) {
@@ -336,40 +261,47 @@
                     return;
                 }
 
-                const results = window.searchData.filter(item => {
-                    const titleMatch = item.title.toLowerCase().includes(query);
-                    const tagsMatch = item.tags && item.tags.some(tag => tag.toLowerCase().includes(query));
+                const results = window.searchData.filter(function (item) {
+                    const titleMatch = item.title && item.title.toLowerCase().includes(query);
+                    const tagsMatch = item.tags && item.tags.some(function (tag) {
+                        return tag.toLowerCase().includes(query);
+                    });
                     return titleMatch || tagsMatch;
                 }).slice(0, 8);
 
                 if (results.length === 0) {
                     searchResults.innerHTML = '<div class="search-no-results">No results found</div>';
                 } else {
-                    searchResults.innerHTML = results.map(item => `
-                        <div class="search-result-item">
-                            <a href="${item.permalink}">
-                                <div class="search-result-title">${item.title}</div>
-                                ${item.tags && item.tags.length ? `<div class="search-result-tags">${item.tags.map(tag => `<span class="search-tag">${tag}</span>`).join('')}</div>` : ''}
-                                <div class="search-result-date">${item.date}</div>
-                            </a>
-                        </div>
-                    `).join('');
+                    searchResults.innerHTML = results.map(function (item) {
+                        var tagsHtml = item.tags && item.tags.length
+                            ? '<div class="search-result-tags">' + item.tags.map(function (tag) {
+                                return '<span class="search-tag">' + tag + '</span>';
+                            }).join('') + '</div>'
+                            : '';
+                        return '<div class="search-result-item">' +
+                            '<a href="' + item.permalink + '">' +
+                            '<div class="search-result-title">' + item.title + '</div>' +
+                            tagsHtml +
+                            '<div class="search-result-date">' + item.date + '</div>' +
+                            '</a>' +
+                            '</div>';
+                    }).join('');
                 }
 
                 searchResults.classList.add('active');
             });
 
-            searchInput.addEventListener('blur', function() {
-                setTimeout(() => searchResults.classList.remove('active'), 200);
+            searchInput.addEventListener('blur', function () {
+                setTimeout(function () { searchResults.classList.remove('active'); }, 200);
             });
 
-            document.addEventListener('click', function(e) {
+            document.addEventListener('click', function (e) {
                 if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
                     searchResults.classList.remove('active');
                 }
             });
 
-            searchInput.addEventListener('keydown', function(e) {
+            searchInput.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') {
                     searchResults.classList.remove('active');
                     searchInput.value = '';

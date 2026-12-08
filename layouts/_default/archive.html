@@ -1,53 +1,35 @@
 {{ define "styles" }}
 <style>
-    header {
-        text-align: center;
-        margin-bottom: 2rem;
+    .archive-header {
+        margin-bottom: 1.75rem;
     }
 
-    h1 {
-        font-family: 'ZCOOL+KuaiLe', cursive;
-        font-size: 2.5rem;
-        color: var(--primary);
-        margin-bottom: 0.5rem;
-        letter-spacing: -1px;
+    .archive-header h1 {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 0.45rem;
     }
 
-    .nav-links {
-        display: flex;
-        justify-content: center;
-        gap: 0.75rem;
-        margin-bottom: 2rem;
-        flex-wrap: wrap;
-    }
-
-    .nav-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.4rem 0.875rem;
-        background: rgba(255, 255, 255, 0.8);
-        border-radius: 20px;
-        text-decoration: none;
-        color: var(--text-main);
-        font-weight: 500;
-        font-size: 0.85rem;
-        transition: all 0.2s ease;
-        border: 1px solid rgba(0, 0, 0, 0.05);
+    .archive-stats {
+        display: inline-block;
+        color: var(--bamboo-dark);
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 0.35rem 0.85rem;
+        background: var(--bamboo-soft);
+        border-radius: 999px;
     }
 
     .archive-year {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--secondary);
-        margin: 2rem 0 1rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 2px solid var(--primary);
-        letter-spacing: -0.02em;
-    }
-
-    .archive-year:first-child {
-        margin-top: 1rem;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 2rem 0 0.85rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid var(--line-strong);
     }
 
     .archive-list {
@@ -57,101 +39,58 @@
     }
 
     .archive-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.75rem 1rem;
-        margin-bottom: 0.5rem;
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-radius: 8px;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        transition: all 0.2s ease;
-    }
-
-    .archive-item:hover {
-        transform: translateX(4px);
-        background: rgba(255, 255, 255, 0.9);
-        border-color: var(--primary-light);
-        box-shadow: var(--shadow-sm);
+        margin-bottom: 0.45rem;
     }
 
     .archive-item a {
-        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.72rem 0.95rem;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
         text-decoration: none;
-        color: inherit;
+        color: var(--ink);
+        transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .archive-item a:hover {
+        transform: translateX(3px);
+        border-color: var(--bamboo);
     }
 
     .archive-item-title {
-        font-weight: 500;
-        font-size: 0.95rem;
-        color: var(--secondary);
+        font-weight: 600;
+        font-size: 0.94rem;
     }
 
     .archive-item-date {
         font-size: 0.8rem;
-        color: var(--text-muted);
+        color: var(--ink-muted);
         flex-shrink: 0;
-        margin-left: 1rem;
-    }
-
-    .archive-stats {
-        text-align: center;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        margin-bottom: 1.5rem;
-        padding: 0.75rem 1rem;
-        background: var(--primary-light);
-        border-radius: 8px;
-        display: inline-block;
     }
 
     .no-posts {
         text-align: center;
-        padding: 3rem 2rem;
-        color: var(--text-muted);
-        font-size: 1.1rem;
-    }
-
-    @media (max-width: 640px) {
-        h1 {
-            font-size: 2rem;
-        }
-
-        .archive-year {
-            font-size: 1.3rem;
-        }
-
-        .archive-item {
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 0.875rem 1rem;
-        }
-
-        .archive-item-date {
-            margin-left: 0;
-            margin-top: 0.4rem;
-            font-size: 0.75rem;
-        }
+        padding: 3rem 1.5rem;
+        color: var(--ink-muted);
     }
 </style>
 {{ end }}
 
 {{ define "main" }}
-<header>
-    <h1>🗂️ Archive</h1>
-</header>
-
 {{ partial "nav.html" . }}
 
-<div style="text-align: center;">
+<header class="archive-header">
+    <h1>Archive</h1>
     {{ if gt (len (where site.RegularPages "Section" "blog")) 0 }}
-        <div class="archive-stats">
-            Total: {{ len (where site.RegularPages "Section" "blog") }} articles
-        </div>
+    <div class="archive-stats">
+        Total: {{ len (where site.RegularPages "Section" "blog") }} articles
+    </div>
     {{ end }}
-</div>
+</header>
 
 {{ if gt (len (where site.RegularPages "Section" "blog")) 0 }}
     {{ $posts := where site.RegularPages "Section" "blog" }}
@@ -171,7 +110,7 @@
     {{ end }}
 {{ else }}
     <div class="no-posts">
-        <p>No articles yet. Check back soon! 📚</p>
+        <p>No articles yet. Check back soon.</p>
     </div>
 {{ end }}
 {{ end }}
