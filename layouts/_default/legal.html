@@ -79,7 +79,8 @@
                     cancel_window_hours: free,
                     request_cutoff_hours: cutoff,
                     min_notice_hours: c.min_notice_hours,
-                    booking_horizon_days: c.booking_horizon_days
+                    booking_horizon_days: c.booking_horizon_days,
+                    plan_carryover_months: c.plan_carryover_months
                 };
                 document.querySelectorAll("[data-mia-setting]").forEach(function (el) {
                     var v = values[el.getAttribute("data-mia-setting")];
@@ -89,6 +90,12 @@
                 var mode = cutoff >= free ? "closed" : cutoff > 0 ? "partial" : "open";
                 document.querySelectorAll("[data-mia-requests]").forEach(function (el) {
                     el.hidden = el.getAttribute("data-mia-requests").split(" ").indexOf(mode) < 0;
+                });
+                // Monthly-plan credits: no limit, a number of extra months, or the plan month only.
+                var months = c.plan_carryover_months;
+                var carry = typeof months !== "number" ? "unlimited" : months > 0 ? "months" : "none";
+                document.querySelectorAll("[data-mia-carryover]").forEach(function (el) {
+                    el.hidden = el.getAttribute("data-mia-carryover") !== carry;
                 });
             }).catch(function () { /* keep the values the page shipped with */ });
         })();
