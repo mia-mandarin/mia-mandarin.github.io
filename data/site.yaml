@@ -48,6 +48,8 @@ tracks:
     subtitle: "HSK, travel, family, or picking Mandarin back up."
 
 pricing:
+  # Prices and durations here are the fallback text. The page replaces them with the live
+  # values from the booking system (admin console) when it can reach it, so keep both in step.
   # Update duration, price, or packages below anytime.
   # Leave price: "" if you ever want to hide a price label cleanly.
   trial:
@@ -59,12 +61,18 @@ pricing:
       - "Quick level & tone check"
       - "Live speaking practice"
       - "Simple custom study plan"
+    # Short "how it works" under the trial card. One trial per student.
+    steps_title: "How booking works"
+    steps:
+      - "Pick a time that suits you"
+      - "Confirm your email with Google or a one-time code"
+      - "Pay <span data-mia-price=\"trial_30:1\">CAD$29</span> securely and you're booked"
     cta: "Pick a Time"
   private:
     badge: "1-on-1 Regular"
     title: "50-Min Lesson"
     duration: "50 min"
-    single_price: "CAD$49"
+    single_price: "CAD$50"
     single_label: "single class"
     includes:
       - "Tailored 1-on-1 live coaching"
@@ -72,20 +80,25 @@ pricing:
       - "Custom review tools included"
     packages:
       - name: "5-Lesson Pack"
-        price: "CAD$239"
+        price: "CAD$240"
       - name: "10-Lesson Pack"
-        price: "CAD$469"
-    packages_note: "Email Mia to book a pack"
-    packages_email_subject: "Mandarin Lesson Pack"
+        price: "CAD$470"
+    # Monthly plan line under the packs; the per-lesson price is filled in from the booking system.
+    plan_name: "Monthly Plan"
+    plan_price: "CAD$46.90"
+    plan_label: "from"
+    # Link under the pack list; opens the student portal (/portal/).
+    portal_cta: "Subscribe monthly or buy a pack"
     cta: "Book 50-Min Class"
   duo:
     badge: "2-Person Lessons"
     title: "Learn with a partner or friend."
     note: "Shared 50-minute online sessions for two learners."
     # Write e.g. "$XX / session" or "$XX / person", or leave "" to hide the figure.
-    price: "CAD$69"
-    price_label: "per 50-min duo"
-    cta: "Email Mia"
+    price: "CAD$70"
+    price_label: "per 50-min lesson for two"
+    cta: "Ask a Question"
+    book_cta: "Book a Duo Lesson"
     email_subject: "2-Person Mandarin Lessons"
 
 tools:
@@ -119,4 +132,8 @@ faqs:
   - q: "Do I need textbooks?"
     a: "No—I prepare all materials for your level and send organized notes after every class."
   - q: "How do time zones & rescheduling work?"
-    a: "I teach from Canada with hours across North America and worldwide. The calendar auto-adjusts to your time zone, with easy rescheduling."
+    a: "The calendar shows my open times in your own time zone. Up to <span data-mia-setting=\"cancel_window_hours\">24</span> hours before a lesson you can reschedule or cancel it yourself in My Lessons, and a cancelled lesson's credit goes back to your account."
+  - q: "How do I pay, and what's the monthly plan?"
+    a: "Payment is by card through Stripe. The trial is paid when you book it. After that, pay per lesson, buy a 5- or 10-lesson pack, or join a monthly plan: you choose how many lessons a month, can keep a fixed weekly time, and change or cancel the plan anytime."
+  - q: "Do I need an account?"
+    a: "Just your email: confirm it with a one-time code, or continue with Google. There's no password. Your account is where you see your lessons, reschedule, and message me."

@@ -933,8 +933,9 @@
         line-height: 1;
     }
 
-    .price-figure span {
+    .price-figure > span {
         display: block;
+        white-space: nowrap;
         font-size: 0.78rem;
         font-weight: 600;
         opacity: 0.8;
@@ -1004,6 +1005,45 @@
     .pack-row span {
         font-weight: 800;
         color: var(--accent-dark);
+    }
+
+    .pack-row-plan > span {
+        white-space: nowrap;
+    }
+
+    .trial-steps {
+        margin: 1.25rem 0 1.5rem;
+        padding: 0.9rem 1rem 0.9rem 2.2rem;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 16px;
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .trial-steps-title {
+        margin: 0 0 0.35rem -1.2rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+
+    .trial-steps li + li {
+        margin-top: 0.2rem;
+    }
+
+    .pack-row-plan small {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        margin-right: 0.2rem;
+    }
+
+    .price-was {
+        color: var(--ink-muted);
+        font-weight: 500;
+        margin-right: 0.15rem;
     }
 
     .pack-email-row {
@@ -1643,10 +1683,47 @@
         100% { box-shadow: var(--shadow-card); }
     }
 
-    #my-cal-inline-trial {
+    [hidden] {
+        display: none !important;
+    }
+
+    mia-booking {
+        display: block;
         width: 100%;
         min-height: 480px;
-        overflow: visible;
+    }
+
+    .header-nav a.nav-account {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: 1.5px solid var(--line-strong);
+        font-weight: 700;
+    }
+
+    .nav-account-badge {
+        min-width: 1.3rem;
+        padding: 0 0.35rem;
+        border-radius: 999px;
+        background: var(--emerald);
+        color: #ffffff;
+        font-size: 0.72rem;
+        line-height: 1.3rem;
+        text-align: center;
+    }
+
+    .price-sub-link {
+        display: inline-block;
+        margin-top: 0.7rem;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .price-sub-link:hover {
+        color: var(--accent);
     }
 
     .book-email-note {
@@ -1965,6 +2042,7 @@
                 <a href="#lessons">Lessons</a>
                 <a href="#tools">Tools</a>
                 <a href="#reviews">Reviews</a>
+                <a href="{{ "/portal/" | relURL }}" class="nav-account" data-mia-account>Sign in</a>
                 <a href="#book" class="nav-book">Book a Trial</a>
             </nav>
         </div>
@@ -2115,8 +2193,8 @@
                             </div>
                             {{ if or $d.pricing.trial.price $d.pricing.trial.duration }}
                             <div class="price-figure">
-                                {{ with $d.pricing.trial.price }}<strong>{{ . }}</strong>{{ end }}
-                                {{ with $d.pricing.trial.duration }}<span>{{ . }}</span>{{ end }}
+                                {{ with $d.pricing.trial.price }}<strong data-mia-price="trial_30:1">{{ . }}</strong>{{ end }}
+                                {{ with $d.pricing.trial.duration }}<span><span data-mia-duration="trial_30">{{ . }}</span></span>{{ end }}
                             </div>
                             {{ end }}
                         </div>
@@ -2125,8 +2203,14 @@
                             <li>{{ . }}</li>
                             {{ end }}
                         </ul>
+                        {{ with $d.pricing.trial.steps }}
+                        <ol class="trial-steps">
+                            <p class="trial-steps-title">{{ $d.pricing.trial.steps_title | default "How booking works" }}</p>
+                            {{ range . }}<li>{{ . | safeHTML }}</li>{{ end }}
+                        </ol>
+                        {{ end }}
                         <div class="price-action">
-                            <a href="#trial-calendar" class="btn btn-primary trial-calendar-link">{{ $d.pricing.trial.cta }} <span class="btn-arrow btn-arrow-down" aria-hidden="true">↓</span></a>
+                            <a href="#trial-calendar" class="btn btn-primary trial-calendar-link" data-book-lesson="trial_30">{{ $d.pricing.trial.cta }} <span class="btn-arrow btn-arrow-down" aria-hidden="true">↓</span></a>
                         </div>
                     </article>
 
@@ -2139,8 +2223,8 @@
                             </div>
                             {{ if or $d.pricing.private.single_price $d.pricing.private.duration }}
                             <div class="price-figure">
-                                {{ with $d.pricing.private.single_price }}<strong>{{ . }}</strong>{{ end }}
-                                {{ with $d.pricing.private.duration }}<span>{{ . }} · {{ $d.pricing.private.single_label }}</span>{{ end }}
+                                {{ with $d.pricing.private.single_price }}<strong data-mia-price="private_50:1">{{ . }}</strong>{{ end }}
+                                {{ with $d.pricing.private.duration }}<span><span data-mia-duration="private_50">{{ . }}</span> · {{ $d.pricing.private.single_label }}</span>{{ end }}
                             </div>
                             {{ end }}
                         </div>
@@ -2152,40 +2236,23 @@
                         {{ with $d.pricing.private.packages }}
                         <div class="pack-list">
                             {{ range . }}
+                            {{- $qty := findRE `\d+` .name 1 }}
                             <div class="pack-row">
                                 <strong>{{ .name }}</strong>
-                                {{ with .price }}<span>{{ . }}</span>{{ end }}
+                                {{ with .price }}<span{{ with $qty }} data-mia-price="private_50:{{ index . 0 }}:total"{{ end }}>{{ . }}</span>{{ end }}
                             </div>
                             {{ end }}
-                            {{ with $d.pricing.private.packages_note }}
-                            <div class="pack-email-row">
-                                <a href="mailto:{{ $d.brand.email_primary }}?subject={{ $d.pricing.private.packages_email_subject | urlquery }}" class="pack-email">
-                                    <span>{{ . }}</span>
-                                    <span aria-hidden="true">→</span>
-                                </a>
-                                <button type="button" class="copy-email-btn" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy {{ $d.brand.email_primary }}">
-                                    <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="9" y="9" width="13" height="13" rx="2"/>
-                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                                    </svg>
-                                    <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <polyline points="20 6 9 17 4 12"/>
-                                    </svg>
-                                    <span class="copy-btn-text">Copy {{ $d.brand.email_primary }}</span>
-                                </button>
+                            {{ with $d.pricing.private.plan_name }}
+                            <div class="pack-row pack-row-plan">
+                                <strong>{{ . }}</strong>
+                                <span><small>{{ $d.pricing.private.plan_label }}</small> <span data-mia-plan="private_50">{{ $d.pricing.private.plan_price }}</span><small> / lesson</small></span>
                             </div>
                             {{ end }}
+                            <a href="{{ "/portal/" | relURL }}" class="price-sub-link">{{ $d.pricing.private.portal_cta | default "Subscribe monthly or buy a pack" }} <span aria-hidden="true">→</span></a>
                         </div>
                         {{ end }}
                         <div class="price-action">
-                            <button
-                                type="button"
-                                class="btn btn-outline"
-                                data-cal-link="mia-zhao/mandarin-50"
-                                data-cal-namespace="mandarin-50"
-                                data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
-                                {{ $d.pricing.private.cta }}
-                            </button>
+                            <a href="#trial-calendar" class="btn btn-outline trial-calendar-link" data-book-lesson="private_50">{{ $d.pricing.private.cta }}</a>
                         </div>
                     </article>
                 </div>
@@ -2200,11 +2267,12 @@
                     <div class="duo-aside">
                         {{ if or .price .price_label }}
                         <div class="duo-price">
-                            {{ with .price }}<strong>{{ . }}</strong>{{ end }}
+                            {{ with .price }}<strong data-mia-price="duo_50:1">{{ . }}</strong>{{ end }}
                             {{ with .price_label }}<span>{{ . }}</span>{{ end }}
                         </div>
                         {{ end }}
                         <div class="duo-cta-group">
+                            <a href="#trial-calendar" class="btn btn-primary trial-calendar-link" data-book-lesson="duo_50">{{ .book_cta | default "Book a Duo Lesson" }}</a>
                             <a href="mailto:{{ $d.brand.email_primary }}?subject={{ .email_subject | urlquery }}" class="btn btn-outline">{{ .cta }}</a>
                             <button type="button" class="copy-email-btn copy-email-btn-lg" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy {{ $d.brand.email_primary }}">
                                 <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2355,7 +2423,7 @@
                             <span>{{ $item.q }}</span>
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </summary>
-                        <div class="faq-answer">{{ $item.a }}</div>
+                        <div class="faq-answer">{{ $item.a | safeHTML }}</div>
                     </details>
                     {{ end }}
                 </div>
@@ -2367,25 +2435,20 @@
             <div class="wrap">
                 <div class="book-head reveal">
                     <div>
-                        <h2 class="section-title">Book your trial.</h2>
+                        <h2 class="section-title">Book your lesson.</h2>
                         <p class="section-sub">Pick a time in your local time zone.</p>
                     </div>
 
                     <div class="returning-bar">
                         <span>Returning student?</span>
-                        <button
-                            type="button"
-                            class="btn btn-outline"
-                            data-cal-link="mia-zhao/mandarin-50"
-                            data-cal-namespace="mandarin-50"
-                            data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
-                            Book 50-Min Class
-                        </button>
+                        <a href="{{ "/portal/" | relURL }}" class="btn btn-outline">My Lessons</a>
                     </div>
                 </div>
 
                 <div class="calendar-shell reveal" style="--delay: 70ms;" id="trial-calendar">
-                    <div id="my-cal-inline-trial"></div>
+                    <mia-booking id="miaBooking" lesson-type="trial_30" portal-href="{{ "/portal/" | relURL }}">
+                        <noscript>Booking needs JavaScript. You can also email <a href="mailto:{{ $d.brand.email_primary }}">{{ $d.brand.email_primary }}</a> to book.</noscript>
+                    </mia-booking>
                 </div>
 
                 <p class="book-email-note">
@@ -2568,6 +2631,10 @@
                 return;
             }
             event.preventDefault();
+            var booking = document.getElementById("miaBooking");
+            if (booking && link.dataset.bookLesson) {
+                booking.setAttribute("lesson-type", link.dataset.bookLesson);
+            }
             calendarShell.scrollIntoView({ behavior: "smooth", block: "start" });
             window.history.replaceState(null, "", "#trial-calendar");
             calendarShell.classList.remove("is-highlighted");
@@ -2786,47 +2853,90 @@
         });
     })();
 
-    (function (C, A, L) {
-        let p = function (a, ar) { a.q.push(ar); };
-        let d = C.document;
-        C.Cal = C.Cal || function () {
-            let cal = C.Cal;
-            let ar = arguments;
-            if (!cal.loaded) {
-                cal.ns = {};
-                cal.q = cal.q || [];
-                d.head.appendChild(d.createElement("script")).src = A;
-                cal.loaded = true;
-            }
-            if (ar[0] === L) {
-                const api = function () { p(api, arguments); };
-                const namespace = ar[1];
-                api.q = api.q || [];
-                if (typeof namespace === "string") {
-                    cal.ns[namespace] = cal.ns[namespace] || api;
-                    p(cal.ns[namespace], ar);
-                    p(cal, ["initNamespace", namespace]);
-                } else {
-                    p(cal, ar);
+    // Live prices and the account pill come from the lesson API; the text rendered from
+    // data/site.yaml stays in place whenever the API cannot be reached.
+    (function () {
+        var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+        var apiBase = window.MIA_API_BASE || (local ? "http://localhost:8787" : "https://api.miazhao.com");
+        var opts = { credentials: "include", headers: { "X-Requested-With": "mia-client" } };
+        function money(cents, currency) {
+            var n = cents / 100;
+            return String(currency || "CAD").toUpperCase() + "$" + (cents % 100 ? n.toFixed(2) : String(n));
+        }
+        function getJson(path) {
+            return fetch(apiBase + path, opts).then(function (res) {
+                if (!res.ok) { throw new Error(String(res.status)); }
+                return res.json();
+            });
+        }
+
+        getJson("/api/public/config").then(function (config) {
+            var types = {};
+            (config.lesson_types || []).forEach(function (t) { types[t.id] = t; });
+            document.querySelectorAll("[data-mia-price]").forEach(function (el) {
+                var parts = el.getAttribute("data-mia-price").split(":");
+                var type = types[parts[0]];
+                var qty = Number(parts[1]) || 1;
+                var tier = null;
+                ((type && type.pricing && type.pricing.one_time) || []).forEach(function (t) {
+                    if (t.min_qty <= qty && (!tier || t.min_qty > tier.min_qty)) { tier = t; }
+                });
+                if (!tier) { return; }
+                var mult = parts[2] === "total" ? qty : 1;
+                el.textContent = money(tier.unit_price_cents * mult, tier.currency);
+                // Volume discount: show the undiscounted price struck through before the real one.
+                var base = null;
+                type.pricing.one_time.forEach(function (t) { if (!base || t.min_qty < base.min_qty) { base = t; } });
+                if (base && base.currency === tier.currency && base.unit_price_cents > tier.unit_price_cents) {
+                    var was = document.createElement("s");
+                    was.className = "price-was";
+                    was.setAttribute("aria-hidden", "true");
+                    was.textContent = money(base.unit_price_cents * mult, base.currency);
+                    el.insertBefore(document.createTextNode(" "), el.firstChild);
+                    el.insertBefore(was, el.firstChild);
                 }
-                return;
+            });
+            // Monthly plan: the lowest per-lesson price any plan size reaches.
+            document.querySelectorAll("[data-mia-plan]").forEach(function (el) {
+                var type = types[el.getAttribute("data-mia-plan")];
+                var best = null;
+                ((type && type.pricing && type.pricing.subscription) || []).forEach(function (t) {
+                    if (!best || t.unit_price_cents < best.unit_price_cents) { best = t; }
+                });
+                if (best) { el.textContent = money(best.unit_price_cents, best.currency); }
+                else { el.closest(".pack-row").hidden = true; }
+            });
+            // Booking rules quoted in the FAQ follow the live settings.
+            document.querySelectorAll("[data-mia-setting]").forEach(function (el) {
+                var v = config[el.getAttribute("data-mia-setting")];
+                if (typeof v === "number") { el.textContent = String(v); }
+            });
+            document.querySelectorAll("[data-mia-duration]").forEach(function (el) {
+                var type = types[el.getAttribute("data-mia-duration")];
+                if (type) { el.textContent = type.duration_min + " min"; }
+            });
+            // Lessons that are switched off in the admin console lose their "book" buttons.
+            document.querySelectorAll("[data-book-lesson]").forEach(function (el) {
+                if (!types[el.getAttribute("data-book-lesson")]) { el.hidden = true; }
+            });
+        }).catch(function () {});
+
+        getJson("/api/auth/me").then(function (me) {
+            var link = document.querySelector("[data-mia-account]");
+            if (!link || !me.user) { return; }
+            var total = 0;
+            Object.keys(me.credits || {}).forEach(function (k) { total += me.credits[k]; });
+            link.textContent = "My Lessons";
+            if (total > 0) {
+                var badge = document.createElement("span");
+                badge.className = "nav-account-badge";
+                badge.textContent = String(total);
+                badge.setAttribute("aria-label", total + (total === 1 ? " lesson credit" : " lesson credits"));
+                link.appendChild(document.createTextNode(" "));
+                link.appendChild(badge);
             }
-            p(cal, ar);
-        };
-    })(window, "https://app.cal.com/embed/embed.js", "init");
-
-    Cal("init", "trial", { origin: "https://app.cal.com" });
-    Cal("init", "mandarin-50", { origin: "https://app.cal.com" });
-    Cal.config = Cal.config || {};
-    Cal.config.forwardQueryParams = true;
-
-    Cal.ns.trial("inline", {
-        elementOrSelector: "#my-cal-inline-trial",
-        config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true", "theme": "light" },
-        calLink: "mia-zhao/trial"
-    });
-
-    Cal.ns.trial("ui", { "hideEventTypeDetails": false, "layout": "month_view", "theme": "light" });
-    Cal.ns["mandarin-50"]("ui", { "hideEventTypeDetails": false, "layout": "month_view", "theme": "light" });
+        }).catch(function () {});
+    })();
 </script>
+<script type="module" src="{{ "/portal/widget.js" | relURL }}"></script>
 {{ end }}
