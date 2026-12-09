@@ -2,7 +2,7 @@
 title: "Terms of Service"
 description: "The terms that apply when you book and take lessons with Mia Zhao Mandarin."
 layout: "legal"
-lastmod: 2026-12-08
+lastmod: 2026-12-09
 ---
 
 These terms apply when you use miazhao.com, the student portal and the lesson booking system, and when you take lessons with Mia Zhao Mandarin ("we", "us"). By creating an account, booking a lesson or making a purchase, you agree to them.
@@ -47,6 +47,8 @@ The hours below are the ones currently in force. They are also shown in your stu
 ## Monthly plans
 
 A monthly plan renews automatically each month and charges your payment method until you cancel. You can cancel or change a plan at any time from the billing page in your student portal. Cancelling stops future renewals, and the plan stays active until the end of the period you have paid for.
+
+A plan renews at our current price for its number of lessons per month. If that price goes down, the lower price applies from your next renewal. If it goes up, we email you at least <span data-mia-setting="plan_price_notice_days">30</span> days before the first renewal at the new price, and you can cancel before then. A period you have already paid for never changes price.
 
 ## Refunds
 
