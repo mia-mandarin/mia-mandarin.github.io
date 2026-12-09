@@ -33,6 +33,10 @@
         font-size: 0.88rem;
     }
 
+    [hidden] {
+        display: none !important;
+    }
+
     .legal-footer a {
         color: var(--ink-soft);
     }
@@ -57,4 +61,36 @@
             <a href="{{ "/terms/" | relURL }}">Terms of Service</a>
         </div>
     </article>
+
+    {{/* Booking rules quoted in the text (hours, days) are settings the teacher can change in the admin
+         console. The page ships with the values current when it was written and replaces them with the
+         live ones from the booking API, so the published terms always match what the system enforces. */}}
+    <script>
+        (function () {
+            var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+            var apiBase = window.MIA_API_BASE || (local ? "http://localhost:8787" : "https://api.miazhao.com");
+            fetch(apiBase + "/api/public/config").then(function (res) {
+                if (!res.ok) { throw new Error(String(res.status)); }
+                return res.json();
+            }).then(function (c) {
+                var free = c.cancel_window_hours;
+                var cutoff = Math.min(c.request_cutoff_hours || 0, free);
+                var values = {
+                    cancel_window_hours: free,
+                    request_cutoff_hours: cutoff,
+                    min_notice_hours: c.min_notice_hours,
+                    booking_horizon_days: c.booking_horizon_days
+                };
+                document.querySelectorAll("[data-mia-setting]").forEach(function (el) {
+                    var v = values[el.getAttribute("data-mia-setting")];
+                    if (typeof v === "number") { el.textContent = String(v); }
+                });
+                // Late-change requests: open until class, open until a cut-off, or not offered at all.
+                var mode = cutoff >= free ? "closed" : cutoff > 0 ? "partial" : "open";
+                document.querySelectorAll("[data-mia-requests]").forEach(function (el) {
+                    el.hidden = el.getAttribute("data-mia-requests").split(" ").indexOf(mode) < 0;
+                });
+            }).catch(function () { /* keep the values the page shipped with */ });
+        })();
+    </script>
 {{ end }}

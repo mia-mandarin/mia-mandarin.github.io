@@ -20,21 +20,27 @@ You sign in with an emailed code or with Google. Please use an email address you
 ## Booking lessons
 
 - Lessons are booked through the website or the student portal, at the times shown as available. A booking is confirmed when you receive a confirmation email.
+- Times can be booked from <span data-mia-setting="min_notice_hours">24</span> hours up to <span data-mia-setting="booking_horizon_days">30</span> days ahead.
 - The trial lesson is offered once per student.
-- Lessons start and end at the scheduled time. If you arrive late, the lesson still ends at its scheduled time.
-- If you have a monthly plan, you can set up recurring weekly lesson times.
+- Lessons take place by video call, using the link in your confirmation email and student portal. Lessons start and end at the scheduled time. If you arrive late, the lesson still ends at its scheduled time.
+- If you have a monthly plan, you can set one or more fixed weekly lesson times. Lessons at those times are booked for you each month, as far as your credits and our availability allow.
 
 ## Rescheduling and cancelling
 
-- You can reschedule or cancel a lesson yourself up to the notice period shown in your student portal, currently 24 hours before the start time. The lesson credit is returned to your account.
-- Inside the notice period, a cancellation or a missed lesson uses the lesson credit. If something unexpected happens, you can send an exception request from the portal, and we will consider it at our discretion.
-- If we need to cancel or move a lesson, we will tell you by email and return the credit so you can pick a new time.
+The hours below are the ones currently in force. They are also shown in your student portal, and the rule that applies to a lesson is the one in force when you make the change.
+
+- **More than <span data-mia-setting="cancel_window_hours">24</span> hours before a lesson:** you can reschedule or cancel it yourself in the student portal. A cancelled lesson's credit is returned to your account.
+- **Less than <span data-mia-setting="cancel_window_hours">24</span> hours before:** you can no longer change the lesson yourself. <span data-mia-requests="open" hidden>If something unexpected happens, you can send a request from the portal to move or cancel it, and we will consider it at our discretion.</span><span data-mia-requests="partial" hidden>If something unexpected happens, you can send a request from the portal to move or cancel it until <span data-mia-setting="request_cutoff_hours">24</span> hours before the lesson, and we will consider it at our discretion. Closer than <span data-mia-setting="request_cutoff_hours">24</span> hours, requests are closed: email us, and any change is at our discretion.</span><span data-mia-requests="closed">If something unexpected happens, email us; any change is at our discretion.</span>
+- **Late cancellations and missed lessons:** a lesson that is missed, or cancelled less than <span data-mia-setting="cancel_window_hours">24</span> hours before it starts without our agreement, uses its lesson credit.
+- **Fixed weekly times:** when you remove a fixed time from a monthly plan, you can also cancel the lessons already booked at that time, as long as they are still more than <span data-mia-setting="cancel_window_hours">24</span> hours away.
+- **Changes by us:** if we need to cancel or move a lesson, we will tell you by email and return the credit so you can pick a new time.
 
 ## Prices, payments and credits
 
 - Prices are shown in Canadian dollars at checkout, with any applicable taxes. Payments are processed by Stripe.
 - Lessons are sold as single lessons, lesson packs and monthly plans. Each purchase adds lesson credits to your account, and one credit books one lesson of the matching type.
 - Credits may have an expiry date. Where they do, it is shown when you buy and in your student portal. Expired credits cannot be used.
+- Unused credits from a monthly plan carry over to the next month while the plan is active. Where a limit on carried-over credits applies to your plan, credits above that limit are removed at renewal.
 - Credits are for the account holder and cannot be transferred, resold or exchanged for cash.
 
 ## Monthly plans
@@ -51,7 +57,7 @@ Completed lessons, lessons cancelled inside the notice period and monthly plan p
 
 ## Conduct
 
-Please be respectful in lessons and in messages. Do not record a lesson without the teacher's agreement, and do not misuse the booking system, for example by holding times you do not intend to use or by trying to access another person's account. We may suspend or close an account that breaks these terms, and we will refund unused, unexpired credits if we close an account for any other reason.
+Please be respectful in lessons and in messages. Do not record a lesson without the teacher's agreement, and do not misuse the booking system, for example by holding times you do not intend to use or by trying to access another person's account. We may pause new purchases on an account, or suspend or close an account, that breaks these terms. While purchases are paused, credits you already hold can still be used to book lessons. If we close an account for any other reason, we will refund unused, unexpired credits.
 
 ## Teaching materials
 

@@ -15,7 +15,7 @@ If you have any question about this policy or your information, email [mia@miazh
 
 **Sign-in information.** If you sign in with an emailed code, we store a hashed copy of the code until it is used or expires. If you sign in with Google, we receive your name, your email address and your Google account identifier. We do not receive your Google password. We never ask for access to your Google Calendar, Gmail, contacts or files, and we do not collect anything from them.
 
-**Lessons and bookings.** The lessons you book, reschedule or cancel, your lesson credits, recurring lesson times, and any notes or requests you send us.
+**Lessons and bookings.** The lessons you book, reschedule or cancel, your lesson credits, recurring lesson times, and any notes or requests you send us. If you book a two-person lesson and give us your partner's email address, we use it only to add them to that lesson's calendar invitation.
 
 **Payments.** Payments are processed by Stripe. We receive a record of what you bought, the amount, the payment status and a Stripe customer reference. We never see or store your full card number.
 
