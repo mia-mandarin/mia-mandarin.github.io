@@ -80,7 +80,8 @@
                     request_cutoff_hours: cutoff,
                     min_notice_hours: c.min_notice_hours,
                     booking_horizon_days: c.booking_horizon_days,
-                    plan_carryover_months: c.plan_carryover_months
+                    plan_carryover_months: c.plan_carryover_months,
+                    chat_file_retention_days: c.chat_file_retention_days
                 };
                 document.querySelectorAll("[data-mia-setting]").forEach(function (el) {
                     var v = values[el.getAttribute("data-mia-setting")];

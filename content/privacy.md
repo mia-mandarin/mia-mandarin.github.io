@@ -19,7 +19,7 @@ If you have any question about this policy or your information, email [mia@miazh
 
 **Payments.** Payments are processed by Stripe. We receive a record of what you bought, the amount, the payment status and a Stripe customer reference. We never see or store your full card number.
 
-**Messages.** Emails you send us, and a log of the service emails we send you (for example sign-in codes, confirmations and reminders).
+**Messages.** Emails you send us, and a log of the service emails we send you (for example sign-in codes, confirmations and reminders). If you use the Messages page in the student portal, we also store the messages you exchange with your teacher, including any files, images and voice recordings you send, and whether you have opened the teacher's messages. Only you and your teacher can see your conversation.
 
 **Technical data.** Our hosting provider processes your IP address and browser details in order to deliver the site and protect it from abuse.
 
@@ -41,7 +41,7 @@ The student portal sets one essential cookie that keeps you signed in for up to 
 
 We share information only with the providers that run the service for us, and only as far as each one needs:
 
-- **Cloudflare** hosts the booking system and its database.
+- **Cloudflare** hosts the booking system and its database, and stores the files and voice recordings sent in Messages.
 - **Stripe** processes payments and manages monthly plans.
 - **Google** provides Google sign-in, and Google Calendar and Google Meet for scheduling lessons. When you book, the lesson is added to the teacher's own Google Calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
 - **Resend** delivers our service emails.
@@ -71,7 +71,7 @@ Our use of information received from Google APIs follows the [Google API Service
 
 ## How long we keep it
 
-We keep your account, booking and credit records for as long as your account is open. Sign-in codes expire after 10 minutes and sessions after 30 days without use. Payment and tax records are kept for as long as the law requires, which is generally six years in Canada. When you ask us to delete your account, we delete or anonymize the rest.
+We keep your account, booking and credit records for as long as your account is open. Sign-in codes expire after 10 minutes and sessions after 30 days without use. Files, images and voice recordings sent in Messages are deleted automatically <span data-mia-setting="chat_file_retention_days">90</span> days after they are sent; the text of messages is kept with your account. Payment and tax records are kept for as long as the law requires, which is generally six years in Canada. When you ask us to delete your account, we delete or anonymize the rest.
 
 ## Your choices and rights
 
