@@ -48,7 +48,7 @@ The hours below are the ones currently in force. They are also shown in your stu
 
 A monthly plan renews automatically each month and charges your payment method until you cancel. You can cancel or change a plan at any time from the billing page in your student portal. Cancelling stops future renewals, and the plan stays active until the end of the period you have paid for.
 
-A plan renews at our current price for its number of lessons per month. If that price goes down, the lower price applies from your next renewal. If it goes up, we email you at least <span data-mia-setting="plan_price_notice_days">30</span> days before the first renewal at the new price, and you can cancel before then. A period you have already paid for never changes price.
+A plan keeps the price you signed up at until we change it. If we lower it, the lower price applies from your next renewal. If we raise it, we email you at least <span data-mia-setting="plan_price_notice_days">30</span> days before the first renewal at the new price, and you can cancel before then. A period you have already paid for never changes price.
 
 ## Refunds
 
