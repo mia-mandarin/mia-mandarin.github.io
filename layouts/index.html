@@ -942,30 +942,58 @@
         margin-top: 0.28rem;
     }
 
-    .price-usd {
+    .pricing-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+    }
+
+    .currency-box {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.3rem;
+    }
+
+    .currency-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--sand);
+        border: 1px solid var(--line-strong);
+    }
+
+    .currency-switch button {
+        border: 0;
+        background: transparent;
+        color: var(--ink-soft);
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.3rem 0.72rem;
+        border-radius: 999px;
+        cursor: pointer;
+        line-height: 1.2;
+        transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .currency-switch button:hover {
+        color: var(--ink);
+    }
+
+    .currency-switch button.is-on {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 2px 6px rgba(31, 36, 33, 0.12);
+    }
+
+    .currency-note {
+        font-size: 0.74rem;
         font-weight: 600;
         color: var(--ink-muted);
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-    }
-
-    .price-figure .price-usd {
-        display: block;
-        font-size: 0.8rem;
-        margin-top: 0.22rem;
-    }
-
-    .price-card-featured .price-figure .price-usd {
-        color: #1267a6;
-        opacity: 0.85;
-    }
-
-    .pricing-currency-note {
-        margin-top: 1.15rem;
-        text-align: center;
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: var(--ink-muted);
+        text-align: right;
     }
 
     .clean-list {
@@ -1006,18 +1034,18 @@
 
     .pack-list {
         background: var(--paper);
-        border-radius: 16px;
-        padding: 0.2rem 0.95rem;
-        margin-bottom: 1.05rem;
+        border-radius: 14px;
+        padding: 0.12rem 0.85rem;
+        margin-bottom: 0.9rem;
     }
 
     .pack-row {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.48rem 0;
-        font-size: 0.88rem;
+        gap: 0.5rem;
+        padding: 0.36rem 0;
+        font-size: 0.85rem;
     }
 
     .pack-row + .pack-row {
@@ -1025,23 +1053,26 @@
     }
 
     .pack-info {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.08rem 0.38rem;
         min-width: 0;
         line-height: 1.25;
     }
 
     .pack-row strong {
-        display: block;
         font-weight: 700;
         color: var(--ink);
+        white-space: nowrap;
     }
 
     .pack-unit {
-        display: block;
-        margin-top: 0.08rem;
         font-size: 0.74rem;
         font-weight: 600;
         color: var(--ink-muted);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
     }
 
     .pack-total {
@@ -1050,13 +1081,7 @@
         font-weight: 800;
         color: var(--accent-dark);
         font-variant-numeric: tabular-nums;
-        line-height: 1.2;
-    }
-
-    .pack-total .price-usd {
-        display: block;
-        font-size: 0.72rem;
-        margin-top: 0.05rem;
+        white-space: nowrap;
     }
 
     /* Lesson plan: the recommended way to buy, shown above the packs. */
@@ -1138,13 +1163,14 @@
     .plan-rung-price {
         grid-area: price;
         display: flex;
-        flex-direction: column;
-        gap: 0.04rem;
+        align-items: baseline;
+        gap: 0.18rem;
         line-height: 1.15;
+        white-space: nowrap;
     }
 
     .plan-rung b {
-        font-size: 1.02rem;
+        font-size: 0.98rem;
         font-weight: 800;
         color: var(--ink);
         font-variant-numeric: tabular-nums;
@@ -1152,14 +1178,10 @@
     }
 
     .plan-rung small {
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         font-weight: 600;
         color: var(--ink-muted);
         white-space: nowrap;
-    }
-
-    .plan-rung .price-usd {
-        font-size: 0.7rem;
     }
 
     .plan-rung-off {
@@ -1185,7 +1207,7 @@
     }
 
     .plan-rung-best b {
-        font-size: 1.08rem;
+        font-size: 1.04rem;
     }
 
     .plan-feature-note {
@@ -2174,6 +2196,14 @@
             padding: 1.4rem;
         }
 
+        .currency-box {
+            align-items: flex-start;
+        }
+
+        .currency-note {
+            text-align: left;
+        }
+
         .cinema-frame {
             border-radius: 16px;
         }
@@ -2414,9 +2444,15 @@
         <!-- 3. LESSONS & PRICING -->
         <section class="section" id="lessons">
             <div class="wrap">
-                <div class="reveal">
-                    <h2 class="section-title">Lessons &amp; Pricing.</h2>
-                    <p class="section-sub"><span class="ph">Standard options are solo 1-on-1.</span> <span class="ph">Learning together? See 2-person lessons below.</span></p>
+                <div class="pricing-head reveal">
+                    <div>
+                        <h2 class="section-title">Lessons &amp; Pricing.</h2>
+                        <p class="section-sub"><span class="ph">Standard options are solo 1-on-1.</span> <span class="ph">Learning together? See 2-person lessons below.</span></p>
+                    </div>
+                    <div class="currency-box" data-mia-currency-box hidden>
+                        <div class="currency-switch" role="group" aria-label="Display currency" data-mia-currency-switch></div>
+                        <span class="currency-note" data-mia-currency-note hidden></span>
+                    </div>
                 </div>
 
                 <div class="tracks-strip reveal" style="--delay: 60ms;">
@@ -2439,7 +2475,7 @@
                             </div>
                             {{ if or $d.pricing.trial.price $d.pricing.trial.duration }}
                             <div class="price-figure">
-                                {{ with $d.pricing.trial.price }}<strong data-mia-price="trial_30:1">{{ . }}</strong><span class="price-usd" data-mia-usd="trial_30:1" hidden></span>{{ end }}
+                                {{ with $d.pricing.trial.price }}<strong data-mia-price="trial_30:1">{{ . }}</strong>{{ end }}
                                 {{ with $d.pricing.trial.duration }}<span><span data-mia-duration="trial_30">{{ . }}</span></span>{{ end }}
                             </div>
                             {{ end }}
@@ -2469,7 +2505,7 @@
                             </div>
                             {{ if or $d.pricing.private.single_price $d.pricing.private.duration }}
                             <div class="price-figure">
-                                {{ with $d.pricing.private.single_price }}<strong data-mia-price="private_50:1">{{ . }}</strong><span class="price-usd" data-mia-usd="private_50:1" hidden></span>{{ end }}
+                                {{ with $d.pricing.private.single_price }}<strong data-mia-price="private_50:1">{{ . }}</strong>{{ end }}
                                 {{ with $d.pricing.private.duration }}<span><span data-mia-duration="private_50">{{ . }}</span> · {{ $d.pricing.private.single_label }}</span>{{ end }}
                             </div>
                             {{ end }}
@@ -2489,10 +2525,10 @@
                             {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
                             {{/* Compact horizontal tier tiles: per-lesson price, approximate USD, and saving vs. single lesson. */}}
                             <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="private_50">
-                                <span class="plan-rung plan-rung-best"><span class="plan-rung-size">{{ $d.pricing.private.plan_label }}</span><span class="plan-rung-price"><b>{{ $d.pricing.private.plan_price }}</b></span><i class="plan-rung-off"></i></span>
+                                <span class="plan-rung plan-rung-best"><span class="plan-rung-size">{{ $d.pricing.private.plan_label }}</span><span class="plan-rung-price"><b>{{ $d.pricing.private.plan_price }}</b><small>/lesson</small></span><i class="plan-rung-off"></i></span>
                             </span>
                             <span class="plan-feature-foot">
-                                <span class="plan-ladder-base" data-mia-plan-base="private_50">Per lesson</span>
+                                <span class="plan-ladder-base" data-mia-plan-base="private_50">Every 4 weeks</span>
                                 <span class="plan-feature-go">{{ $d.pricing.private.plan_cta | default "Start a lesson plan" }} <span aria-hidden="true">→</span></span>
                             </span>
                         </a>
@@ -2529,7 +2565,7 @@
                         <div class="duo-single-row">
                             {{ if or .price .price_label }}
                             <div class="duo-price">
-                                {{ with .price }}<strong data-mia-price="duo_50:1">{{ . }}</strong><span class="price-usd" data-mia-usd="duo_50:1" hidden></span>{{ end }}
+                                {{ with .price }}<strong data-mia-price="duo_50:1">{{ . }}</strong>{{ end }}
                                 {{ with .price_label }}<span>{{ . }}</span>{{ end }}
                             </div>
                             {{ end }}
@@ -2546,17 +2582,16 @@
                         </span>
                         {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
                         <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="duo_50">
-                            <span class="plan-rung plan-rung-best"><span class="plan-rung-size">from</span><span class="plan-rung-price"><b>{{ . }}</b></span><i class="plan-rung-off"></i></span>
+                            <span class="plan-rung plan-rung-best"><span class="plan-rung-size">from</span><span class="plan-rung-price"><b>{{ . }}</b><small>/lesson</small></span><i class="plan-rung-off"></i></span>
                         </span>
                         <span class="plan-feature-foot">
-                            <span class="plan-ladder-base" data-mia-plan-base="duo_50">Per lesson</span>
+                            <span class="plan-ladder-base" data-mia-plan-base="duo_50">Every 4 weeks</span>
                             <span class="plan-feature-go">{{ $d.pricing.duo.plan_cta | default "Start a duo plan" }} <span aria-hidden="true">→</span></span>
                         </span>
                     </a>
                     {{ end }}
                 </div>
                 {{ end }}
-                <p class="pricing-currency-note" data-mia-usd-note hidden>All prices are billed in CAD. Approximate US$ amounts are shown for reference.</p>
             </div>
         </section>
 
@@ -3156,11 +3191,31 @@
         getJson("/api/public/config").then(function (config) {
             var types = {};
             (config.lesson_types || []).forEach(function (t) { types[t.id] = t; });
-            var usdRate = typeof config.usd_rate === "number" && config.usd_rate > 0 ? config.usd_rate : 0;
-            function usdApprox(cents, currency) {
-                if (!usdRate || String(currency || "CAD").toUpperCase() !== "CAD" || cents <= 0) { return ""; }
-                var usd = Math.max(1, Math.round((cents * usdRate) / 100));
-                return "≈ US$" + usd.toLocaleString("en-US");
+            var fxRates = {};
+            if (config.fx_rates && typeof config.fx_rates === "object") {
+                ["USD", "EUR", "GBP"].forEach(function (c) {
+                    if (typeof config.fx_rates[c] === "number" && config.fx_rates[c] > 0) { fxRates[c] = config.fx_rates[c]; }
+                });
+            }
+            if (!fxRates.USD && typeof config.usd_rate === "number" && config.usd_rate > 0) { fxRates.USD = config.usd_rate; }
+
+            var PREFIX = { USD: "US$", EUR: "€", GBP: "£" };
+            var CURRENCY_KEY = "mia_currency";
+            var CURRENCY_EVENT = "mia-currency-change";
+            var options = ["CAD"].concat(["USD", "EUR", "GBP"].filter(function (c) { return !!fxRates[c]; }));
+            var displayCurrency = "CAD";
+            try {
+                var saved = localStorage.getItem(CURRENCY_KEY);
+                if (saved && options.indexOf(saved) !== -1) { displayCurrency = saved; }
+            } catch (e) {}
+
+            function formatPrice(cents, currency) {
+                var cur = String(currency || "CAD").toUpperCase();
+                if (displayCurrency !== "CAD" && cur === "CAD" && fxRates[displayCurrency] && cents > 0) {
+                    var converted = Math.max(1, Math.round((cents * fxRates[displayCurrency]) / 100));
+                    return "~" + PREFIX[displayCurrency] + converted.toLocaleString("en-US");
+                }
+                return money(cents, cur);
             }
             function resolveOneTime(type, qty) {
                 var tier = null;
@@ -3169,63 +3224,6 @@
                 });
                 return tier;
             }
-            if (usdRate) {
-                var note = document.querySelector("[data-mia-usd-note]");
-                if (note) { note.hidden = false; }
-            }
-            document.querySelectorAll("[data-mia-price]").forEach(function (el) {
-                var parts = el.getAttribute("data-mia-price").split(":");
-                var type = types[parts[0]];
-                var qty = Number(parts[1]) || 1;
-                var tier = resolveOneTime(type, qty);
-                if (!tier) { return; }
-                var isTotal = parts[2] === "total";
-                var cents = tier.unit_price_cents * (isTotal ? qty : 1);
-                el.textContent = money(cents, tier.currency);
-                // Inline step text (e.g. "Pay CAD$29 securely") gets approximate USD in parentheses;
-                // hero figures (<strong>) show USD in their companion [data-mia-usd] line.
-                var usd = usdApprox(cents, tier.currency);
-                if (!isTotal && el.tagName !== "STRONG" && usd) {
-                    el.textContent += " (" + usd + ")";
-                }
-                // Volume discount: show the undiscounted price struck through before the real one.
-                var base = null;
-                type.pricing.one_time.forEach(function (t) { if (!base || t.min_qty < base.min_qty) { base = t; } });
-                if (base && base.currency === tier.currency && base.unit_price_cents > tier.unit_price_cents) {
-                    var was = document.createElement("s");
-                    was.className = "price-was";
-                    was.setAttribute("aria-hidden", "true");
-                    was.textContent = money(base.unit_price_cents * (isTotal ? qty : 1), base.currency);
-                    el.insertBefore(document.createTextNode(" "), el.firstChild);
-                    el.insertBefore(was, el.firstChild);
-                }
-                if (isTotal && usd) {
-                    var u = document.createElement("span");
-                    u.className = "price-usd";
-                    u.textContent = usd;
-                    el.appendChild(u);
-                }
-            });
-            document.querySelectorAll("[data-mia-usd]").forEach(function (el) {
-                var parts = el.getAttribute("data-mia-usd").split(":");
-                var tier = resolveOneTime(types[parts[0]], Number(parts[1]) || 1);
-                if (!tier) { return; }
-                var usd = usdApprox(tier.unit_price_cents, tier.currency);
-                if (usd) {
-                    el.textContent = usd;
-                    el.hidden = false;
-                }
-            });
-            document.querySelectorAll("[data-mia-pack-unit]").forEach(function (el) {
-                var parts = el.getAttribute("data-mia-pack-unit").split(":");
-                var tier = resolveOneTime(types[parts[0]], Number(parts[1]) || 1);
-                if (!tier) { return; }
-                var usd = usdApprox(tier.unit_price_cents, tier.currency);
-                el.textContent = money(tier.unit_price_cents, tier.currency) + " / lesson" + (usd ? " · " + usd : "");
-                el.hidden = false;
-            });
-            // Lesson plans, against a single lesson bought on its own: both 1-on-1 and Duo list every
-            // plan size in a ladder with inline approximate USD. "Save up to X%" names the best of them.
             function planTiers(type) {
                 var plan = ((type && type.pricing && type.pricing.subscription) || []).slice().sort(function (a, b) { return a.min_qty - b.min_qty; });
                 var single = null;
@@ -3242,58 +3240,131 @@
             }
             function showSaving(id, best) {
                 var badge = document.querySelector('[data-mia-plan-save="' + id + '"]');
-                // A badge only for a saving worth naming.
                 if (badge && best >= 3) {
                     badge.textContent = "Save up to " + best + "%";
                     badge.hidden = false;
                 }
             }
-            document.querySelectorAll("[data-mia-plan-ladder]").forEach(function (el) {
-                var id = el.getAttribute("data-mia-plan-ladder");
-                var p = planTiers(types[id]);
-                var card = el.closest("[data-mia-plan-card]");
-                if (!p.plan.length) { if (card) { card.hidden = true; } return; }
-                var cheapest = p.plan.reduce(function (a, t) { return t.unit_price_cents < a.unit_price_cents ? t : a; });
-                el.classList.toggle("plan-ladder-flat", p.best <= 0);
-                el.textContent = "";
-                p.plan.forEach(function (t, i) {
-                    var next = p.plan[i + 1];
-                    var hi = next ? next.min_qty - 1 : null;
-                    var size = hi === null ? t.min_qty + "+" : hi === t.min_qty ? String(t.min_qty) : t.min_qty + "–" + hi;
-                    var row = document.createElement("span");
-                    row.className = "plan-rung" + (t === cheapest && p.plan.length > 1 ? " plan-rung-best" : "");
-                    var label = document.createElement("span");
-                    label.className = "plan-rung-size";
-                    label.textContent = size + " / 4 wks";
-                    var priceWrap = document.createElement("span");
-                    priceWrap.className = "plan-rung-price";
-                    var price = document.createElement("b");
-                    price.textContent = money(t.unit_price_cents, t.currency);
-                    priceWrap.appendChild(price);
-                    var usd = usdApprox(t.unit_price_cents, t.currency);
-                    if (usd) {
-                        var u = document.createElement("span");
-                        u.className = "price-usd";
-                        u.textContent = usd;
-                        priceWrap.appendChild(u);
-                    }
-                    var off = document.createElement("i");
-                    off.className = "plan-rung-off";
-                    var pct = p.saving(t);
-                    off.textContent = pct > 0 ? "−" + pct + "%" : "";
-                    row.append(label, priceWrap, off);
-                    el.appendChild(row);
+
+            var switchWrap = document.querySelector("[data-mia-currency-switch]");
+            var switchBox = document.querySelector("[data-mia-currency-box]");
+            var switchNote = document.querySelector("[data-mia-currency-note]");
+
+            function renderSwitch() {
+                if (!switchWrap || !switchBox || options.length < 2) { return; }
+                switchBox.hidden = false;
+                switchWrap.textContent = "";
+                options.forEach(function (c) {
+                    var btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.textContent = c;
+                    btn.className = c === displayCurrency ? "is-on" : "";
+                    btn.setAttribute("aria-pressed", c === displayCurrency ? "true" : "false");
+                    btn.addEventListener("click", function () { setCurrency(c, true); });
+                    switchWrap.appendChild(btn);
                 });
-                var base = document.querySelector('[data-mia-plan-base="' + id + '"]');
-                if (base) {
-                    if (p.best > 0 && p.single) {
-                        base.textContent = "Per lesson · vs. " + money(p.single.unit_price_cents, p.single.currency) + " single";
+                if (switchNote) {
+                    if (displayCurrency === "CAD") {
+                        switchNote.hidden = true;
+                        switchNote.textContent = "";
                     } else {
-                        base.textContent = "Per lesson";
+                        switchNote.textContent = "Approx. " + displayCurrency + " · billed in CAD";
+                        switchNote.hidden = false;
                     }
                 }
-                showSaving(id, p.best);
+            }
+
+            function renderPrices() {
+                document.querySelectorAll("[data-mia-price]").forEach(function (el) {
+                    var parts = el.getAttribute("data-mia-price").split(":");
+                    var type = types[parts[0]];
+                    var qty = Number(parts[1]) || 1;
+                    var tier = resolveOneTime(type, qty);
+                    if (!tier) { return; }
+                    var mult = parts[2] === "total" ? qty : 1;
+                    el.textContent = formatPrice(tier.unit_price_cents * mult, tier.currency);
+                    // Volume discount: show the undiscounted price struck through before the real one.
+                    var base = null;
+                    type.pricing.one_time.forEach(function (t) { if (!base || t.min_qty < base.min_qty) { base = t; } });
+                    if (base && base.currency === tier.currency && base.unit_price_cents > tier.unit_price_cents) {
+                        var was = document.createElement("s");
+                        was.className = "price-was";
+                        was.setAttribute("aria-hidden", "true");
+                        was.textContent = formatPrice(base.unit_price_cents * mult, base.currency);
+                        el.insertBefore(document.createTextNode(" "), el.firstChild);
+                        el.insertBefore(was, el.firstChild);
+                    }
+                });
+                document.querySelectorAll("[data-mia-pack-unit]").forEach(function (el) {
+                    var parts = el.getAttribute("data-mia-pack-unit").split(":");
+                    var tier = resolveOneTime(types[parts[0]], Number(parts[1]) || 1);
+                    if (!tier) { return; }
+                    el.textContent = formatPrice(tier.unit_price_cents, tier.currency) + "/lesson";
+                    el.hidden = false;
+                });
+                document.querySelectorAll("[data-mia-plan-ladder]").forEach(function (el) {
+                    var id = el.getAttribute("data-mia-plan-ladder");
+                    var p = planTiers(types[id]);
+                    var card = el.closest("[data-mia-plan-card]");
+                    if (!p.plan.length) { if (card) { card.hidden = true; } return; }
+                    var cheapest = p.plan.reduce(function (a, t) { return t.unit_price_cents < a.unit_price_cents ? t : a; });
+                    el.classList.toggle("plan-ladder-flat", p.best <= 0);
+                    el.textContent = "";
+                    p.plan.forEach(function (t, i) {
+                        var next = p.plan[i + 1];
+                        var hi = next ? next.min_qty - 1 : null;
+                        var size = hi === null ? t.min_qty + "+" : hi === t.min_qty ? String(t.min_qty) : t.min_qty + "–" + hi;
+                        var row = document.createElement("span");
+                        row.className = "plan-rung" + (t === cheapest && p.plan.length > 1 ? " plan-rung-best" : "");
+                        var label = document.createElement("span");
+                        label.className = "plan-rung-size";
+                        label.textContent = size + (size === "1" ? " lesson" : " lessons");
+                        var priceWrap = document.createElement("span");
+                        priceWrap.className = "plan-rung-price";
+                        var price = document.createElement("b");
+                        price.textContent = formatPrice(t.unit_price_cents, t.currency);
+                        var per = document.createElement("small");
+                        per.textContent = "/lesson";
+                        priceWrap.append(price, per);
+                        var off = document.createElement("i");
+                        off.className = "plan-rung-off";
+                        var pct = p.saving(t);
+                        off.textContent = pct > 0 ? "−" + pct + "%" : "";
+                        row.append(label, priceWrap, off);
+                        el.appendChild(row);
+                    });
+                    var base = document.querySelector('[data-mia-plan-base="' + id + '"]');
+                    if (base) {
+                        if (p.best > 0 && p.single) {
+                            base.textContent = "Every 4 weeks · vs. " + formatPrice(p.single.unit_price_cents, p.single.currency) + " single";
+                        } else {
+                            base.textContent = "Every 4 weeks";
+                        }
+                    }
+                    showSaving(id, p.best);
+                });
+            }
+
+            function setCurrency(next, broadcast) {
+                if (options.indexOf(next) === -1) { next = "CAD"; }
+                displayCurrency = next;
+                if (broadcast) {
+                    try { localStorage.setItem(CURRENCY_KEY, next); } catch (e) {}
+                    window.dispatchEvent(new CustomEvent(CURRENCY_EVENT, { detail: next }));
+                }
+                renderSwitch();
+                renderPrices();
+            }
+
+            window.addEventListener(CURRENCY_EVENT, function (e) {
+                if (e.detail && e.detail !== displayCurrency) { setCurrency(e.detail, false); }
             });
+            window.addEventListener("storage", function (e) {
+                if (e.key === CURRENCY_KEY) { setCurrency(e.newValue || "CAD", false); }
+            });
+
+            renderSwitch();
+            renderPrices();
             // Booking rules quoted in the FAQ follow the live settings.
             document.querySelectorAll("[data-mia-setting]").forEach(function (el) {
                 var v = config[el.getAttribute("data-mia-setting")];
