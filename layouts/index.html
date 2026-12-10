@@ -942,6 +942,32 @@
         margin-top: 0.28rem;
     }
 
+    .price-usd {
+        font-weight: 600;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .price-figure .price-usd {
+        display: block;
+        font-size: 0.8rem;
+        margin-top: 0.22rem;
+    }
+
+    .price-card-featured .price-figure .price-usd {
+        color: #1267a6;
+        opacity: 0.85;
+    }
+
+    .pricing-currency-note {
+        margin-top: 1.15rem;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+    }
+
     .clean-list {
         list-style: none;
         display: grid;
@@ -989,6 +1015,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 0.75rem;
         padding: 0.7rem 0;
         font-size: 0.9rem;
     }
@@ -997,14 +1024,38 @@
         border-top: 1px solid var(--line);
     }
 
+    .pack-info {
+        min-width: 0;
+    }
+
     .pack-row strong {
+        display: block;
         font-weight: 700;
         color: var(--ink);
     }
 
-    .pack-row span {
+    .pack-unit {
+        display: block;
+        margin-top: 0.12rem;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pack-total {
+        text-align: right;
+        flex-shrink: 0;
         font-weight: 800;
         color: var(--accent-dark);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.25;
+    }
+
+    .pack-total .price-usd {
+        display: block;
+        font-size: 0.74rem;
+        margin-top: 0.08rem;
     }
 
     /* Lesson plan: the recommended way to buy, shown above the packs. */
@@ -1052,28 +1103,90 @@
         white-space: nowrap;
     }
 
-    .plan-feature-price {
+    .plan-ladder {
         display: block;
-        margin-top: 0.35rem;
+        margin-top: 0.65rem;
+        border-top: 1px solid rgba(31, 107, 78, 0.18);
+    }
+
+    .plan-rung {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto 2.9rem;
+        align-items: center;
+        gap: 0.3rem 0.55rem;
+        padding: 0.44rem 0;
+        border-bottom: 1px solid rgba(31, 107, 78, 0.12);
+        font-size: 0.85rem;
+    }
+
+    .plan-ladder-flat .plan-rung {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .plan-ladder-flat .plan-rung i {
+        display: none;
+    }
+
+    .plan-rung > span:first-child {
+        color: var(--ink-soft);
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .plan-rung-price {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: baseline;
+        gap: 0.05rem 0.3rem;
+        text-align: right;
+        line-height: 1.25;
+    }
+
+    .plan-rung b {
+        font-weight: 800;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
         white-space: nowrap;
     }
 
-    .plan-feature-price strong {
-        font-size: 1.55rem;
+    .plan-rung small {
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        white-space: nowrap;
+    }
+
+    .plan-rung .price-usd {
+        font-size: 0.73rem;
+    }
+
+    .plan-rung i {
+        font-style: normal;
         font-weight: 800;
-        letter-spacing: -0.02em;
+        text-align: right;
+        color: var(--emerald);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    /* The cheapest size, slightly larger. */
+    .plan-rung-best > span:first-child,
+    .plan-rung-best b {
         color: var(--emerald-dark);
     }
 
-    .plan-feature-price small {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        margin: 0 0.15rem;
+    .plan-rung-best b {
+        font-size: 1.08rem;
     }
 
-    .plan-feature-price .price-was {
-        font-size: 0.95rem;
+    .plan-ladder-base {
+        display: block;
+        margin-top: 0.38rem;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-align: right;
     }
 
     .plan-feature-note {
@@ -1169,11 +1282,10 @@
         background-color: #fcf1cf;
         border-radius: 24px;
         padding: 1.85rem 2.25rem;
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
         align-items: center;
-        justify-content: space-between;
-        gap: 2rem;
-        flex-wrap: wrap;
+        gap: 1.5rem 2.25rem;
         transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.28s ease;
     }
 
@@ -1184,8 +1296,10 @@
         box-shadow: var(--shadow-card);
     }
 
-    .duo-copy {
-        max-width: 520px;
+    .duo-left {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
     }
 
     .duo-copy .price-eyebrow {
@@ -1206,16 +1320,15 @@
         color: var(--ink-soft);
     }
 
-    .duo-aside {
+    .duo-single-row {
         display: flex;
         align-items: center;
-        gap: 1.5rem;
+        gap: 1.15rem 1.5rem;
         flex-wrap: wrap;
-        margin-left: auto;
     }
 
     .duo-price {
-        text-align: right;
+        text-align: left;
     }
 
     .duo-price strong {
@@ -1227,37 +1340,28 @@
         line-height: 1;
     }
 
-    .duo-price span {
+    .duo-price .price-usd {
+        display: block;
+        font-size: 0.8rem;
+        margin-top: 0.2rem;
+    }
+
+    .duo-price > span:not(.price-usd) {
         display: block;
         font-size: 0.78rem;
         font-weight: 600;
         color: var(--ink-muted);
-        margin-top: 0.26rem;
+        margin-top: 0.22rem;
     }
 
-    /* The duo price on a lesson plan, under the single price. */
-    .duo-plan {
-        display: block;
-        margin-top: 0.55rem;
-        font-size: 0.82rem;
-        font-weight: 600;
-        color: var(--ink-soft);
-        text-decoration: none;
+    .duo-banner .plan-feature {
+        margin-bottom: 0;
+        background: rgba(255, 255, 255, 0.78);
     }
 
-    .duo-plan .plan-save {
-        margin-left: 0.3rem;
-        vertical-align: 0.08em;
-    }
-
-    .duo-plan b {
-        font-weight: 800;
-        color: var(--emerald-dark);
-    }
-
-    .duo-plan:hover b,
-    .duo-plan:focus-visible b {
-        text-decoration: underline;
+    .duo-banner .plan-feature:hover,
+    .duo-banner .plan-feature:focus-visible {
+        background: #ffffff;
     }
 
     /* ========================================================================
@@ -1931,7 +2035,8 @@
         .faq-grid,
         .tracks-strip,
         .pricing-grid,
-        .tools-grid {
+        .tools-grid,
+        .duo-banner {
             grid-template-columns: 1fr;
         }
 
@@ -2055,14 +2160,20 @@
             padding: 1.5rem;
         }
 
-        .duo-aside {
-            margin-left: 0;
-            width: 100%;
-            justify-content: space-between;
+        .plan-rung {
+            grid-template-columns: minmax(0, 1fr) auto 2.6rem;
+            gap: 0.25rem 0.45rem;
+            font-size: 0.82rem;
         }
 
-        .duo-price {
-            text-align: left;
+        .plan-rung-price {
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.05rem;
+        }
+
+        .plan-rung-best b {
+            font-size: 1rem;
         }
 
         .cinema-frame {
@@ -2295,7 +2406,7 @@
                             </div>
                             {{ if or $d.pricing.trial.price $d.pricing.trial.duration }}
                             <div class="price-figure">
-                                {{ with $d.pricing.trial.price }}<strong data-mia-price="trial_30:1">{{ . }}</strong>{{ end }}
+                                {{ with $d.pricing.trial.price }}<strong data-mia-price="trial_30:1">{{ . }}</strong><span class="price-usd" data-mia-usd="trial_30:1" hidden></span>{{ end }}
                                 {{ with $d.pricing.trial.duration }}<span><span data-mia-duration="trial_30">{{ . }}</span></span>{{ end }}
                             </div>
                             {{ end }}
@@ -2325,7 +2436,7 @@
                             </div>
                             {{ if or $d.pricing.private.single_price $d.pricing.private.duration }}
                             <div class="price-figure">
-                                {{ with $d.pricing.private.single_price }}<strong data-mia-price="private_50:1">{{ . }}</strong>{{ end }}
+                                {{ with $d.pricing.private.single_price }}<strong data-mia-price="private_50:1">{{ . }}</strong><span class="price-usd" data-mia-usd="private_50:1" hidden></span>{{ end }}
                                 {{ with $d.pricing.private.duration }}<span><span data-mia-duration="private_50">{{ . }}</span> · {{ $d.pricing.private.single_label }}</span>{{ end }}
                             </div>
                             {{ end }}
@@ -2342,12 +2453,11 @@
                                 <span class="plan-feature-name">{{ . }}</span>
                                 <span class="plan-save" data-mia-plan-save="private_50" hidden></span>
                             </span>
-                            <span class="plan-feature-price">
-                                <s class="price-was" data-mia-plan-was="private_50" hidden></s>
-                                <small>{{ $d.pricing.private.plan_label }}</small>
-                                <strong data-mia-plan="private_50">{{ $d.pricing.private.plan_price }}</strong><small>/ lesson</small>
-                            </span>
                             {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
+                            {{/* One row per plan size: its price per lesson and its saving against a single lesson. Filled in from live prices. */}}
+                            <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="private_50">
+                                <span class="plan-rung plan-rung-best"><span>{{ $d.pricing.private.plan_label }}</span><span class="plan-rung-price"><span><b>{{ $d.pricing.private.plan_price }}</b><small> / lesson</small></span></span><i></i></span>
+                            </span>
                             <span class="plan-feature-go">{{ $d.pricing.private.plan_cta | default "Start a lesson plan" }} <span aria-hidden="true">→</span></span>
                         </a>
                         {{ end }}
@@ -2356,8 +2466,11 @@
                             {{ range . }}
                             {{- $qty := findRE `\d+` .name 1 }}
                             <div class="pack-row">
-                                <strong>{{ .name }}</strong>
-                                {{ with .price }}<span{{ with $qty }} data-mia-price="private_50:{{ index . 0 }}:total"{{ end }}>{{ . }}</span>{{ end }}
+                                <div class="pack-info">
+                                    <strong>{{ .name }}</strong>
+                                    {{- with $qty }}<small class="pack-unit" data-mia-pack-unit="private_50:{{ index . 0 }}" hidden></small>{{ end }}
+                                </div>
+                                {{ with .price }}<div class="pack-total"{{ with $qty }} data-mia-price="private_50:{{ index . 0 }}:total"{{ end }}>{{ . }}</div>{{ end }}
                             </div>
                             {{ end }}
                             <a href="{{ "/portal/" | relURL }}" class="price-sub-link">{{ $d.pricing.private.portal_cta | default "Start a lesson plan or buy a pack" }} <span aria-hidden="true">→</span></a>
@@ -2371,27 +2484,40 @@
 
                 {{ with $d.pricing.duo }}
                 <div class="duo-banner reveal" style="--delay: 80ms;">
-                    <div class="duo-copy">
-                        <span class="price-eyebrow">{{ .badge }}</span>
-                        <h3>{{ .title }}</h3>
-                        <p>{{ .note }}</p>
-                    </div>
-                    <div class="duo-aside">
-                        {{ if or .price .price_label }}
-                        <div class="duo-price">
-                            {{ with .price }}<strong data-mia-price="duo_50:1">{{ . }}</strong>{{ end }}
-                            {{ with .price_label }}<span>{{ . }}</span>{{ end }}
-                            {{ with .plan_price }}
-                            <a class="duo-plan" href="{{ "/portal/" | relURL }}" data-mia-plan-card="duo_50"><b data-mia-plan="duo_50">{{ . }}</b> / lesson on a lesson plan <i class="plan-save" data-mia-plan-save="duo_50" hidden></i></a>
+                    <div class="duo-left">
+                        <div class="duo-copy">
+                            <span class="price-eyebrow">{{ .badge }}</span>
+                            <h3>{{ .title }}</h3>
+                            <p>{{ .note }}</p>
+                        </div>
+                        <div class="duo-single-row">
+                            {{ if or .price .price_label }}
+                            <div class="duo-price">
+                                {{ with .price }}<strong data-mia-price="duo_50:1">{{ . }}</strong><span class="price-usd" data-mia-usd="duo_50:1" hidden></span>{{ end }}
+                                {{ with .price_label }}<span>{{ . }}</span>{{ end }}
+                            </div>
                             {{ end }}
-                        </div>
-                        {{ end }}
-                        <div class="duo-cta-group">
-                            <a href="#trial-calendar" class="btn btn-primary trial-calendar-link" data-book-lesson="duo_50">{{ .book_cta | default "Book a Duo Lesson" }}</a>
+                            <div class="duo-cta-group">
+                                <a href="#trial-calendar" class="btn btn-primary trial-calendar-link" data-book-lesson="duo_50">{{ .book_cta | default "Book a Duo Lesson" }}</a>
+                            </div>
                         </div>
                     </div>
+                    {{ with .plan_price }}
+                    <a class="plan-feature" href="{{ "/portal/" | relURL }}" data-mia-plan-card="duo_50">
+                        <span class="plan-feature-top">
+                            <span class="plan-feature-name">{{ $d.pricing.duo.plan_name | default "Duo Lesson Plan" }}</span>
+                            <span class="plan-save" data-mia-plan-save="duo_50" hidden></span>
+                        </span>
+                        {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
+                        <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="duo_50">
+                            <span class="plan-rung plan-rung-best"><span>from</span><span class="plan-rung-price"><span><b>{{ . }}</b><small> / lesson</small></span></span><i></i></span>
+                        </span>
+                        <span class="plan-feature-go">{{ $d.pricing.duo.plan_cta | default "Start a duo plan" }} <span aria-hidden="true">→</span></span>
+                    </a>
+                    {{ end }}
                 </div>
                 {{ end }}
+                <p class="pricing-currency-note" data-mia-usd-note hidden>All prices are billed in CAD. Approximate US$ amounts are shown for reference.</p>
             </div>
         </section>
 
@@ -2991,17 +3117,38 @@
         getJson("/api/public/config").then(function (config) {
             var types = {};
             (config.lesson_types || []).forEach(function (t) { types[t.id] = t; });
-            document.querySelectorAll("[data-mia-price]").forEach(function (el) {
-                var parts = el.getAttribute("data-mia-price").split(":");
-                var type = types[parts[0]];
-                var qty = Number(parts[1]) || 1;
+            var usdRate = typeof config.usd_rate === "number" && config.usd_rate > 0 ? config.usd_rate : 0;
+            function usdApprox(cents, currency) {
+                if (!usdRate || String(currency || "CAD").toUpperCase() !== "CAD" || cents <= 0) { return ""; }
+                var usd = Math.max(1, Math.round((cents * usdRate) / 100));
+                return "≈ US$" + usd.toLocaleString("en-US");
+            }
+            function resolveOneTime(type, qty) {
                 var tier = null;
                 ((type && type.pricing && type.pricing.one_time) || []).forEach(function (t) {
                     if (t.min_qty <= qty && (!tier || t.min_qty > tier.min_qty)) { tier = t; }
                 });
+                return tier;
+            }
+            if (usdRate) {
+                var note = document.querySelector("[data-mia-usd-note]");
+                if (note) { note.hidden = false; }
+            }
+            document.querySelectorAll("[data-mia-price]").forEach(function (el) {
+                var parts = el.getAttribute("data-mia-price").split(":");
+                var type = types[parts[0]];
+                var qty = Number(parts[1]) || 1;
+                var tier = resolveOneTime(type, qty);
                 if (!tier) { return; }
-                var mult = parts[2] === "total" ? qty : 1;
-                el.textContent = money(tier.unit_price_cents * mult, tier.currency);
+                var isTotal = parts[2] === "total";
+                var cents = tier.unit_price_cents * (isTotal ? qty : 1);
+                el.textContent = money(cents, tier.currency);
+                // Inline step text (e.g. "Pay CAD$29 securely") gets approximate USD in parentheses;
+                // hero figures (<strong>) show USD in their companion [data-mia-usd] line.
+                var usd = usdApprox(cents, tier.currency);
+                if (!isTotal && el.tagName !== "STRONG" && usd) {
+                    el.textContent += " (" + usd + ")";
+                }
                 // Volume discount: show the undiscounted price struck through before the real one.
                 var base = null;
                 type.pricing.one_time.forEach(function (t) { if (!base || t.min_qty < base.min_qty) { base = t; } });
@@ -3009,39 +3156,105 @@
                     var was = document.createElement("s");
                     was.className = "price-was";
                     was.setAttribute("aria-hidden", "true");
-                    was.textContent = money(base.unit_price_cents * mult, base.currency);
+                    was.textContent = money(base.unit_price_cents * (isTotal ? qty : 1), base.currency);
                     el.insertBefore(document.createTextNode(" "), el.firstChild);
                     el.insertBefore(was, el.firstChild);
                 }
+                if (isTotal && usd) {
+                    var u = document.createElement("span");
+                    u.className = "price-usd";
+                    u.textContent = usd;
+                    el.appendChild(u);
+                }
             });
-            // Lesson plan: the lowest per-lesson price any plan size reaches, against a single lesson.
-            document.querySelectorAll("[data-mia-plan]").forEach(function (el) {
-                var id = el.getAttribute("data-mia-plan");
-                var type = types[id];
-                var card = el.closest("[data-mia-plan-card]");
-                var best = null;
+            document.querySelectorAll("[data-mia-usd]").forEach(function (el) {
+                var parts = el.getAttribute("data-mia-usd").split(":");
+                var tier = resolveOneTime(types[parts[0]], Number(parts[1]) || 1);
+                if (!tier) { return; }
+                var usd = usdApprox(tier.unit_price_cents, tier.currency);
+                if (usd) {
+                    el.textContent = usd;
+                    el.hidden = false;
+                }
+            });
+            document.querySelectorAll("[data-mia-pack-unit]").forEach(function (el) {
+                var parts = el.getAttribute("data-mia-pack-unit").split(":");
+                var tier = resolveOneTime(types[parts[0]], Number(parts[1]) || 1);
+                if (!tier) { return; }
+                var usd = usdApprox(tier.unit_price_cents, tier.currency);
+                el.textContent = money(tier.unit_price_cents, tier.currency) + " / lesson" + (usd ? " · " + usd : "");
+                el.hidden = false;
+            });
+            // Lesson plans, against a single lesson bought on its own: both 1-on-1 and Duo list every
+            // plan size in a ladder with inline approximate USD. "Save up to X%" names the best of them.
+            function planTiers(type) {
+                var plan = ((type && type.pricing && type.pricing.subscription) || []).slice().sort(function (a, b) { return a.min_qty - b.min_qty; });
                 var single = null;
-                ((type && type.pricing && type.pricing.subscription) || []).forEach(function (t) {
-                    if (!best || t.unit_price_cents < best.unit_price_cents) { best = t; }
-                });
                 ((type && type.pricing && type.pricing.one_time) || []).forEach(function (t) {
                     if (!single || t.min_qty < single.min_qty) { single = t; }
                 });
-                if (!best) { if (card) { card.hidden = true; } return; }
-                el.textContent = money(best.unit_price_cents, best.currency);
-                var was = document.querySelector('[data-mia-plan-was="' + id + '"]');
-                var save = document.querySelector('[data-mia-plan-save="' + id + '"]');
-                if (!single || single.currency !== best.currency || single.unit_price_cents <= best.unit_price_cents) { return; }
-                if (was) {
-                    was.textContent = money(single.unit_price_cents, single.currency);
-                    was.hidden = false;
-                }
+                var saving = function (t) {
+                    if (!single || single.currency !== t.currency || single.unit_price_cents <= t.unit_price_cents) { return 0; }
+                    return Math.floor((1 - t.unit_price_cents / single.unit_price_cents) * 100);
+                };
+                var best = 0;
+                plan.forEach(function (t) { best = Math.max(best, saving(t)); });
+                return { plan: plan, single: single, saving: saving, best: best };
+            }
+            function showSaving(id, best) {
+                var badge = document.querySelector('[data-mia-plan-save="' + id + '"]');
                 // A badge only for a saving worth naming.
-                var pct = Math.floor((1 - best.unit_price_cents / single.unit_price_cents) * 100);
-                if (save && pct >= 3) {
-                    save.textContent = "Save " + pct + "%";
-                    save.hidden = false;
+                if (badge && best >= 3) {
+                    badge.textContent = "Save up to " + best + "%";
+                    badge.hidden = false;
                 }
+            }
+            document.querySelectorAll("[data-mia-plan-ladder]").forEach(function (el) {
+                var id = el.getAttribute("data-mia-plan-ladder");
+                var p = planTiers(types[id]);
+                var card = el.closest("[data-mia-plan-card]");
+                if (!p.plan.length) { if (card) { card.hidden = true; } return; }
+                var cheapest = p.plan.reduce(function (a, t) { return t.unit_price_cents < a.unit_price_cents ? t : a; });
+                el.classList.toggle("plan-ladder-flat", p.best <= 0);
+                el.textContent = "";
+                p.plan.forEach(function (t, i) {
+                    var next = p.plan[i + 1];
+                    var hi = next ? next.min_qty - 1 : null;
+                    var size = hi === null ? t.min_qty + "+" : hi === t.min_qty ? String(t.min_qty) : t.min_qty + "–" + hi;
+                    var row = document.createElement("span");
+                    row.className = "plan-rung" + (t === cheapest && p.plan.length > 1 ? " plan-rung-best" : "");
+                    var label = document.createElement("span");
+                    label.textContent = size + (size === "1" ? " lesson" : " lessons") + " / 4 weeks";
+                    var priceWrap = document.createElement("span");
+                    priceWrap.className = "plan-rung-price";
+                    var main = document.createElement("span");
+                    var price = document.createElement("b");
+                    price.textContent = money(t.unit_price_cents, t.currency);
+                    var per = document.createElement("small");
+                    per.textContent = " / lesson";
+                    main.append(price, per);
+                    priceWrap.appendChild(main);
+                    var usd = usdApprox(t.unit_price_cents, t.currency);
+                    if (usd) {
+                        var u = document.createElement("span");
+                        u.className = "price-usd";
+                        u.textContent = usd;
+                        priceWrap.appendChild(u);
+                    }
+                    var off = document.createElement("i");
+                    var pct = p.saving(t);
+                    off.textContent = pct > 0 ? "−" + pct + "%" : "";
+                    row.append(label, priceWrap, off);
+                    el.appendChild(row);
+                });
+                if (p.best > 0 && p.single) {
+                    var base = document.createElement("span");
+                    base.className = "plan-ladder-base";
+                    var singleUsd = usdApprox(p.single.unit_price_cents, p.single.currency);
+                    base.textContent = "Savings vs. " + money(p.single.unit_price_cents, p.single.currency) + (singleUsd ? " (" + singleUsd + ")" : "") + " for a single lesson";
+                    el.appendChild(base);
+                }
+                showSaving(id, p.best);
             });
             // Booking rules quoted in the FAQ follow the live settings.
             document.querySelectorAll("[data-mia-setting]").forEach(function (el) {

@@ -86,7 +86,7 @@ pricing:
     # Lesson plan, shown above the packs as the recommended option. The per-lesson price, the single-lesson
     # price it is compared with and the "Save X%" badge are filled in from the booking system.
     plan_name: "Lesson Plan"
-    plan_price: "CAD$46.90"
+    plan_price: "CAD$49"
     plan_label: "from"
     plan_note: "Billed every 4 weeks · same time each week · change or cancel anytime"
     plan_cta: "Start a lesson plan"
