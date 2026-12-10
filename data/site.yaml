@@ -83,12 +83,15 @@ pricing:
         price: "CAD$240"
       - name: "10-Lesson Pack"
         price: "CAD$470"
-    # Lesson plan line under the packs (billed every 4 weeks); the per-lesson price is filled in from the booking system.
-    plan_name: "Lesson Plan (every 4 weeks)"
+    # Lesson plan, shown above the packs as the recommended option. The per-lesson price, the single-lesson
+    # price it is compared with and the "Save X%" badge are filled in from the booking system.
+    plan_name: "Lesson Plan"
     plan_price: "CAD$46.90"
     plan_label: "from"
+    plan_note: "Billed every 4 weeks · same time each week · change or cancel anytime"
+    plan_cta: "Start a lesson plan"
     # Link under the pack list; opens the student portal (/portal/).
-    portal_cta: "Start a lesson plan or buy a pack"
+    portal_cta: "Buy a pack"
     cta: "Book 50-Min Class"
   duo:
     badge: "2-Person Lessons"
@@ -97,6 +100,8 @@ pricing:
     # Write e.g. "$XX / session" or "$XX / person", or leave "" to hide the figure.
     price: "CAD$70"
     price_label: "per 50-min lesson for two"
+    # Per-lesson price on a lesson plan (filled in from the booking system); leave "" to hide the line.
+    plan_price: "CAD$69"
     book_cta: "Book a Duo Lesson"
 
 tools:
