@@ -2937,5 +2937,6 @@
         }).catch(function () {});
     })();
 </script>
-<script type="module" src="{{ "/portal/widget.js" | relURL }}"></script>
+{{/* Versioned by content, so browsers fetch a new release at once instead of a cached copy. */}}
+<script type="module" src="{{ "/portal/widget.js" | relURL }}?v={{ readFile "static/portal/widget.js" | md5 | truncate 10 "" }}"></script>
 {{ end }}
