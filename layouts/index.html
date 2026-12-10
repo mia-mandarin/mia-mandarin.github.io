@@ -855,7 +855,7 @@
 
     .price-card {
         border-radius: 26px;
-        padding: 2.2rem;
+        padding: 1.85rem 2rem;
         display: flex;
         flex-direction: column;
         transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, background-color 0.3s ease, color 0.25s ease;
@@ -893,7 +893,7 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 1rem;
-        margin-bottom: 1.15rem;
+        margin-bottom: 0.9rem;
     }
 
     .price-eyebrow {
@@ -971,8 +971,8 @@
     .clean-list {
         list-style: none;
         display: grid;
-        gap: 0.55rem;
-        margin-bottom: 1.5rem;
+        gap: 0.42rem;
+        margin-bottom: 1.05rem;
     }
 
     .clean-list li {
@@ -1007,8 +1007,8 @@
     .pack-list {
         background: var(--paper);
         border-radius: 16px;
-        padding: 0.35rem 1rem;
-        margin-bottom: 1.5rem;
+        padding: 0.2rem 0.95rem;
+        margin-bottom: 1.05rem;
     }
 
     .pack-row {
@@ -1016,8 +1016,8 @@
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        padding: 0.7rem 0;
-        font-size: 0.9rem;
+        padding: 0.48rem 0;
+        font-size: 0.88rem;
     }
 
     .pack-row + .pack-row {
@@ -1026,6 +1026,7 @@
 
     .pack-info {
         min-width: 0;
+        line-height: 1.25;
     }
 
     .pack-row strong {
@@ -1036,8 +1037,8 @@
 
     .pack-unit {
         display: block;
-        margin-top: 0.12rem;
-        font-size: 0.76rem;
+        margin-top: 0.08rem;
+        font-size: 0.74rem;
         font-weight: 600;
         color: var(--ink-muted);
         font-variant-numeric: tabular-nums;
@@ -1049,13 +1050,13 @@
         font-weight: 800;
         color: var(--accent-dark);
         font-variant-numeric: tabular-nums;
-        line-height: 1.25;
+        line-height: 1.2;
     }
 
     .pack-total .price-usd {
         display: block;
-        font-size: 0.74rem;
-        margin-top: 0.08rem;
+        font-size: 0.72rem;
+        margin-top: 0.05rem;
     }
 
     /* Lesson plan: the recommended way to buy, shown above the packs. */
@@ -1064,8 +1065,8 @@
         background: var(--tint-mint);
         border: 1.5px solid rgba(31, 107, 78, 0.22);
         border-radius: 16px;
-        padding: 0.95rem 1.1rem;
-        margin-bottom: 0.75rem;
+        padding: 0.8rem 0.95rem;
+        margin-bottom: 0.65rem;
         color: var(--ink);
         text-decoration: none;
         transition: border-color 0.18s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
@@ -1086,64 +1087,64 @@
     }
 
     .plan-feature-name {
-        font-size: 0.95rem;
+        font-size: 0.94rem;
         font-weight: 800;
     }
 
     .plan-save {
         flex: none;
         font-style: normal;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 800;
         letter-spacing: 0.02em;
         color: #ffffff;
         background: var(--emerald);
         border-radius: 999px;
-        padding: 0.2rem 0.6rem;
+        padding: 0.16rem 0.55rem;
         white-space: nowrap;
     }
 
+    /* Compact side-by-side tier tiles on desktop so cards stay short and balanced. */
     .plan-ladder {
-        display: block;
-        margin-top: 0.65rem;
-        border-top: 1px solid rgba(31, 107, 78, 0.18);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0.42rem;
+        margin-top: 0.55rem;
     }
 
     .plan-rung {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto 2.9rem;
-        align-items: center;
-        gap: 0.3rem 0.55rem;
-        padding: 0.44rem 0;
-        border-bottom: 1px solid rgba(31, 107, 78, 0.12);
-        font-size: 0.85rem;
-    }
-
-    .plan-ladder-flat .plan-rung {
         grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "size off"
+            "price price";
+        align-items: baseline;
+        gap: 0.18rem 0.25rem;
+        padding: 0.46rem 0.55rem;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(31, 107, 78, 0.14);
+        font-size: 0.82rem;
     }
 
-    .plan-ladder-flat .plan-rung i {
-        display: none;
-    }
-
-    .plan-rung > span:first-child {
+    .plan-rung-size {
+        grid-area: size;
+        font-size: 0.71rem;
+        font-weight: 700;
         color: var(--ink-soft);
-        font-weight: 600;
-        line-height: 1.3;
+        white-space: nowrap;
     }
 
     .plan-rung-price {
+        grid-area: price;
         display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        align-items: baseline;
-        gap: 0.05rem 0.3rem;
-        text-align: right;
-        line-height: 1.25;
+        flex-direction: column;
+        gap: 0.04rem;
+        line-height: 1.15;
     }
 
     .plan-rung b {
+        font-size: 1.02rem;
         font-weight: 800;
         color: var(--ink);
         font-variant-numeric: tabular-nums;
@@ -1151,18 +1152,20 @@
     }
 
     .plan-rung small {
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 600;
         color: var(--ink-muted);
         white-space: nowrap;
     }
 
     .plan-rung .price-usd {
-        font-size: 0.73rem;
+        font-size: 0.7rem;
     }
 
-    .plan-rung i {
+    .plan-rung-off {
+        grid-area: off;
         font-style: normal;
+        font-size: 0.71rem;
         font-weight: 800;
         text-align: right;
         color: var(--emerald);
@@ -1170,8 +1173,13 @@
         white-space: nowrap;
     }
 
-    /* The cheapest size, slightly larger. */
-    .plan-rung-best > span:first-child,
+    /* Highlight the best-value tier tile. */
+    .plan-rung-best {
+        background: rgba(255, 255, 255, 0.94);
+        border-color: rgba(31, 107, 78, 0.42);
+    }
+
+    .plan-rung-best .plan-rung-size,
     .plan-rung-best b {
         color: var(--emerald-dark);
     }
@@ -1180,29 +1188,35 @@
         font-size: 1.08rem;
     }
 
-    .plan-ladder-base {
-        display: block;
-        margin-top: 0.38rem;
-        font-size: 0.74rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        text-align: right;
-    }
-
     .plan-feature-note {
         display: block;
-        margin-top: 0.2rem;
-        font-size: 0.82rem;
-        line-height: 1.45;
+        margin-top: 0.16rem;
+        font-size: 0.78rem;
+        line-height: 1.38;
         color: var(--ink-soft);
     }
 
+    .plan-feature-foot {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.2rem 0.65rem;
+        margin-top: 0.5rem;
+    }
+
+    .plan-ladder-base {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+    }
+
     .plan-feature-go {
-        display: block;
-        margin-top: 0.45rem;
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         font-weight: 800;
         color: var(--emerald);
+        white-space: nowrap;
+        margin-left: auto;
     }
 
     .trial-steps {
@@ -2157,23 +2171,7 @@
         .price-card,
         .tool-card,
         .duo-banner {
-            padding: 1.5rem;
-        }
-
-        .plan-rung {
-            grid-template-columns: minmax(0, 1fr) auto 2.6rem;
-            gap: 0.25rem 0.45rem;
-            font-size: 0.82rem;
-        }
-
-        .plan-rung-price {
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.05rem;
-        }
-
-        .plan-rung-best b {
-            font-size: 1rem;
+            padding: 1.4rem;
         }
 
         .cinema-frame {
@@ -2190,6 +2188,41 @@
 
         .wave-edge {
             height: 28px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .plan-ladder {
+            grid-template-columns: 1fr;
+            gap: 0.3rem;
+        }
+
+        .plan-rung {
+            grid-template-columns: minmax(0, 1fr) auto 2.5rem;
+            grid-template-areas: "size price off";
+            align-items: baseline;
+            gap: 0.45rem;
+            padding: 0.42rem 0.6rem;
+        }
+
+        .plan-ladder-flat .plan-rung {
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-areas: "size price";
+        }
+
+        .plan-ladder-flat .plan-rung-off {
+            display: none;
+        }
+
+        .plan-rung-price {
+            flex-direction: row;
+            align-items: baseline;
+            gap: 0.32rem;
+        }
+
+        .plan-rung b,
+        .plan-rung-best b {
+            font-size: 0.94rem;
         }
     }
 
@@ -2454,11 +2487,14 @@
                                 <span class="plan-save" data-mia-plan-save="private_50" hidden></span>
                             </span>
                             {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
-                            {{/* One row per plan size: its price per lesson and its saving against a single lesson. Filled in from live prices. */}}
+                            {{/* Compact horizontal tier tiles: per-lesson price, approximate USD, and saving vs. single lesson. */}}
                             <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="private_50">
-                                <span class="plan-rung plan-rung-best"><span>{{ $d.pricing.private.plan_label }}</span><span class="plan-rung-price"><span><b>{{ $d.pricing.private.plan_price }}</b><small> / lesson</small></span></span><i></i></span>
+                                <span class="plan-rung plan-rung-best"><span class="plan-rung-size">{{ $d.pricing.private.plan_label }}</span><span class="plan-rung-price"><b>{{ $d.pricing.private.plan_price }}</b></span><i class="plan-rung-off"></i></span>
                             </span>
-                            <span class="plan-feature-go">{{ $d.pricing.private.plan_cta | default "Start a lesson plan" }} <span aria-hidden="true">→</span></span>
+                            <span class="plan-feature-foot">
+                                <span class="plan-ladder-base" data-mia-plan-base="private_50">Per lesson</span>
+                                <span class="plan-feature-go">{{ $d.pricing.private.plan_cta | default "Start a lesson plan" }} <span aria-hidden="true">→</span></span>
+                            </span>
                         </a>
                         {{ end }}
                         {{ with $d.pricing.private.packages }}
@@ -2510,9 +2546,12 @@
                         </span>
                         {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
                         <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="duo_50">
-                            <span class="plan-rung plan-rung-best"><span>from</span><span class="plan-rung-price"><span><b>{{ . }}</b><small> / lesson</small></span></span><i></i></span>
+                            <span class="plan-rung plan-rung-best"><span class="plan-rung-size">from</span><span class="plan-rung-price"><b>{{ . }}</b></span><i class="plan-rung-off"></i></span>
                         </span>
-                        <span class="plan-feature-go">{{ $d.pricing.duo.plan_cta | default "Start a duo plan" }} <span aria-hidden="true">→</span></span>
+                        <span class="plan-feature-foot">
+                            <span class="plan-ladder-base" data-mia-plan-base="duo_50">Per lesson</span>
+                            <span class="plan-feature-go">{{ $d.pricing.duo.plan_cta | default "Start a duo plan" }} <span aria-hidden="true">→</span></span>
+                        </span>
                     </a>
                     {{ end }}
                 </div>
@@ -3224,16 +3263,13 @@
                     var row = document.createElement("span");
                     row.className = "plan-rung" + (t === cheapest && p.plan.length > 1 ? " plan-rung-best" : "");
                     var label = document.createElement("span");
-                    label.textContent = size + (size === "1" ? " lesson" : " lessons") + " / 4 weeks";
+                    label.className = "plan-rung-size";
+                    label.textContent = size + " / 4 wks";
                     var priceWrap = document.createElement("span");
                     priceWrap.className = "plan-rung-price";
-                    var main = document.createElement("span");
                     var price = document.createElement("b");
                     price.textContent = money(t.unit_price_cents, t.currency);
-                    var per = document.createElement("small");
-                    per.textContent = " / lesson";
-                    main.append(price, per);
-                    priceWrap.appendChild(main);
+                    priceWrap.appendChild(price);
                     var usd = usdApprox(t.unit_price_cents, t.currency);
                     if (usd) {
                         var u = document.createElement("span");
@@ -3242,17 +3278,19 @@
                         priceWrap.appendChild(u);
                     }
                     var off = document.createElement("i");
+                    off.className = "plan-rung-off";
                     var pct = p.saving(t);
                     off.textContent = pct > 0 ? "−" + pct + "%" : "";
                     row.append(label, priceWrap, off);
                     el.appendChild(row);
                 });
-                if (p.best > 0 && p.single) {
-                    var base = document.createElement("span");
-                    base.className = "plan-ladder-base";
-                    var singleUsd = usdApprox(p.single.unit_price_cents, p.single.currency);
-                    base.textContent = "Savings vs. " + money(p.single.unit_price_cents, p.single.currency) + (singleUsd ? " (" + singleUsd + ")" : "") + " for a single lesson";
-                    el.appendChild(base);
+                var base = document.querySelector('[data-mia-plan-base="' + id + '"]');
+                if (base) {
+                    if (p.best > 0 && p.single) {
+                        base.textContent = "Per lesson · vs. " + money(p.single.unit_price_cents, p.single.currency) + " single";
+                    } else {
+                        base.textContent = "Per lesson";
+                    }
                 }
                 showSaving(id, p.best);
             });
