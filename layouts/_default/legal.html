@@ -93,7 +93,7 @@
                 document.querySelectorAll("[data-mia-requests]").forEach(function (el) {
                     el.hidden = el.getAttribute("data-mia-requests").split(" ").indexOf(mode) < 0;
                 });
-                // Monthly-plan credits: no limit, a number of extra months, or the plan month only.
+                // Plan credits: no limit, a number of extra months, or the billing period only.
                 var months = c.plan_carryover_months;
                 var carry = typeof months !== "number" ? "unlimited" : months > 0 ? "months" : "none";
                 document.querySelectorAll("[data-mia-carryover]").forEach(function (el) {

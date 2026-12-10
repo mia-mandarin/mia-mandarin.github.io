@@ -2,7 +2,7 @@
 title: "Terms of Service"
 description: "The terms that apply when you book and take lessons with Mia Zhao Mandarin."
 layout: "legal"
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 ---
 
 These terms apply when you use miazhao.com, the student portal and the lesson booking system, and when you take lessons with Mia Zhao Mandarin ("we", "us"). By creating an account, booking a lesson or making a purchase, you agree to them.
@@ -23,7 +23,7 @@ You sign in with an emailed code or with Google. Please use an email address you
 - Times can be booked from <span data-mia-setting="min_notice_hours">24</span> hours up to <span data-mia-setting="booking_horizon_days">30</span> days ahead.
 - The trial lesson is offered once per student.
 - Lessons take place by video call, using the link in your confirmation email and student portal. Lessons start and end at the scheduled time. If you arrive late, the lesson still ends at its scheduled time.
-- If you have a monthly plan, you can set one or more fixed weekly lesson times. Lessons at those times are booked for you each month, as far as your credits and our availability allow.
+- If you have a lesson plan, you can set one or more fixed weekly lesson times. Lessons at those times are booked for you each billing period, as far as your credits and our availability allow.
 
 ## Rescheduling and cancelling
 
@@ -32,21 +32,21 @@ The hours below are the ones currently in force. They are also shown in your stu
 - **More than <span data-mia-setting="cancel_window_hours">24</span> hours before a lesson:** you can reschedule or cancel it yourself in the student portal. A cancelled lesson's credit is returned to your account.
 - **Less than <span data-mia-setting="cancel_window_hours">24</span> hours before:** you can no longer change the lesson yourself. <span data-mia-requests="open" hidden>If something unexpected happens, you can send a request from the portal to move or cancel it, and we will consider it at our discretion.</span><span data-mia-requests="partial" hidden>If something unexpected happens, you can send a request from the portal to move or cancel it until <span data-mia-setting="request_cutoff_hours">24</span> hours before the lesson, and we will consider it at our discretion. Closer than <span data-mia-setting="request_cutoff_hours">24</span> hours, requests are closed: email us, and any change is at our discretion.</span><span data-mia-requests="closed">If something unexpected happens, email us; any change is at our discretion.</span>
 - **Late cancellations and missed lessons:** a lesson that is missed, or cancelled less than <span data-mia-setting="cancel_window_hours">24</span> hours before it starts without our agreement, uses its lesson credit.
-- **Fixed weekly times:** when you remove a fixed time from a monthly plan, you can also cancel the lessons already booked at that time, as long as they are still more than <span data-mia-setting="cancel_window_hours">24</span> hours away.
+- **Fixed weekly times:** when you remove a fixed time from a lesson plan, you can also cancel the lessons already booked at that time, as long as they are still more than <span data-mia-setting="cancel_window_hours">24</span> hours away.
 - **Changes by us:** if we need to cancel or move a lesson, we will tell you by email and return the credit so you can pick a new time.
 
 ## Prices, payments and credits
 
 - Prices are shown in Canadian dollars at checkout, with any applicable taxes. Payments are processed by [Stripe](https://stripe.com/).
-- Lessons are sold as single lessons, lesson packs and monthly plans. Each purchase adds lesson credits to your account, and one credit books one lesson of the matching type.
+- Lessons are sold as single lessons, lesson packs and lesson plans. Each purchase adds lesson credits to your account, and one credit books one lesson of the matching type.
 - Credits may have an expiry date. Where they do, it is shown when you buy and in your student portal. Expired credits cannot be used.
-- <span data-mia-carryover="unlimited">Unused credits from a monthly plan carry over to the following months and do not expire for being carried over.</span><span data-mia-carryover="months" hidden>Unused credits from a monthly plan carry over: they stay usable for <span data-mia-setting="plan_carryover_months">1</span> more month(s) after the plan month they were issued for, and expire after that.</span><span data-mia-carryover="none" hidden>Credits from a monthly plan do not carry over: each month's credits are for booking within that plan month and expire when it ends.</span> A credit is used when you book a lesson, so the lesson itself may take place after that date. Where a limit on the number of carried-over credits applies to your plan, credits above that limit are removed at renewal.
+- <span data-mia-carryover="unlimited">Unused credits from a lesson plan carry over to the following billing periods and do not expire for being carried over.</span><span data-mia-carryover="months" hidden>Unused credits from a lesson plan carry over: they stay usable for <span data-mia-setting="plan_carryover_months">1</span> more month(s) after the billing period they were issued for, and expire after that.</span><span data-mia-carryover="none" hidden>Credits from a lesson plan do not carry over: each billing period's credits are for booking within that period and expire when it ends.</span> A credit is used when you book a lesson, so the lesson itself may take place after that date. Where a limit on the number of carried-over credits applies to your plan, credits above that limit are removed at renewal.
 - Before credits expire, we show a notice in your student portal and send you an email one day ahead.
 - Credits are for the account holder and cannot be transferred, resold or exchanged for cash.
 
-## Monthly plans
+## Lesson plans
 
-A monthly plan renews automatically each month and charges your payment method until you cancel. You can cancel or change a plan at any time from the billing page in your student portal. Cancelling stops future renewals, and the plan stays active until the end of the period you have paid for.
+A lesson plan renews automatically every 4 weeks and charges your payment method at each renewal until you cancel. You can cancel or change a plan at any time from the billing page in your student portal. Cancelling stops future renewals, and the plan stays active until the end of the period you have paid for.
 
 A plan keeps the price you signed up at until we change it. If we lower it, the lower price applies from your next renewal. If we raise it, we email you at least <span data-mia-setting="plan_price_notice_days">30</span> days before the first renewal at the new price, and you can cancel before then. A period you have already paid for never changes price.
 
@@ -56,7 +56,7 @@ Refunds are not automatic and cannot be requested through the website or the stu
 
 Every request is reviewed by a person and decided case by case, taking into account how many lessons have been taken and how long ago the purchase was made. We will reply by email with the decision, and an approved refund is returned to the original payment method.
 
-Completed lessons, lessons cancelled inside the notice period and monthly plan periods that have already started are generally not refunded. Nothing in these terms limits your rights under consumer protection law.
+Completed lessons, lessons cancelled inside the notice period and lesson plan periods that have already started are generally not refunded. Nothing in these terms limits your rights under consumer protection law.
 
 ## Conduct
 

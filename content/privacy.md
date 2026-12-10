@@ -2,7 +2,7 @@
 title: "Privacy Policy"
 description: "How Mia Zhao Mandarin collects, uses and protects your personal information."
 layout: "legal"
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 ---
 
 This policy explains what personal information Mia Zhao Mandarin ("we", "us") collects when you use miazhao.com, the student portal and the lesson booking system, and what we do with it. We are a small online Mandarin teaching business based in Canada.
@@ -27,7 +27,7 @@ If you have any question about this policy or your information, email [mia@miazh
 
 - To sign you in and keep your account secure.
 - To schedule, confirm, reschedule and cancel lessons, and to send you confirmations and reminders.
-- To take payments, track your lesson credits and manage your monthly plan.
+- To take payments, track your lesson credits and manage your lesson plan.
 - To reply to your questions and requests.
 - To keep records that tax and accounting rules require.
 
@@ -42,7 +42,7 @@ The student portal sets one essential cookie that keeps you signed in for up to 
 We share information only with the providers that run the service for us, and only as far as each one needs:
 
 - **Cloudflare** hosts the booking system and its database, and stores the files and voice recordings sent in Messages.
-- **[Stripe](https://stripe.com/privacy)** processes payments and manages monthly plans.
+- **[Stripe](https://stripe.com/privacy)** processes payments and manages lesson plans.
 - **Google** provides Google sign-in, and Google Calendar and Google Meet for scheduling lessons. When you book, the lesson is added to the teacher's own Google Calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
 - **Resend** delivers our service emails.
 - **GitHub Pages** hosts the public website, and the site loads fonts from Google Fonts.

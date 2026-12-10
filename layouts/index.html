@@ -2244,7 +2244,7 @@
                                 <span><small>{{ $d.pricing.private.plan_label }}</small> <span data-mia-plan="private_50">{{ $d.pricing.private.plan_price }}</span><small> / lesson</small></span>
                             </div>
                             {{ end }}
-                            <a href="{{ "/portal/" | relURL }}" class="price-sub-link">{{ $d.pricing.private.portal_cta | default "Subscribe monthly or buy a pack" }} <span aria-hidden="true">→</span></a>
+                            <a href="{{ "/portal/" | relURL }}" class="price-sub-link">{{ $d.pricing.private.portal_cta | default "Start a lesson plan or buy a pack" }} <span aria-hidden="true">→</span></a>
                         </div>
                         {{ end }}
                         <div class="price-action">
@@ -2895,7 +2895,7 @@
                     el.insertBefore(was, el.firstChild);
                 }
             });
-            // Monthly plan: the lowest per-lesson price any plan size reaches.
+            // Lesson plan: the lowest per-lesson price any plan size reaches.
             document.querySelectorAll("[data-mia-plan]").forEach(function (el) {
                 var type = types[el.getAttribute("data-mia-plan")];
                 var best = null;

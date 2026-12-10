@@ -83,12 +83,12 @@ pricing:
         price: "CAD$240"
       - name: "10-Lesson Pack"
         price: "CAD$470"
-    # Monthly plan line under the packs; the per-lesson price is filled in from the booking system.
-    plan_name: "Monthly Plan"
+    # Lesson plan line under the packs (billed every 4 weeks); the per-lesson price is filled in from the booking system.
+    plan_name: "Lesson Plan (every 4 weeks)"
     plan_price: "CAD$46.90"
     plan_label: "from"
     # Link under the pack list; opens the student portal (/portal/).
-    portal_cta: "Subscribe monthly or buy a pack"
+    portal_cta: "Start a lesson plan or buy a pack"
     cta: "Book 50-Min Class"
   duo:
     badge: "2-Person Lessons"
@@ -131,7 +131,7 @@ faqs:
     a: "No—I prepare all materials for your level and send organized notes after every class."
   - q: "How do time zones & rescheduling work?"
     a: "The calendar shows my open times in your own time zone. Up to <span data-mia-setting=\"cancel_window_hours\">24</span> hours before a lesson you can reschedule or cancel it yourself in My Lessons, and a cancelled lesson's credit goes back to your account."
-  - q: "How do I pay, and what's the monthly plan?"
-    a: "Payment is by card through <a href=\"https://stripe.com/\" target=\"_blank\" rel=\"noopener\">Stripe</a>. The trial is paid when you book it. After that, pay per lesson, buy a 5- or 10-lesson pack, or join a monthly plan: you choose how many lessons a month, can keep a fixed weekly time, and change or cancel the plan anytime."
+  - q: "How do I pay, and what's the lesson plan?"
+    a: "Payment is by card through <a href=\"https://stripe.com/\" target=\"_blank\" rel=\"noopener\">Stripe</a>. The trial is paid when you book it. After that, pay per lesson, buy a 5- or 10-lesson pack, or join a lesson plan: it's billed every 4 weeks, so a fixed weekly time always gets the same number of lessons. You choose how many lessons per 4 weeks, and can change or cancel the plan anytime."
   - q: "Do I need an account?"
     a: "Just your email: confirm it with a one-time code, or continue with Google. There's no password. Your account is where you see your lessons, reschedule, and message me."
