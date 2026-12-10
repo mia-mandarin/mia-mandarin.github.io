@@ -37,7 +37,7 @@ The hours below are the ones currently in force. They are also shown in your stu
 
 ## Prices, payments and credits
 
-- Prices are shown in Canadian dollars at checkout, with any applicable taxes. Payments are processed by Stripe.
+- Prices are shown in Canadian dollars at checkout, with any applicable taxes. Payments are processed by [Stripe](https://stripe.com/).
 - Lessons are sold as single lessons, lesson packs and monthly plans. Each purchase adds lesson credits to your account, and one credit books one lesson of the matching type.
 - Credits may have an expiry date. Where they do, it is shown when you buy and in your student portal. Expired credits cannot be used.
 - <span data-mia-carryover="unlimited">Unused credits from a monthly plan carry over to the following months and do not expire for being carried over.</span><span data-mia-carryover="months" hidden>Unused credits from a monthly plan carry over: they stay usable for <span data-mia-setting="plan_carryover_months">1</span> more month(s) after the plan month they were issued for, and expire after that.</span><span data-mia-carryover="none" hidden>Credits from a monthly plan do not carry over: each month's credits are for booking within that plan month and expire when it ends.</span> A credit is used when you book a lesson, so the lesson itself may take place after that date. Where a limit on the number of carried-over credits applies to your plan, credits above that limit are removed at renewal.

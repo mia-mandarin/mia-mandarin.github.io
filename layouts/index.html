@@ -1078,12 +1078,6 @@
         flex-wrap: wrap;
     }
 
-    .copy-email-btn-lg {
-        height: 50px;
-        padding: 0 1.05rem;
-        font-size: 0.86rem;
-        background: rgba(255, 255, 255, 0.72);
-    }
 
     .price-action {
         margin-top: auto;
@@ -1252,10 +1246,11 @@
         z-index: 30;
     }
 
+    /* The pointer: a rotated square clipped to its lower half, so it hangs below the card and never covers the preview. */
     .tool-preview::after {
         content: "";
         position: absolute;
-        top: calc(100% - 7px);
+        top: calc(100% - 8px);
         left: 50%;
         width: 14px;
         height: 14px;
@@ -1263,6 +1258,7 @@
         border-right: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
         transform: translateX(-50%) rotate(45deg);
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
     }
 
     .tool-card:hover .tool-preview,
@@ -2058,7 +2054,7 @@
                     </svg>
                 </span>
                 <h1 class="hero-stagger" style="--stagger: 60ms;">Real Mandarin,<br>with Mia.</h1>
-                <p class="hero-sub hero-stagger" style="--stagger: 120ms;">Solo 1-on-1 &amp; 2-person online classes. Clear tones, real speaking, zero pressure.</p>
+                <p class="hero-sub hero-stagger" style="--stagger: 120ms;"><span class="ph">Solo 1-on-1 &amp; 2-person online classes.</span> <span class="ph">Clear tones, real speaking, zero pressure.</span></p>
                 <div class="hero-actions hero-stagger" style="--stagger: 180ms;">
                     <a href="#book" class="btn btn-primary">Book a Trial</a>
                     <a href="#about" class="text-link watch-intro-link">Watch intro <span class="btn-arrow btn-arrow-right" aria-hidden="true">→</span></a>
@@ -2170,7 +2166,7 @@
             <div class="wrap">
                 <div class="reveal">
                     <h2 class="section-title">Lessons &amp; Pricing.</h2>
-                    <p class="section-sub">Standard options are solo 1-on-1. Learning together? See 2-person lessons below.</p>
+                    <p class="section-sub"><span class="ph">Standard options are solo 1-on-1.</span> <span class="ph">Learning together? See 2-person lessons below.</span></p>
                 </div>
 
                 <div class="tracks-strip reveal" style="--delay: 60ms;">
@@ -2273,17 +2269,6 @@
                         {{ end }}
                         <div class="duo-cta-group">
                             <a href="#trial-calendar" class="btn btn-primary trial-calendar-link" data-book-lesson="duo_50">{{ .book_cta | default "Book a Duo Lesson" }}</a>
-                            <a href="mailto:{{ $d.brand.email_primary }}?subject={{ .email_subject | urlquery }}" class="btn btn-outline">{{ .cta }}</a>
-                            <button type="button" class="copy-email-btn copy-email-btn-lg" data-copy-email="{{ $d.brand.email_primary }}" aria-label="Copy {{ $d.brand.email_primary }}" title="Copy {{ $d.brand.email_primary }}">
-                                <svg class="copy-icon-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="9" y="9" width="13" height="13" rx="2"/>
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                                </svg>
-                                <svg class="copy-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                <span class="copy-btn-text">Copy {{ $d.brand.email_primary }}</span>
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -2334,7 +2319,8 @@
                                     src="{{ $previewSrc }}"
                                     alt="{{ $tool.title }} preview"
                                     class="tool-preview-img"
-                                    loading="lazy">
+                                    decoding="async"
+                                    fetchpriority="low">
                             </div>
                             {{ else }}
                             <div class="tool-preview-stage {{ if $isYt }}is-youtube{{ else }}is-page{{ end }}">
@@ -2759,12 +2745,24 @@
         });
     })();
 
-    // Lazy-load tool hover previews on desktop fine pointer
+    // Tool hover previews (desktop fine pointer only): load them while the visitor scrolls towards the
+    // tools section, so the popup is already filled when it opens; hovering still loads one right away.
     (function () {
         if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
             return;
         }
-        document.querySelectorAll(".tool-card").forEach(function (card) {
+        var cards = document.querySelectorAll(".tool-card");
+        if ("IntersectionObserver" in window) {
+            var seen = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    seen.unobserve(entry.target);
+                    entry.target.dispatchEvent(new Event("mia:preload"));
+                });
+            }, { rootMargin: "800px 0px" });
+            cards.forEach(function (card) { seen.observe(card); });
+        }
+        cards.forEach(function (card) {
             var loadPreview = function () {
                 if (window.innerWidth <= 760) {
                     return;
@@ -2778,6 +2776,7 @@
                 }, { once: true });
                 frame.setAttribute("src", frame.getAttribute("data-preview-src"));
             };
+            card.addEventListener("mia:preload", loadPreview, { once: true });
             card.addEventListener("mouseenter", loadPreview, { once: true });
             card.addEventListener("focusin", loadPreview, { once: true });
         });

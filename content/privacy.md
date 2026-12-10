@@ -17,7 +17,7 @@ If you have any question about this policy or your information, email [mia@miazh
 
 **Lessons and bookings.** The lessons you book, reschedule or cancel, your lesson credits, recurring lesson times, and any notes or requests you send us. If you book a two-person lesson and give us your partner's email address, we use it only to add them to that lesson's calendar invitation.
 
-**Payments.** Payments are processed by Stripe. We receive a record of what you bought, the amount, the payment status and a Stripe customer reference. We never see or store your full card number.
+**Payments.** Payments are processed by [Stripe](https://stripe.com/). We receive a record of what you bought, the amount, the payment status and a Stripe customer reference. We never see or store your full card number.
 
 **Messages.** Emails you send us, and a log of the service emails we send you (for example sign-in codes, confirmations and reminders). If you use the Messages page in the student portal, we also store the messages you exchange with your teacher, including any files, images and voice recordings you send, and whether you have opened the teacher's messages. Only you and your teacher can see your conversation.
 
@@ -42,7 +42,7 @@ The student portal sets one essential cookie that keeps you signed in for up to 
 We share information only with the providers that run the service for us, and only as far as each one needs:
 
 - **Cloudflare** hosts the booking system and its database, and stores the files and voice recordings sent in Messages.
-- **Stripe** processes payments and manages monthly plans.
+- **[Stripe](https://stripe.com/privacy)** processes payments and manages monthly plans.
 - **Google** provides Google sign-in, and Google Calendar and Google Meet for scheduling lessons. When you book, the lesson is added to the teacher's own Google Calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
 - **Resend** delivers our service emails.
 - **GitHub Pages** hosts the public website, and the site loads fonts from Google Fonts.

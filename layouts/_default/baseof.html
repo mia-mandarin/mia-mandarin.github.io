@@ -343,6 +343,14 @@
         }
     </style>
     {{ block "styles" . }}{{ end }}
+    <style>
+        /* Line breaks: even out headings and taglines, avoid one-word last lines in running text,
+           keep phrases (.ph) and hyphenated words (.nw) together where the line allows. */
+        h1, h2, h3, h4, .hero-sub, .section-sub, .btn, summary, figcaption, .price-eyebrow { text-wrap: balance; }
+        p, li, dd, blockquote, .faq-answer { text-wrap: pretty; }
+        .ph { display: inline-block; }
+        .nw, m-nw { white-space: nowrap; }
+    </style>
     <script data-goatcounter="https://miazhao.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -354,5 +362,36 @@
             {{ block "main" . }}{{ end }}
         </div>
     {{ end }}
+    <script>
+        // Keep hyphenated words such as "1-on-1", "one-time" or "self-learning" on one line.
+        (function () {
+            var re = /[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g;
+            var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                acceptNode: function (n) {
+                    var el = n.parentElement;
+                    if (!el || el.closest("script,style,textarea,input,code,pre,.nw,m-nw,[data-mia-setting],[data-mia-price]")) return NodeFilter.FILTER_REJECT;
+                    re.lastIndex = 0;
+                    return re.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                }
+            });
+            var nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(function (n) {
+                var frag = document.createDocumentFragment();
+                var last = 0;
+                n.data.replace(re, function (word, at) {
+                    if (at > last) frag.appendChild(document.createTextNode(n.data.slice(last, at)));
+                    // A tag of its own, so the page's "span" styles never apply to it.
+                    var keep = document.createElement("m-nw");
+                    keep.textContent = word;
+                    frag.appendChild(keep);
+                    last = at + word.length;
+                    return word;
+                });
+                if (last < n.data.length) frag.appendChild(document.createTextNode(n.data.slice(last)));
+                n.parentNode.replaceChild(frag, n);
+            });
+        })();
+    </script>
 </body>
 </html>
