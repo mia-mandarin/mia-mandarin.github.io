@@ -86,9 +86,12 @@ pricing:
     # Lesson plan, shown above the packs as the recommended option. The per-lesson price, the single-lesson
     # price it is compared with and the "Save X%" badge are filled in from the booking system.
     plan_name: "Lesson Plan"
+    plan_tag: "Subscription"
+    plan_recurring: "Only option with recurring weekly booking"
+    plan_billing: "Billed every 4 weeks"
+    plan_cancel: "Cancel anytime"
     plan_price: "CAD$49"
     plan_label: "from"
-    plan_note: "Only option with recurring weekly booking · billed every 4 weeks · cancel anytime"
     plan_cta: "Start a lesson plan"
     pack_heading: "One-time Packs"
     pack_note: "Pay once · single bookings only"

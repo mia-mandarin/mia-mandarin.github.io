@@ -1143,12 +1143,42 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.6rem;
+        gap: 0.5rem;
+    }
+
+    .plan-feature-title {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        min-width: 0;
     }
 
     .plan-feature-name {
         font-size: 0.94rem;
         font-weight: 800;
+    }
+
+    .plan-sub-tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--emerald-dark);
+        background: rgba(31, 107, 78, 0.12);
+        border: 1px solid rgba(31, 107, 78, 0.22);
+        border-radius: 999px;
+        padding: 0.1rem 0.48rem;
+        white-space: nowrap;
+    }
+
+    .plan-billing {
+        display: inline-block;
+        font-weight: 800;
+        color: var(--emerald-dark);
+        background: rgba(31, 107, 78, 0.12);
+        padding: 0.04rem 0.42rem;
+        border-radius: 6px;
+        white-space: nowrap;
     }
 
     .plan-save {
@@ -1247,10 +1277,15 @@
 
     .plan-feature-note {
         display: block;
-        margin-top: 0.16rem;
+        margin-top: 0.22rem;
         font-size: 0.78rem;
-        line-height: 1.38;
+        line-height: 1.45;
         color: var(--ink-soft);
+    }
+
+    .plan-billing-line {
+        display: block;
+        margin-top: 0.18rem;
     }
 
     .plan-feature-foot {
@@ -2554,10 +2589,13 @@
                         {{/* The plan is the recommended way to buy: shown first, with its saving over single lessons (filled in from live prices). */}}
                         <a class="plan-feature" href="{{ "/portal/" | relURL }}" data-mia-plan-card="private_50">
                             <span class="plan-feature-top">
-                                <span class="plan-feature-name">{{ . }}</span>
+                                <span class="plan-feature-title">
+                                    <span class="plan-feature-name">{{ . }}</span>
+                                    <span class="plan-sub-tag">{{ $d.pricing.private.plan_tag | default "Subscription" }}</span>
+                                </span>
                                 <span class="plan-save" data-mia-plan-save="private_50" hidden></span>
                             </span>
-                            {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
+                            <span class="plan-feature-note">{{ $d.pricing.private.plan_recurring | default "Only option with recurring weekly booking" }}<span class="plan-billing-line"><strong class="plan-billing">{{ $d.pricing.private.plan_billing | default "Billed every 4 weeks" }}</strong> · {{ $d.pricing.private.plan_cancel | default "Cancel anytime" }}</span></span>
                             {{/* Compact horizontal tier tiles: per-lesson price, approximate USD, and saving vs. single lesson. */}}
                             <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="private_50">
                                 <span class="plan-rung plan-rung-best"><span class="plan-rung-size">{{ $d.pricing.private.plan_label }}</span><span class="plan-rung-price"><b>{{ $d.pricing.private.plan_price }}</b><small>/lesson</small></span><i class="plan-rung-off"></i></span>
@@ -2619,10 +2657,13 @@
                     {{ with .plan_price }}
                     <a class="plan-feature" href="{{ "/portal/" | relURL }}" data-mia-plan-card="duo_50">
                         <span class="plan-feature-top">
-                            <span class="plan-feature-name">{{ $d.pricing.duo.plan_name | default "Duo Lesson Plan" }}</span>
+                            <span class="plan-feature-title">
+                                <span class="plan-feature-name">{{ $d.pricing.duo.plan_name | default "Duo Lesson Plan" }}</span>
+                                <span class="plan-sub-tag">{{ $d.pricing.private.plan_tag | default "Subscription" }}</span>
+                            </span>
                             <span class="plan-save" data-mia-plan-save="duo_50" hidden></span>
                         </span>
-                        {{ with $d.pricing.private.plan_note }}<span class="plan-feature-note">{{ range $i, $part := split . " · " }}{{ if $i }} · {{ end }}<span class="nw">{{ $part }}</span>{{ end }}</span>{{ end }}
+                        <span class="plan-feature-note">{{ $d.pricing.private.plan_recurring | default "Only option with recurring weekly booking" }}<span class="plan-billing-line"><strong class="plan-billing">{{ $d.pricing.private.plan_billing | default "Billed every 4 weeks" }}</strong> · {{ $d.pricing.private.plan_cancel | default "Cancel anytime" }}</span></span>
                         <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="duo_50">
                             <span class="plan-rung plan-rung-best"><span class="plan-rung-size">from</span><span class="plan-rung-price"><b>{{ . }}</b><small>/lesson</small></span><i class="plan-rung-off"></i></span>
                         </span>
