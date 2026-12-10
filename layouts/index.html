@@ -2595,7 +2595,7 @@
                                 </span>
                                 <span class="plan-save" data-mia-plan-save="private_50" hidden></span>
                             </span>
-                            <span class="plan-feature-note">{{ $d.pricing.private.plan_recurring | default "Only option with recurring weekly booking" }}<span class="plan-billing-line"><strong class="plan-billing">{{ $d.pricing.private.plan_billing | default "Billed every 4 weeks" }}</strong> · {{ $d.pricing.private.plan_cancel | default "Cancel anytime" }}</span></span>
+                            <span class="plan-feature-note">{{ $d.pricing.private.plan_recurring | default "Best per-lesson rate · auto-renews your weekly time" }}<span class="plan-billing-line"><strong class="plan-billing">{{ $d.pricing.private.plan_billing | default "Billed every 4 weeks" }}</strong> · {{ $d.pricing.private.plan_cancel | default "Cancel anytime" }}</span></span>
                             {{/* Compact horizontal tier tiles: per-lesson price, approximate USD, and saving vs. single lesson. */}}
                             <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="private_50">
                                 <span class="plan-rung plan-rung-best"><span class="plan-rung-size">{{ $d.pricing.private.plan_label }}</span><span class="plan-rung-price"><b>{{ $d.pricing.private.plan_price }}</b><small>/lesson</small></span><i class="plan-rung-off"></i></span>
@@ -2610,7 +2610,7 @@
                         <a class="pack-list" href="{{ "/portal/" | relURL }}">
                             <span class="pack-head">
                                 <b>{{ $d.pricing.private.pack_heading | default "One-time Packs" }}</b>
-                                <span>{{ $d.pricing.private.pack_note | default "Pay once · single bookings only" }}</span>
+                                <span>{{ $d.pricing.private.pack_note | default "Pay once · flexible or weekly booking" }}</span>
                             </span>
                             {{ range . }}
                             {{- $qty := findRE `\d+` .name 1 }}
@@ -2663,7 +2663,7 @@
                             </span>
                             <span class="plan-save" data-mia-plan-save="duo_50" hidden></span>
                         </span>
-                        <span class="plan-feature-note">{{ $d.pricing.private.plan_recurring | default "Only option with recurring weekly booking" }}<span class="plan-billing-line"><strong class="plan-billing">{{ $d.pricing.private.plan_billing | default "Billed every 4 weeks" }}</strong> · {{ $d.pricing.private.plan_cancel | default "Cancel anytime" }}</span></span>
+                        <span class="plan-feature-note">{{ $d.pricing.private.plan_recurring | default "Best per-lesson rate · auto-renews your weekly time" }}<span class="plan-billing-line"><strong class="plan-billing">{{ $d.pricing.private.plan_billing | default "Billed every 4 weeks" }}</strong> · {{ $d.pricing.private.plan_cancel | default "Cancel anytime" }}</span></span>
                         <span class="plan-ladder plan-ladder-flat" data-mia-plan-ladder="duo_50">
                             <span class="plan-rung plan-rung-best"><span class="plan-rung-size">from</span><span class="plan-rung-price"><b>{{ . }}</b><small>/lesson</small></span><i class="plan-rung-off"></i></span>
                         </span>
