@@ -3416,14 +3416,6 @@
                         row.append(label, priceWrap, off);
                         el.appendChild(row);
                     });
-                    var base = document.querySelector('[data-mia-plan-base="' + id + '"]');
-                    if (base) {
-                        if (p.best > 0 && p.single) {
-                            base.textContent = "Every 4 weeks · vs. " + formatPrice(p.single.unit_price_cents, p.single.currency) + " single";
-                        } else {
-                            base.textContent = "Every 4 weeks";
-                        }
-                    }
                     showSaving(id, p.best);
                 });
             }
