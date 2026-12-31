@@ -1,0 +1,25 @@
+{{- $page := . -}}
+{{- $links := hugo.Data.site.nav -}}
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a href="{{ "/" | relURL }}" class="brand"><img src="{{ "/logo.png" | relURL }}" alt="" width="40" height="40">{{ site.Title }}</a>
+        <nav class="header-nav" aria-label="Main">
+            {{ template "nav-links" (dict "page" $page "links" $links) }}
+        </nav>
+        <details class="menu">
+            <summary aria-label="Menu">
+                <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </summary>
+            <nav class="menu-panel" aria-label="Main">
+                {{ template "nav-links" (dict "page" $page "links" $links) }}
+            </nav>
+        </details>
+    </div>
+</header>
+{{- define "nav-links" -}}
+{{- $path := .page.RelPermalink -}}
+{{ range .links }}<a href="{{ .url | relURL }}"{{ if eq (.url | relURL) $path }} aria-current="page"{{ end }}>{{ .name }}</a>
+{{ end }}<a href="{{ "/portal/" | relURL }}" data-mia-account>Sign in</a>
+<a href="{{ "/courses/" | relURL }}" class="btn btn-primary">Start learning</a>
+{{- end -}}

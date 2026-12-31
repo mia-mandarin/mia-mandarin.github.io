@@ -1,0 +1,14 @@
+.hero { padding-top: clamp(1.5rem, 2.2vw, 2.25rem); }
+.hero h1 { font-size: clamp(2.7rem, 5.95vw, 5.35rem); line-height: 1; letter-spacing: -0.055em; font-weight: 800; margin-bottom: clamp(1.4rem, 2.1vw, 2.1rem); }
+.hero h1 span { display: inline-block; white-space: nowrap; }
+.lesson-player { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: clamp(10px, 1.4vw, 20px); background: var(--ink); }
+.lesson-player img, .lesson-player iframe { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.lesson-player .btn { position: absolute; left: clamp(0.75rem, 2.4vw, 2rem); bottom: clamp(0.75rem, 2.4vw, 2rem); font-size: clamp(0.95rem, 1.4vw, 1.15rem); }
+.lesson-player:hover .btn { background: #a93420; }
+.lesson-player svg { width: 1em; height: 1em; }
+/* Slightly wider than the video on desktop, so the play button stays on the first screen. */
+@media (min-width: 1000px) { .lesson-player:not(.is-playing) { aspect-ratio: 1.98; } .lesson-player img { object-position: 50% 30%; } }
+@media (max-width: 600px) {
+    .hero h1 { font-size: clamp(2.2rem, 11.7vw, 4rem); }
+    .hero .lesson-player { width: 100vw; margin-inline: calc(50% - 50vw); border-radius: 0; }
+}

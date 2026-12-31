@@ -1,3 +1,3 @@
 ---
-title: "Mia Zhao | Mandarin Teacher"
+title: "Mia Zhao Mandarin"
 ---
