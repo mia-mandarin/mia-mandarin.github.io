@@ -13,7 +13,8 @@
             <h1>Private lessons with Mia</h1>
             <a class="btn btn-primary" href="#book" data-book-lesson="trial_30">Book a trial</a>
         </div>
-        <p class="page-hanzi">{{ partial "pinyin.html" "一对一" }}</p>
+        {{/* EB Garamond draws ī with its dot still on; a dotless i with a macron comes out right. */}}
+        <p class="page-hanzi">{{ replace (partial "pinyin.html" "一对一") "ī" "ı̄" | safeHTML }}</p>
         <a class="shot video" href="https://www.youtube.com/watch?v=q0MTX_50vpY" data-video-id="q0MTX_50vpY" aria-label="Play Mia's introduction"><img src="{{ "/images/home/mia.jpg" | relURL }}" alt="Mia Zhao" width="1100" height="1100"><span class="btn btn-primary"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play introduction</span></a>
     </div>
 </section>
