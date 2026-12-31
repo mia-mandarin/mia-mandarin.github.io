@@ -130,8 +130,7 @@
 .is-wide .case img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .disc { isolation: isolate; position: absolute; top: 3%; left: 3%; height: 94%; aspect-ratio: 1; border-radius: 50%; transition: left 0.9s cubic-bezier(0.3, 0.75, 0.25, 1); box-shadow: 0 10px 26px rgb(31 42 41 / 0.32); background: #cfd6d4; }
 .is-current .disc { left: 41%; }
-.disc-spin { position: absolute; inset: 0; border-radius: 50%; display: grid; background: radial-gradient(circle, transparent 0 21%, rgb(255 255 255 / 0.55) 21.4% 22%, transparent 22.4% 67%, rgb(255 255 255 / 0.7) 68% 69%, rgb(120 135 132 / 0.5) 70%), repeating-radial-gradient(circle, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px), radial-gradient(circle, var(--cloth) 0 21%, transparent 21.4%), linear-gradient(#dfe4e2, #c3cbc8); }
-.disc-spin b { place-self: start center; margin-top: 30.5%; font-family: var(--font-zh); font-weight: 600; font-size: 3.7cqw; line-height: 1; color: var(--foil); }
+.disc-face { position: absolute; inset: 0; border-radius: 50%; display: grid; background: radial-gradient(circle, transparent 0 21%, rgb(255 255 255 / 0.55) 21.4% 22%, transparent 22.4% 67%, rgb(255 255 255 / 0.7) 68% 69%, rgb(120 135 132 / 0.5) 70%), repeating-radial-gradient(circle, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px), radial-gradient(circle, var(--cloth) 0 21%, transparent 21.4%), linear-gradient(#dfe4e2, #c3cbc8); }
 .disc::before { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 50%; mix-blend-mode: soft-light; background: conic-gradient(from 20deg, #fff, #8fb5c9 8%, #d9b6cf 14%, #f1e3a8 20%, #fff 27%, #6d7a78 40%, #fff 52%, #9cc7b4 58%, #cfb3d8 64%, #f3d9a4 70%, #fff 77%, #6d7a78 90%, #fff); -webkit-mask: radial-gradient(circle, transparent 21%, #000 21.5%); mask: radial-gradient(circle, transparent 21%, #000 21.5%); }
 .disc::after { content: ""; position: absolute; z-index: 2; inset: 0; margin: auto; width: 9.5%; height: 9.5%; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 0.5cqw rgb(255 255 255 / 0.6), inset 0 1px 3px rgb(0 0 0 / 0.35); }
 .tracks { list-style: none; counter-reset: t; margin-top: 1.6rem; border-bottom: 1px solid var(--line); }
@@ -195,8 +194,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
     .slides { scroll-behavior: smooth; }
-    .disc-spin { animation: spin 9s linear infinite paused; }
-    .is-current .disc-spin { animation-play-state: running; }
+    .disc::before { animation: spin 12s linear infinite paused; }
+    .is-current .disc::before { animation-play-state: running; }
     .is-current .wave i { animation: pulse 1.8s ease-in-out calc(var(--n) * -0.13s) infinite alternate; }
     @keyframes spin { to { transform: rotate(1turn); } }
     @keyframes pulse { from { transform: scaleY(0.45); } }

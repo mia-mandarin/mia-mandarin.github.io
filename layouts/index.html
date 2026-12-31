@@ -46,7 +46,7 @@
         {{ $wide := .wide }}
         <article class="slide disc-slide cloth-{{ .color }}" id="playlist-{{ .id }}">
             <div class="album{{ if .wide }} is-wide{{ end }}" aria-hidden="true">
-                <div class="disc"><div class="disc-spin"><b lang="zh-Hans">{{ .hanzi }}</b></div></div>
+                <div class="disc"><div class="disc-face"></div></div>
                 <div class="case">
                     <strong>{{ .title }}</strong>
                     <img src="{{ printf "/images/videos/%s.jpg" (index .tracks 0 0) | relURL }}" alt="" loading="lazy">

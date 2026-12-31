@@ -55,7 +55,6 @@ hero:
 playlists:
   - id: "scratch"
     title: "Chinese from Scratch"
-    hanzi: "始"
     color: "pine"
     note: "Full lessons for complete beginners"
     list: "PLTEDalr_CQbo"
@@ -65,7 +64,6 @@ playlists:
       - ["ETSHhb9x2sw", "Mandarin tones and how they change in real speech", "36:36"]
   - id: "pronunciation"
     title: "Pronunciation Tips"
-    hanzi: "声"
     color: "indigo"
     note: "Shorts, about a minute each"
     list: "PLyJnr8GbPbRcS0gEHm7EX-pYlXdqp03vD"
@@ -78,7 +76,6 @@ playlists:
       - ["Mdh-fW4GlDA", "How to pronounce 不", ""]
   - id: "grammar"
     title: "Beginner Grammar"
-    hanzi: "语"
     color: "ochre"
     note: "HSK 1–2"
     list: "PLPGSqmnFmAE0"
@@ -90,7 +87,6 @@ playlists:
       - ["SdKPiutySgQ", "想 and 觉得: two ways to say think", "1:24"]
   - id: "measure-words"
     title: "Measure Words"
-    hanzi: "量"
     color: "sage"
     note: "One measure word per video, with 10 examples"
     list: "PLJudLOzKqp1o"
@@ -102,7 +98,6 @@ playlists:
       - ["yMlgBMw56DI", "张 zhāng", "1:01"]
   - id: "one-character"
     title: "One Character, Many Words"
-    hanzi: "字"
     color: "plum"
     note: "10 everyday words from each character"
     list: "PLDTghNTlPMGg"
@@ -115,7 +110,6 @@ playlists:
       - ["x6emAcbEU4Y", "开 kāi", ""]
   - id: "particles"
     title: "Sentence-Final Particles"
-    hanzi: "吧"
     color: "ivory"
     note: "吧, 呢, 吗, 啊, 了 and 的"
     list: "PLyJnr8GbPbRdidr8IWDIiFUyXd0YhLOtw"
@@ -128,7 +122,6 @@ playlists:
       - ["3VDmtQsMLR4", "的 at the end of a sentence", ""]
   - id: "idioms"
     title: "Animal Idioms"
-    hanzi: "龙"
     color: "pine"
     note: "10 illustrated stories"
     list: "PLFcBntdu5-GY"
