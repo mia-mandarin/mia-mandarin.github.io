@@ -214,9 +214,13 @@ homepage_tools:
     learners: "Check your pronunciation between lessons."
   - id: "miarecorder"
     title: "MiaRecorder"
-    summary: "Lesson recording for Chinese teachers, on Mac."
+    summary: "Records and edits voiceovers in Chinese and English from your script, on Mac."
     sketch: "wave"
-    teachers: "Record the audio of your online lessons."
+    features:
+      - "Record line by line and keep the take you like best"
+      - "Trims silence and slips; you can adjust every cut"
+      - "Hear an example reading of any sentence before you record it"
+    teachers: "Record narration for your lessons and videos."
 
 stats:
   years: "5+"
