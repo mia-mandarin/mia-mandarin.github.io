@@ -12,8 +12,6 @@
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .columns a { position: relative; display: flex; flex-direction: column; padding: clamp(2rem, 6svh, 3.75rem) 1.4rem; color: var(--ink); text-decoration: none; transition: color 0.45s; }
 .columns a::before { content: ""; position: absolute; inset: 0; background: var(--accent-dark); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
-.py { white-space: nowrap; }
-.py rt { font: 500 0.5em/1.1 var(--font-body); letter-spacing: 0; -webkit-user-select: none; user-select: none; }
 .columns a > span, .down { position: relative; }
 .hanzi { align-self: flex-start; font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 400; font-size: clamp(2.6rem, 4.6vw, 4.5rem); line-height: 1; color: var(--accent-dark); transition: color 0.45s; }
 .hanzi .py { display: grid; gap: 0.16em; }
@@ -166,14 +164,9 @@
 
 /* Tools */
 .tools { background: var(--sand); }
-.shot { position: relative; display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 18px 44px -10px rgb(31 42 41 / 0.28); }
-.shot img { width: 100%; }
 .features { list-style: none; margin-top: 1.4rem; }
 .features li { position: relative; padding: 0.35rem 0 0.35rem 1.4rem; }
 .features li::before { content: ""; position: absolute; left: 0; top: 1.12em; width: 0.7rem; height: 1px; background: var(--accent); }
-.uses { margin-top: 1.4rem; border-bottom: 1px solid var(--line-strong); }
-.uses div { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line-strong); }
-.uses dt { font-weight: 600; }
 .soon { display: inline-block; font-family: var(--font-display); font-style: italic; font-size: 1.5rem; color: var(--accent); }
 .sketch { aspect-ratio: 1.6; border-radius: 6px; background: #2b403d; color: #e9e2d2; display: flex; flex-direction: column; justify-content: center; padding: 6%; }
 .sketch .rule { stroke: rgb(233 226 210 / 0.25); }
@@ -198,13 +191,6 @@
 .review-slide blockquote { font-family: var(--font-display); font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.32; }
 .review-slide figcaption { margin-top: auto; padding-top: 1.75rem; color: var(--ink-muted); }
 
-.player { margin: auto; border: 0; padding: 0; background: none; color: #fff; max-width: none; max-height: none; }
-.player::backdrop { background: rgb(20 30 28 / 0.88); }
-.player div { width: min(92vw, 1200px, 142svh); aspect-ratio: 16 / 9; background: #000; }
-.player.is-tall div { width: min(92vw, 46svh); aspect-ratio: 9 / 16; }
-.player iframe { width: 100%; height: 100%; border: 0; }
-.player-close { display: block; margin-left: auto; min-height: 44px; background: none; border: 0; color: inherit; font: 500 1rem var(--font-body); cursor: pointer; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 860px) {
     .slides { align-items: flex-start; gap: 2.5rem; transition: height 0.35s; overflow-y: hidden; }

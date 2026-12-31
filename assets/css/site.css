@@ -25,8 +25,8 @@
     --silk: #e9e2d2;
     --shadow-card: 0 12px 32px rgba(31, 36, 33, 0.06);
     --shadow-lift: 0 24px 56px rgba(31, 36, 33, 0.12);
-    --radius: 20px;
-    --radius-sm: 14px;
+    --radius: 4px;
+    --radius-sm: 4px;
     --font-display: 'EB Garamond', 'Noto Serif SC', Georgia, serif;
     --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
     --font-zh: 'Noto Serif SC', serif;
@@ -108,6 +108,23 @@ p, li, dd, blockquote { text-wrap: pretty; }
 .course:hover h3 { color: var(--accent-dark); }
 @media (max-width: 760px) { .course-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; } }
 
+/* Pinyin over characters, video stills and player, fact lists */
+.py { white-space: nowrap; }
+.py rt { font: 500 0.5em/1.1 var(--font-body); letter-spacing: 0; -webkit-user-select: none; user-select: none; }
+.shot { position: relative; display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 18px 44px -10px rgb(31 42 41 / 0.28); }
+.shot img { width: 100%; }
+.player { margin: auto; border: 0; padding: 0; background: none; color: #fff; max-width: none; max-height: none; }
+.player::backdrop { background: rgb(20 30 28 / 0.88); }
+.player div { width: min(92vw, 1200px, 142svh); aspect-ratio: 16 / 9; background: #000; }
+.player.is-tall div { width: min(92vw, 46svh); aspect-ratio: 9 / 16; }
+.player iframe { width: 100%; height: 100%; border: 0; }
+.player-close { display: block; margin-left: auto; min-height: 44px; background: none; border: 0; color: inherit; font: 500 1rem var(--font-body); cursor: pointer; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.uses { margin-top: 1.4rem; border-bottom: 1px solid var(--line-strong); }
+.uses div { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line-strong); }
+.uses dt { font-weight: 600; }
+@media (max-width: 860px) { .uses div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+
 /* Footer */
 .site-footer { background: #22322f; color: #fff; padding-top: clamp(3.5rem, 6vw, 5.5rem); overflow: hidden; }
 .footer-top { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 2.5rem 2rem; }
@@ -122,6 +139,8 @@ p, li, dd, blockquote { text-wrap: pretty; }
 
 /* Reading pages: legal, blog */
 .reading { width: min(760px, 100% - 2rem); margin: 0 auto; padding-block: clamp(2.5rem, 6vw, 5rem); }
+/* One heading style for every reading page */
+.reading h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 1rem; }
 /* Editorial content styling for blog/single pages */
 .content {
     font-size: 1.03rem;
@@ -263,7 +282,7 @@ p, li, dd, blockquote { text-wrap: pretty; }
     background: var(--tint-peach);
     color: var(--accent-dark);
     padding: 0.32rem 0.85rem;
-    border-radius: 999px;
+    border-radius: 3px;
     font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;

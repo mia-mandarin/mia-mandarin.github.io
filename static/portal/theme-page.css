@@ -1,0 +1,13 @@
+/* Page frame of the student portal */
+body { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; background: var(--paper); }
+h1, h2, h3, .brand { font-family: 'EB Garamond', 'Noto Serif SC', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+h1 { font-size: 2.6rem; line-height: 1.05; }
+h2 { font-size: 1.8rem; line-height: 1.15; }
+h3 { font-size: 1.4rem; line-height: 1.2; }
+.brand { font-size: 1.4rem; }
+.brand img { border-radius: 50%; }
+.tabs { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; padding: 0; }
+.tabs::before, .tabs::after { display: none; }
+.tabs a { border-radius: 0; font-weight: 500; color: var(--ink-muted); }
+.tabs a:hover { background: none; color: var(--ink); }
+.tabs a.is-active { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }

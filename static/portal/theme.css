@@ -1,0 +1,21 @@
+/* Site look for the student portal and the booking calendar, loaded after their own styles.
+   The portal is built elsewhere: a new build must keep the two theme lines in portal/index.html. */
+:root {
+    --paper: #fbfcfa; --surface: #fff; --sand: #eef1ec;
+    --ink: #1f2a29; --ink-soft: #46524f; --ink-muted: #66716d;
+    --line: #d9dfd9; --line-strong: #b9c4bd;
+    --accent: #2f5650; --accent-dark: #23443f; --emerald: #2f5650; --emerald-dark: #23443f;
+    --tint-peach: #f1eadb; --tint-mint: #dfe8e3; --butter-soft: #f1eadb; --radius: 6px;
+}
+.btn, .chip, .stepper button, .time, .tzp-btn, .tzp-search, input, select, textarea, .rung, .tzp-list li, .composer textarea { border-radius: 4px; }
+.btn, .chip, .stepper button, .time, .tzp-btn, .type-tab, input, select, textarea, .cal, .details, .buy-plan, .buy-pack, .card, .credit-card, .how-it-works { border-width: 1px; }
+.cal, .type-tab, .details, .buy-plan, .buy-pack, .card, .credit-card, .dialog, .how-it-works, .dialog-list, .tzp-pop, .note, .bubble, .file img { border-radius: 6px; }
+.card, .credit-card { box-shadow: none; }
+.tag, .badge, .price .save, .chat-day { border-radius: 3px; }
+.badge { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.cur-switch, .cur-switch button { border-radius: 4px; }
+.btn { font-weight: 600; }
+.btn-primary:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+.cal-day { font-weight: 600; }
+.cal-day:hover:not(:disabled) { background: #c6d5cd; }
+.cal-day.is-selected, .cal-day.is-selected:hover:not(:disabled) { background: var(--b-accent); }

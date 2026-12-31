@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
     {{- $d := hugo.Data.site -}}
-    {{- $legacy := eq .Layout "lessons" -}}
     {{- $title := cond .IsHome (printf "%s | Courses and tools for learning and teaching Chinese" site.Title) (printf "%s | %s" .Title site.Title) -}}
     {{- $desc := .Description | default $d.brand.description }}
     <meta charset="UTF-8">
+    {{ if .IsHome }}<script>
+        // Links from before the lessons page existed, sign-in emails and payment returns included, go on to where their content lives now.
+        (function () {
+            var hash = location.hash.slice(1), q = new URLSearchParams(location.search);
+            var toLessons = ["magic_token", "auth_error", "checkout"].some(function (k) { return q.has(k); }) || ["book", "trial-calendar", "lessons", "reviews", "faq"].indexOf(hash) !== -1;
+            if (toLessons) { location.replace("/lessons/" + location.search + (hash ? location.hash : "#book")); }
+            else if (hash === "about") { location.replace("/about/"); }
+        })();
+    </script>{{ end }}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $desc }}">
@@ -20,23 +28,19 @@
     <link rel="apple-touch-icon" href="{{ "/logo.png" | relURL }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=EB+Garamond:ital,wght@0,400..600;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    {{ if $legacy }}{{ partial "legacy-styles.html" . }}{{ else }}
-    {{- with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
-    {{- end }}
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=EB+Garamond:ital,wght@0,400..600;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+        {{- with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
     {{ block "styles" . }}{{ end }}
     <script data-goatcounter="https://miazhao.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
-<body{{ if .IsHome }} class="is-home"{{ end }}>
-    {{ if $legacy }}{{ block "main" . }}{{ end }}{{ else }}
+<body{{ if .IsHome }} class="is-home"{{ else if .Params.wide }} class="is-tinted"{{ end }}>
     <a class="skip-link" href="#main">Skip to content</a>
     {{ partial "header.html" . }}
     <main id="main"{{ if not (or .IsHome .Params.wide) }} class="reading"{{ end }}>
         {{ template "main" . }}
     </main>
     {{ partial "footer.html" . }}
-    {{ with resources.Get "js/site.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
-    {{ end }}
+    {{ with slice (resources.Get "js/site.js") (resources.Get "js/prices.js") | resources.Concat "js/site.bundle.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
 </body>
 </html>

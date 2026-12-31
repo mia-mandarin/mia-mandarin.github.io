@@ -7,5 +7,5 @@
 {{- if not $reading }}{{ errorf "No pinyin for %q in data/site.yaml" $word }}{{ end -}}
 {{- $syllables := split $reading " " -}}
 <span class="py" lang="zh-Hans">{{ range $i, $char := split $word "" }}<ruby>{{ $char }}<rt>{{ index $syllables $i }}</rt></ruby>{{ end }}</span>
-{{- else }}{{ . }}{{ end -}}
+{{- else }}{{ . | safeHTML }}{{ end -}}
 {{- end -}}
