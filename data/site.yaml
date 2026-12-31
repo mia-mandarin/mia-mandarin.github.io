@@ -40,14 +40,56 @@ footer:
       - { name: "Instagram", url: "https://www.instagram.com/miazhaomandarin" }
       - { name: "TikTok", url: "https://www.tiktok.com/@miazhaomandarin" }
 
-# Homepage opening: one character, its meaning, and words built from it.
+# Homepage opening: a bookshelf. Each book opens a section of the homepage.
+# "url" is the section it leads to, "h" its height (100 = tallest), "t" its thickness, "contents" the page inside.
 hero:
   title: "Made for Mandarin."
-  character:
-    hanzi: "文"
-    pinyin: "wén"
-    meaning: "writing, language, culture"
-    words: [["中文", "Chinese"], ["文字", "script"], ["文化", "culture"]]
+  books:
+    - title: "Video Courses"
+      hanzi: "课"
+      pinyin: "kè"
+      meaning: "lesson"
+      url: "#courses"
+      color: "pine"
+      h: 100
+      t: 20
+      contents: ["Chinese from Scratch", "Pronunciation Tips", "Beginner Grammar", "Measure Words", "Animal Idioms"]
+    - title: "Pinyin Tool"
+      hanzi: "音"
+      pinyin: "yīn"
+      meaning: "sound"
+      url: "#pinyin"
+      color: "ivory"
+      h: 91
+      t: 16
+      contents: ["Paste text or open a Word file", "Add pinyin", "Export to PDF or Word"]
+    - title: "Vocabulary"
+      hanzi: "词"
+      pinyin: "cí"
+      meaning: "word"
+      url: "#words"
+      color: "indigo"
+      h: 96
+      t: 18
+      contents: ["电影 movie", "电话 phone", "电脑 computer"]
+    - title: "For Teachers"
+      hanzi: "教"
+      pinyin: "jiāo"
+      meaning: "to teach"
+      url: "#teachers"
+      color: "ochre"
+      h: 88
+      t: 17
+      contents: ["Annotate reading texts", "Export handouts", "Find words by character"]
+    - title: "Private Lessons"
+      hanzi: "谈"
+      pinyin: "tán"
+      meaning: "to talk"
+      url: "#private"
+      color: "plum"
+      h: 94
+      t: 18
+      contents: ["Trial lesson", "One-on-one lessons"]
 
 pinyin_sample: [["学", "xué"], ["中", "zhōng"], ["文", "wén"], ["很", "hěn"], ["有", "yǒu"], ["趣", "qù"]]
 word_sample: [["电影", "movie"], ["电话", "phone"], ["电脑", "computer"]]

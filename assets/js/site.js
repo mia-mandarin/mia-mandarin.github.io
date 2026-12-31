@@ -17,6 +17,50 @@
     window.matchMedia("(min-width: 1001px)").addEventListener("change", function () { menu.open = false; });
 })();
 
+// Homepage bookshelf: point at a book to see its cover, click to open it and go to its section.
+(function () {
+    var hero = document.querySelector(".hero");
+    var books = document.querySelectorAll(".book");
+    if (!books.length) { return; }
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var timer;
+    var show = function (book) {
+        hero.classList.remove("is-intro");
+        books.forEach(function (b) { b.classList.toggle("is-active", b === book); });
+    };
+    setTimeout(function () { hero.classList.remove("is-intro"); }, 2200);
+    books.forEach(function (book) {
+        var link = book.querySelector("a");
+        var touch = false;
+        book.addEventListener("pointerenter", function (e) {
+            if (e.pointerType !== "mouse") { return; }
+            clearTimeout(timer);
+            timer = setTimeout(show, 70, book);
+        });
+        book.addEventListener("pointerleave", function () { clearTimeout(timer); });
+        link.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; });
+        link.addEventListener("focus", function () { if (link.matches(":focus-visible")) { show(book); } });
+        link.addEventListener("click", function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) { return; }
+            // On touch screens the first tap turns the book, the second opens it.
+            if (touch && !book.classList.contains("is-active")) { e.preventDefault(); touch = false; show(book); return; }
+            show(book);
+            if (still.matches) { return; }
+            e.preventDefault();
+            if (book.classList.contains("is-opening")) { return; }
+            book.classList.add("is-opening");
+            setTimeout(function () {
+                var target = document.querySelector(link.getAttribute("href"));
+                target.scrollIntoView();
+                target.setAttribute("tabindex", "-1");
+                target.focus({ preventScroll: true });
+                try { history.pushState(null, "", link.getAttribute("href")); } catch (err) {}
+            }, 1050);
+            setTimeout(function () { book.classList.remove("is-opening"); }, 2200);
+        });
+    });
+})();
+
 // Video covers: YouTube loads only when the visitor presses play. Without JS the cover links to YouTube.
 document.querySelectorAll("a[data-video-id]").forEach(function (cover) {
     cover.addEventListener("click", function (e) {

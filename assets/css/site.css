@@ -50,6 +50,7 @@ p, li, dd, blockquote { text-wrap: pretty; }
 .nw, m-nw { white-space: nowrap; }
 .ph { display: inline-block; }
 :focus-visible { outline: 3px solid var(--emerald); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
 
 .wrap { width: min(1280px, 100% - 2 * clamp(1rem, 4vw, 3.5rem)); margin-inline: auto; }
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 60; background: var(--ink); color: #fff; padding: 0.7rem 1rem; }
