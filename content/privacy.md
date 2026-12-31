@@ -46,6 +46,7 @@ We share information only with the providers that run the service for us, and on
 - **Google** provides Google sign-in, and Google Calendar and Google Meet for scheduling lessons. When you book, the lesson is added to the teacher's own Google Calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
 - **Resend** delivers our service emails.
 - **GitHub Pages** hosts the public website, and the site loads fonts from Google Fonts.
+- **Frankfurter** supplies daily exchange rates. If you choose certain currencies on the lessons page, your browser asks it for the rates. We send it no account or lesson information.
 
 These providers may process information outside Canada, including in the United States. We may also disclose information when the law requires it.
 

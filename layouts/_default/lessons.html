@@ -11,7 +11,6 @@
     <div class="wrap">
         <div class="lesson-title">
             <h1>Private lessons<br>with Mia</h1>
-            <p>Online, taught in English, with notes after every class.</p>
             <div class="lesson-actions">
                 <a class="btn btn-primary" href="#book" data-book-lesson="trial_30">Book a trial</a>
                 <a class="btn btn-line" href="https://www.youtube.com/watch?v=q0MTX_50vpY" data-video-id="q0MTX_50vpY" aria-label="Play Mia's introduction"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play introduction</a>
@@ -24,9 +23,9 @@
 <section class="section wrap" id="lessons">
     <div class="section-head">
         <h2>Prices</h2>
-        <div class="currency" data-mia-currency-box hidden>
+        <div class="currency" data-mia-currency-box data-rates-url="{{ hugo.Data.currencies.source }}" data-currencies="{{ delimit hugo.Data.currencies.extra " " }}" hidden>
             <span data-mia-currency-note></span>
-            <div role="group" aria-label="Currency" data-mia-currency-switch></div>
+            <select aria-label="Currency" data-mia-currency-switch></select>
         </div>
     </div>
     <ul class="price-list">
