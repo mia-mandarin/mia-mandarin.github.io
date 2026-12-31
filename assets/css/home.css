@@ -1,9 +1,8 @@
 /* Opening: clips from the course, darkened, behind its title. The header lies over them until the page scrolls. */
 .is-home .site-header { margin-bottom: -77px; }
 .is-home .site-header:not(.is-past-hero):not(:has(.menu[open])) { background: none; border-color: transparent; }
-.is-home .site-header:not(.is-past-hero):not(:has(.menu[open])) :is(.brand, .menu summary, .header-nav a:not(.btn)) { color: #fff; }
+.is-home .site-header:not(.is-past-hero):not(:has(.menu[open])) :is(.brand, .menu summary, .header-nav) { color: #fff; }
 .is-home .site-header:not(.is-past-hero):not(:has(.menu[open])) .header-nav a:not(.btn):hover { color: var(--celadon) !important; }
-.is-home .site-header:not(.is-past-hero) .header-nav .after-hero { display: none; }
 .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: min(100svh, 1000px); background: #22322f; color: #fff; }
 .hero-film { position: absolute; inset: 0; z-index: -1; }
 .hero-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s; }
@@ -170,29 +169,34 @@
 .wave { height: 62%; display: flex; align-items: center; gap: 0.7%; }
 .wave i { flex: 1; border-radius: 9px; background: currentColor; }
 
-/* Private lessons */
-.video img { aspect-ratio: 1.45; object-fit: cover; object-position: 50% 22%; }
+/* Private lessons and about */
+.private .section-head { align-items: center; }
+.offers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--ink); }
+.offers > div { display: flex; flex-direction: column; align-items: flex-start; padding: 2rem clamp(1.25rem, 3vw, 2.75rem) 0 0; }
+.offers > div:not([hidden]) ~ div { padding-left: clamp(1.25rem, 3vw, 2.75rem); border-left: 1px solid var(--line-strong); }
+.offers h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.8rem; line-height: 1.1; }
+.offers p { color: var(--ink-soft); }
+.offers .amount { margin: 1.2rem 0 1rem; }
+.offers b { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 1.05; color: var(--ink); margin-right: 0.3rem; }
+.offers .text-link { margin-top: auto; padding-top: 1.75rem; }
+.private, .about { scroll-margin-top: -19px; }
+.about { background: var(--silk); }
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.about .lead { margin: 1.25rem 0 1rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.3; }
+.about .uses, .about .uses div { border-color: #c9bfa8; }
+.video img { aspect-ratio: 1.1; object-fit: cover; object-position: 50% 30%; }
 .video .btn { position: absolute; left: 1.25rem; bottom: 1.25rem; }
 .video svg { width: 1em; height: 1em; }
-.price-slide, .review-slide { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: stretch; }
-.price, .review-slide figure { display: flex; flex-direction: column; align-items: flex-start; padding: 0.5rem clamp(1.25rem, 3vw, 2.75rem) 0.5rem; border-left: 1px solid var(--line-strong); }
-.price-slide > h3 + .price, .review-slide > h3 + figure { padding-left: 0; border: 0; }
-.price h4 { font-family: var(--font-display); font-weight: 500; font-size: 1.8rem; line-height: 1.1; }
-.price p { margin-top: 1.2rem; color: var(--ink-soft); }
-.price p b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 1.05; color: var(--ink); }
-.price .features { margin-bottom: 2rem; }
-.price > a { margin-top: auto; }
-.price > .text-link { padding-block: 0.7rem; }
-.review-slide blockquote { font-family: var(--font-display); font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.32; }
-.review-slide figcaption { margin-top: auto; padding-top: 1.75rem; color: var(--ink-muted); }
-
 
 @media (max-width: 860px) {
     .slides { align-items: flex-start; gap: 2.5rem; transition: height 0.35s; overflow-y: hidden; }
     .slide { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
     .arrows { display: none; }
-    .price, .review-slide figure { padding: 1.75rem 0; border-left: 0; border-top: 1px solid var(--line-strong); }
-    .price-slide > h3 + .price, .review-slide > h3 + figure { padding-top: 0; }
+    .about .wrap { grid-template-columns: minmax(0, 1fr); }
+    .offers { grid-auto-flow: row; }
+    .offers > div { padding-block: 1.75rem; }
+    .offers > div:not([hidden]) ~ div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-strong); }
+    .offers .text-link { padding-top: 1rem; }
     .uses div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {

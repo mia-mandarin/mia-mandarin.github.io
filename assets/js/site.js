@@ -7,7 +7,7 @@ document.querySelectorAll('a[href^="http"]:not([data-video-id])').forEach(functi
 (function () {
     var header = document.querySelector(".site-header");
     if (!header) { return; }
-    var hero = document.querySelector(".hero");
+    var hero = document.querySelector(".hero, .lesson-hero");
     var sync = function () {
         header.classList.toggle("is-scrolled", window.scrollY > 8);
         header.classList.toggle("is-past-hero", !hero || hero.getBoundingClientRect().bottom < 160);
@@ -24,6 +24,21 @@ document.querySelectorAll('a[href^="http"]:not([data-video-id])').forEach(functi
     menu.addEventListener("toggle", function () { document.body.style.overflow = menu.open ? "hidden" : ""; });
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) { menu.open = false; } });
     window.matchMedia("(min-width: 1001px)").addEventListener("change", function () { menu.open = false; });
+})();
+
+// The header marks the part of the page being read.
+(function () {
+    var links = Array.from(document.querySelectorAll(".site-header [data-section]"));
+    var parts = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+    if (!links.length) { return; }
+    var sync = function () {
+        var line = window.innerHeight * 0.4, now = null;
+        document.querySelectorAll("main > section").forEach(function (s) { if (s.getBoundingClientRect().top <= line) { now = s; } });
+        links.forEach(function (a, i) { if (parts[i] === now) { a.setAttribute("aria-current", "location"); } else { a.removeAttribute("aria-current"); } });
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
 })();
 
 // Homepage opening: the lesson clips play in turn behind the title, each fading into the next.

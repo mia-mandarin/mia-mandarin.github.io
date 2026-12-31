@@ -11,7 +11,6 @@
             var hash = location.hash.slice(1), q = new URLSearchParams(location.search);
             var toLessons = ["magic_token", "auth_error", "checkout"].some(function (k) { return q.has(k); }) || ["book", "trial-calendar", "lessons", "reviews", "faq"].indexOf(hash) !== -1;
             if (toLessons) { location.replace("/lessons/" + location.search + (hash ? location.hash : "#book")); }
-            else if (hash === "about") { location.replace("/about/"); }
         })();
     </script>{{ end }}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

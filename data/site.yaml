@@ -16,11 +16,21 @@ brand:
     instagram: "https://www.instagram.com/miazhaomandarin"
     tiktok: "https://www.tiktok.com/@miazhaomandarin"
 
+# Header. "sections" jump within the page they belong to, "pages" open another page (shown with an arrow).
 nav:
-  - { name: "Video Lessons", url: "/#videos" }
-  - { name: "Tools", url: "/#tools" }
-  - { name: "Private Lessons", url: "/lessons/" }
-  - { name: "About", url: "/about/" }
+  sections:
+    home:
+      - { name: "Video lessons", id: "videos" }
+      - { name: "Tools", id: "tools" }
+      - { name: "About us", id: "about" }
+    lessons:
+      - { name: "Prices", id: "lessons" }
+      - { name: "Calendar", id: "book" }
+      - { name: "Reviews", id: "reviews" }
+      - { name: "Questions", id: "faq" }
+  pages:
+    - { name: "Home", url: "/" }
+    - { name: "Private lessons", url: "/lessons/" }
 
 footer:
   - title: "Learn"
@@ -34,18 +44,14 @@ footer:
       - { name: "MiaRecorder", url: "/#tool-miarecorder" }
   - title: "About"
     links:
-      - { name: "About", url: "/about/" }
+      - { name: "About us", url: "/#about" }
       - { name: "YouTube", url: "https://www.youtube.com/@miazhaomandarin" }
       - { name: "Instagram", url: "https://www.instagram.com/miazhaomandarin" }
       - { name: "TikTok", url: "https://www.tiktok.com/@miazhaomandarin" }
 
 # Pinyin for every Chinese word on the site, one syllable per character. The build stops if one is missing.
 pinyin:
-  视频课: "shì pín kè"
-  工具: "gōng jù"
-  一对一: "yī duì yī"
   多音字: "duō yīn zì"
-  关于我们: "guān yú wǒ men"
   谢谢老师: "xiè xie lǎo shī"
   不: "bù"
   没: "méi"
@@ -212,21 +218,14 @@ homepage_tools:
     sketch: "wave"
     teachers: "Record the audio of your online lessons."
 
-# Private lessons on the homepage: the three panels of the section.
-homepage_lessons:
-  - { id: "meet-mia", title: "Meet Mia" }
-  - { id: "prices", title: "Lessons and prices" }
-  - { id: "reviews", title: "Student reviews" }
-# File names in content/reviews shown on the homepage.
-homepage_reviews: ["vinod-2025-09-24", "erica-2026-06-12", "aileen-2025-11-27"]
-
 stats:
   years: "5+"
   lessons: "1,500+"
   rating: "5.0"
 
 # Fallback text. The pages replace prices and lengths with the live values from the booking system
-# (admin console) when they can reach it, so keep both in step. "for" is shown on the lessons page,
+# (admin console) when they can reach it, so keep both in step. Lessons, packs and plans that are
+# switched off there disappear from the pages. "for" is shown on the lessons page,
 # "includes" on the homepage.
 pricing:
   trial:
@@ -255,6 +254,7 @@ pricing:
     price: "CAD$89"
     for: "One shared class for you and a partner or friend. The price covers both of you."
     cta: "Book for two"
+    confirm: true # stays hidden until the booking system says it is open
   # Bought in My Lessons (/portal/). Pack prices are totals, the plan price is per lesson.
   packs:
     - { name: "5 lessons", qty: 5, private: "CAD$250", duo: "CAD$420" }
@@ -272,6 +272,6 @@ faqs:
   - q: "Can I reschedule or cancel?"
     a: "Yes, in My Lessons, up to <span data-mia-setting=\"cancel_window_hours\">24</span> hours before the lesson. The credit for a cancelled lesson goes back to your account."
   - q: "How do I pay?"
-    a: "By card, through Stripe. You pay for the trial when you book it. After that you can pay lesson by lesson, buy 5 or 10 lessons at once, or join a lesson plan that renews every 4 weeks and keeps your weekly time."
+    a: "By card, through Stripe. You pay for the trial when you book it. After that you can pay lesson by lesson.<span data-mia-sold=\"packs\"> You can also buy several lessons at once.</span><span data-mia-sold=\"plan\"> A lesson plan renews every 4 weeks and keeps your weekly time.</span>"
   - q: "Do I need an account?"
     a: "Only an email address. Confirm it with a one-time code or continue with Google. There is no password."
