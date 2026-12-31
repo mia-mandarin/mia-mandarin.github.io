@@ -39,33 +39,29 @@ footer:
       - { name: "Instagram", url: "https://www.instagram.com/miazhaomandarin" }
       - { name: "TikTok", url: "https://www.tiktok.com/@miazhaomandarin" }
 
-# Homepage opening: a bookshelf. Clicking a book opens it; its contents page lists the items of the matching
-# homepage section (videos: "playlists" below, tools: "homepage_tools", private: "homepage_lessons").
-# "h" is the book's height (100 = tallest), "t" its thickness.
+# Homepage opening: the title and a short directory. Each entry jumps to its section.
 hero:
   title: "Made for Mandarin."
-  books:
-    - { title: "Video Lessons", hanzi: "看", pinyin: "kàn", meaning: "to watch", section: "videos", color: "pine", h: 100, t: 25 }
-    - { title: "Tools", hanzi: "用", pinyin: "yòng", meaning: "to use", section: "tools", color: "ivory", h: 90, t: 18 }
-    - { title: "Private Lessons", hanzi: "课", pinyin: "kè", meaning: "lesson", section: "private", color: "indigo", h: 95, t: 21 }
+  directory:
+    - { title: "Video Lessons", section: "videos" }
+    - { title: "Tools", section: "tools" }
+    - { title: "Private Lessons", section: "private" }
 
-# Video playlists on the homepage, one disc each. "list" is the YouTube playlist ID.
-# tracks: [YouTube video ID, title, length]. Each needs a cover at static/images/videos/<video ID>.jpg.
-# "wide: true" marks playlists whose covers are 16:9 instead of 9:16.
+# Video playlists on the homepage, one drawer each. "list" is the YouTube playlist ID.
+# tracks: [YouTube video ID, title, length], one CD each. Each needs a cover at static/images/videos/<video ID>.jpg.
+# Add "wide" as a fourth value for full-length 16:9 videos; the others are vertical Shorts.
+# The cabinet artwork (static/images/cabinet) has seven drawers, so keep seven playlists here.
 playlists:
   - id: "scratch"
     title: "Chinese from Scratch"
     color: "pine"
-    note: "Full lessons for complete beginners"
     list: "PLTEDalr_CQbo"
-    wide: true
     tracks:
-      - ["UAr274jpBXk", "Pinyin and your first 6 vowels", "23:47"]
-      - ["ETSHhb9x2sw", "Mandarin tones and how they change in real speech", "36:36"]
+      - ["UAr274jpBXk", "Pinyin and your first 6 vowels", "23:47", "wide"]
+      - ["ETSHhb9x2sw", "Mandarin tones and how they change in real speech", "36:36", "wide"]
   - id: "pronunciation"
     title: "Pronunciation Tips"
     color: "indigo"
-    note: "Shorts, about a minute each"
     list: "PLyJnr8GbPbRcS0gEHm7EX-pYlXdqp03vD"
     tracks:
       - ["JvtEP5Yjf8w", "i, u and ü", ""]
@@ -73,24 +69,23 @@ playlists:
       - ["SB6G_PvkSm8", "Third tone, part 1: nǐ hǎo", ""]
       - ["Z0Z_d7UxxQc", "Third tone, part 2", ""]
       - ["8cVJQnjIa0I", "The neutral tone", ""]
-      - ["Mdh-fW4GlDA", "How to pronounce 不", ""]
+      - ["1KA_3DZFS3M", "How to pronounce 不", ""]
   - id: "grammar"
     title: "Beginner Grammar"
     color: "ochre"
-    note: "HSK 1–2"
     list: "PLPGSqmnFmAE0"
     tracks:
+      - ["MVnfTRzHGx0", "不 and 没: how to say no and not", "11:07", "wide"]
       - ["AKlcQ_7WxAA", "会, 能 and 可以: three ways to say can", "1:45"]
-      - ["o296-NRUM38", "不 and 没", "3:00"]
       - ["g3Tdz7lK88U", "会 and 要: talking about the future", "2:37"]
       - ["4RMLUf33750", "想 and 要", "2:42"]
       - ["SdKPiutySgQ", "想 and 觉得: two ways to say think", "1:24"]
   - id: "measure-words"
     title: "Measure Words"
     color: "sage"
-    note: "One measure word per video, with 10 examples"
     list: "PLJudLOzKqp1o"
     tracks:
+      - ["Y1pP5w9FuOk", "How to choose and remember measure words", "11:52", "wide"]
       - ["RHAqF_yD-Qo", "条 or 根: are they interchangeable?", "2:26"]
       - ["CWQjkO4ZR4g", "Same water, different measure words", "1:09"]
       - ["T6hkRWwsYDQ", "块 kuài", "1:05"]
@@ -99,9 +94,9 @@ playlists:
   - id: "one-character"
     title: "One Character, Many Words"
     color: "plum"
-    note: "10 everyday words from each character"
     list: "PLDTghNTlPMGg"
     tracks:
+      - ["29wqSRKNClg", "白: six meanings beyond white", "9:09", "wide"]
       - ["xi0vdIX90kQ", "打 dǎ", ""]
       - ["WJeTXaj4r4M", "包 bāo", ""]
       - ["40nUQ3Nb2bY", "白 bái", ""]
@@ -111,7 +106,6 @@ playlists:
   - id: "particles"
     title: "Sentence-Final Particles"
     color: "ivory"
-    note: "吧, 呢, 吗, 啊, 了 and 的"
     list: "PLyJnr8GbPbRdidr8IWDIiFUyXd0YhLOtw"
     tracks:
       - ["X9J2ET8QxpY", "4 ways to use 吧", ""]
@@ -123,7 +117,6 @@ playlists:
   - id: "idioms"
     title: "Animal Idioms"
     color: "pine"
-    note: "10 illustrated stories"
     list: "PLFcBntdu5-GY"
     tracks:
       - ["RKqafcvlwS0", "画蛇添足: don't overdo it", ""]

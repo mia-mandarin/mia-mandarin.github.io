@@ -4,65 +4,46 @@
 
 {{ define "main" }}
 {{- $d := hugo.Data.site -}}
-{{- $contents := dict
-    "videos" (dict "prefix" "playlist-" "items" $d.playlists)
-    "tools" (dict "prefix" "tool-" "items" $d.homepage_tools)
-    "private" (dict "prefix" "lessons-" "items" $d.homepage_lessons) -}}
-<section class="hero is-intro">
-    <div class="wrap">
-        <div class="hero-text">
-            <h1>{{ $d.hero.title }}</h1>
-            <a class="btn btn-primary" href="#videos">Start learning</a>
-        </div>
-        <ul class="shelf">
-            {{ range $i, $b := $d.hero.books }}
-            {{ $c := index $contents .section }}
-            <li class="book cloth-{{ .color }}{{ if not $i }} is-active{{ end }}" style="--h: {{ .h }}; --thick: {{ .t }}; --i: {{ $i }}">
-                <button class="book-open" type="button" aria-expanded="false" aria-controls="book-{{ .section }}" aria-label="{{ .title }}: open contents"></button>
-                <div class="volume">
-                    <div class="spine" aria-hidden="true"><b lang="zh-Hans">{{ .hanzi }}</b><span>{{ .title }}</span></div>
-                    <div class="top" aria-hidden="true"></div>
-                    <nav class="leaf" id="book-{{ .section }}" aria-label="{{ .title }}">
-                        <a class="leaf-title" href="#{{ .section }}">{{ .title }}</a>
-                        <ul>{{ range $c.items }}<li><a href="#{{ $c.prefix }}{{ .id }}">{{ .title }}</a></li>{{ end }}</ul>
-                        <button class="book-close" type="button">Close</button>
-                    </nav>
-                    <div class="cover" aria-hidden="true">
-                        <div class="front"><div class="frame"><strong>{{ .title }}</strong><b lang="zh-Hans">{{ .hanzi }}</b><span class="gloss"><i lang="zh-Latn">{{ .pinyin }}</i> {{ .meaning }}</span></div></div>
-                        <div class="inside"></div>
-                    </div>
-                </div>
-            </li>
-            {{ end }}
-        </ul>
-    </div>
-    <div class="board"></div>
+<section class="hero">
+    <h1 class="wrap">{{ $d.hero.title }}</h1>
+    <nav class="strings" aria-label="Sections">
+        {{ range $d.hero.directory }}<a href="#{{ .section }}"><span class="wrap">{{ .title }}<svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 3v17M5 13.5l7 7 7-7"/></svg></span><svg class="string" aria-hidden="true"><path d="M0 20H9999"/></svg></a>
+        {{ end }}
+    </nav>
 </section>
 
-<section class="section slider" id="videos">
-    {{ partial "section-tabs.html" (dict "title" "100+ free video lessons" "items" $d.playlists "prefix" "playlist-" "link" (dict "url" (printf "%s/playlists" $d.brand.socials.youtube) "name" "All playlists on YouTube")) }}
-    <div class="slides">
-        {{ range $d.playlists }}
-        {{ $wide := .wide }}
-        <article class="slide disc-slide cloth-{{ .color }}" id="playlist-{{ .id }}">
-            <div class="album{{ if .wide }} is-wide{{ end }}" aria-hidden="true">
-                <div class="disc"><div class="disc-face"></div></div>
-                <div class="case">
-                    <strong>{{ .title }}</strong>
-                    <img src="{{ printf "/images/videos/%s.jpg" (index .tracks 0 0) | relURL }}" alt="" loading="lazy">
+<section class="section videos" id="videos">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>100+ free video lessons</h2>
+            <a class="text-link" href="{{ $d.brand.socials.youtube }}/playlists">All playlists on YouTube</a>
+        </div>
+        <div class="cabinet">
+            <div class="cab-top"></div>
+            {{ range $n, $p := $d.playlists }}
+            <div class="drawer cloth-{{ .color }}{{ if not $n }} is-open{{ end }}" id="playlist-{{ .id }}" style="--n: {{ $n }}">
+                <div class="drawer-in" id="cds-{{ .id }}">
+                    <ul class="rack" aria-label="{{ .title }}">
+                        {{ range $i, $t := .tracks }}
+                        {{ $wide := gt (len $t) 3 }}
+                        <li><a class="cd{{ if $wide }} is-wide{{ end }}" href="{{ printf (cond $wide "https://www.youtube.com/watch?v=%s" "https://www.youtube.com/shorts/%s") (index $t 0) }}" data-video-id="{{ index $t 0 }}"{{ if not $wide }} data-tall{{ end }} aria-label="{{ index $t 1 }}" draggable="false">
+                            <span class="disc"></span>
+                            <span class="spine"><i>{{ index $t 1 }}</i></span>
+                            <span class="face"><span class="insert"><b>{{ index $t 1 }}</b>{{ with index $t 2 }}<time>{{ . }}</time>{{ end }}<img src="{{ printf "/images/videos/%s.jpg" (index $t 0) | relURL }}" alt="" loading="lazy" draggable="false"></span><i class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+                        </a></li>
+                        {{ end }}
+                        <li><a class="cd" href="https://www.youtube.com/playlist?list={{ .list }}" aria-label="{{ .title }}: full playlist on YouTube" draggable="false">
+                            <span class="disc"></span>
+                            <span class="spine"><i>Full playlist</i></span>
+                            <span class="face"><span class="insert"><b>Full playlist</b><span class="quad{{ if lt (len .tracks) 4 }} is-pair{{ end }}">{{ range first 4 .tracks }}<img src="{{ printf "/images/videos/%s.jpg" (index . 0) | relURL }}" alt="" loading="lazy" draggable="false">{{ end }}</span></span><i class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+                        </a></li>
+                    </ul>
                 </div>
+                <h3><button class="drawer-front" type="button" aria-expanded="{{ if $n }}false{{ else }}true{{ end }}" aria-controls="cds-{{ .id }}"><span>{{ .title }}</span></button></h3>
             </div>
-            <div class="slide-text">
-                <h3>{{ .title }}</h3>
-                <p>{{ .note }}</p>
-                <ol class="tracks">
-                    {{ range .tracks }}<li><a href="{{ printf (cond (eq $wide true) "https://www.youtube.com/watch?v=%s" "https://www.youtube.com/shorts/%s") (index . 0) }}" data-video-id="{{ index . 0 }}"{{ if not $wide }} data-tall{{ end }} data-cover="{{ printf "/images/videos/%s.jpg" (index . 0) | relURL }}"><span>{{ index . 1 }}</span>{{ with index . 2 }}<time>{{ . }}</time>{{ end }}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></a></li>
-                    {{ end }}
-                </ol>
-                <a class="text-link" href="https://www.youtube.com/playlist?list={{ .list }}">Full playlist on YouTube</a>
-            </div>
-        </article>
-        {{ end }}
+            {{ end }}
+            <div class="cab-base"></div>
+        </div>
     </div>
 </section>
 

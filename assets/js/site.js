@@ -17,42 +17,156 @@
     window.matchMedia("(min-width: 1001px)").addEventListener("change", function () { menu.open = false; });
 })();
 
-// Homepage bookshelf: point at a book to see its cover, click to open it on its contents page.
+// Homepage directory: each line is a string that quivers when the pointer crosses it.
 (function () {
-    var hero = document.querySelector(".hero");
-    var shelf = document.querySelector(".shelf");
-    if (!shelf) { return; }
-    var books = shelf.querySelectorAll(".book");
-    var timer;
-    var show = function (book, open) {
-        clearTimeout(timer);
-        hero.classList.remove("is-intro");
-        shelf.classList.toggle("has-open", !!open);
-        books.forEach(function (b) {
-            var on = b === book;
-            b.classList.toggle("is-active", on);
-            b.classList.toggle("is-open", on && !!open);
-            b.querySelector(".book-open").setAttribute("aria-expanded", String(on && !!open));
+    var nav = document.querySelector(".strings");
+    if (!nav || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    var strings = Array.from(nav.querySelectorAll(".string")).map(function (svg, i) {
+        return { svg: svg, path: svg.firstElementChild, x: 0, amp: 0, start: 0, hz: 7 + i * 2 };
+    });
+    var running = false;
+    var frame = function (now) {
+        running = false;
+        strings.forEach(function (s) {
+            if (!s.amp) { return; }
+            var t = (now - s.start) / 1000;
+            var y = s.amp * Math.exp(-2.6 * t) * Math.cos(2 * Math.PI * s.hz * t);
+            var w = s.svg.clientWidth;
+            if (t > 1.8) { s.amp = 0; y = 0; } else { running = true; }
+            // Bent at the point of contact, still at both ends.
+            s.path.setAttribute("d", y ? "M0 20C" + s.x * 0.5 + " 20 " + s.x * 0.7 + " " + (20 + y) + " " + s.x + " " + (20 + y) + "S" + (s.x + (w - s.x) * 0.5) + " 20 " + w + " 20" : "M0 20H9999");
+        });
+        if (running) { requestAnimationFrame(frame); }
+    };
+    var pluck = function (s, x, amp) {
+        s.x = x; s.amp = amp; s.start = performance.now();
+        if (!running) { running = true; requestAnimationFrame(frame); }
+    };
+    var last = null;
+    nav.addEventListener("pointermove", function (e) {
+        strings.forEach(function (s) {
+            var y = s.svg.getBoundingClientRect().top + 20;
+            if (last !== null && (last - y) * (e.clientY - y) <= 0 && last !== e.clientY) {
+                pluck(s, e.clientX, Math.sign(e.clientY - last) * Math.min(15, 6 + Math.abs(e.clientY - last) * 0.6));
+            }
+        });
+        last = e.clientY;
+    });
+    nav.addEventListener("pointerleave", function () { last = null; });
+    nav.addEventListener("focusin", function (e) {
+        var i = Array.from(nav.children).indexOf(e.target);
+        if (i >= 0 && e.target.matches(":focus-visible")) { pluck(strings[i], 240, 8); }
+    });
+    strings.forEach(function (s, i) { setTimeout(function () { pluck(s, s.svg.clientWidth * (0.3 + i * 0.2), 9); }, 700 + i * 170); });
+})();
+
+// Video cabinet: one drawer open at a time. The CD being pointed at turns to face front; clicking it plays.
+var openDrawer = (function () {
+    var cabinet = document.querySelector(".cabinet");
+    if (!cabinet) { return function () { return false; }; }
+    var drawers = Array.from(cabinet.querySelectorAll(".drawer")).map(function (el) {
+        return { el: el, rack: el.querySelector(".rack"), items: Array.from(el.querySelectorAll(".rack > li")), button: el.querySelector(".drawer-front"), box: el.querySelector(".drawer-in"), at: 0 };
+    });
+    cabinet.classList.add("is-live");
+
+    // Where every CD stands while number d.at faces front.
+    var plan = function (d) {
+        var style = getComputedStyle(d.rack);
+        var width = d.rack.clientWidth;
+        var cd = d.items[0].offsetWidth;
+        var n = d.items.length;
+        var gap = parseFloat(style.getPropertyValue("--gap")) * cd;
+        var peek = parseFloat(style.getPropertyValue("--peek")) * cd;
+        var side = cd * 0.66;
+        var edge = cd * 0.09;
+        var flat = cd + peek + gap;
+        var most = cd * 0.62;
+        var pitch = Math.min(most, (width - 2 * edge - flat - side) / (n - 2));
+        var least = cd * 0.3;
+        var slide = pitch < least;
+        if (slide) { pitch = least; }
+        var total = (n - 1) * pitch + flat + (d.at === n - 1 ? 0 : side - pitch);
+        var left = slide ? Math.max(width - total - edge, Math.min(edge, (width - cd) / 2 - d.at * pitch)) : (width - total) / 2;
+        return { left: left, pitch: pitch, flat: flat, gap: gap, slide: slide };
+    };
+    var x = function (p, at, i) { return p.left + i * p.pitch + (i > at ? p.flat - p.pitch : i === at ? p.gap * 0.5 : 0); };
+    var place = function (d) {
+        var p = plan(d);
+        d.items.forEach(function (li, i) {
+            li.style.setProperty("--x", x(p, d.at, i) + "px");
+            li.classList.toggle("is-front", i === d.at);
         });
     };
-    setTimeout(function () { hero.classList.remove("is-intro"); }, 2200);
-    books.forEach(function (book) {
-        var opener = book.querySelector(".book-open");
-        var close = function () { show(book); opener.focus({ preventScroll: true }); };
-        book.addEventListener("pointerenter", function (e) {
-            if (e.pointerType !== "mouse" || shelf.classList.contains("has-open")) { return; }
-            clearTimeout(timer);
-            timer = setTimeout(show, 70, book);
+    var turn = function (d, i) {
+        i = Math.max(0, Math.min(d.items.length - 1, i));
+        if (i !== d.at) { d.at = i; place(d); }
+    };
+    // Which CD is under the pointer once everything has settled, so moving CDs never flicker.
+    var under = function (d, clientX) {
+        var p = plan(d);
+        var at = clientX - d.rack.getBoundingClientRect().left;
+        for (var i = d.items.length - 1; i > 0; i--) { if (at >= x(p, d.at, i)) { break; } }
+        return i;
+    };
+    var settle;
+    var show = function (d, on) {
+        // Opening and closing keep one steady pace; the class also lets the CDs rise one after another.
+        cabinet.classList.add("is-moving");
+        clearTimeout(settle);
+        settle = setTimeout(function () { cabinet.classList.remove("is-moving"); }, 1400);
+        drawers.forEach(function (o) {
+            var open = o === d && on;
+            o.el.classList.toggle("is-open", open);
+            o.button.setAttribute("aria-expanded", String(open));
+            o.box.inert = !open;
         });
-        book.addEventListener("pointerleave", function () { clearTimeout(timer); });
-        opener.addEventListener("focus", function () {
-            if (opener.matches(":focus-visible") && !shelf.classList.contains("has-open")) { show(book); }
+    };
+
+    drawers.forEach(function (d) {
+        var touch = false;
+        var startX = 0;
+        var startAt = 0;
+        var moved = false;
+        d.items.forEach(function (li, i) { li.style.setProperty("--i", i); });
+        place(d);
+        d.button.addEventListener("click", function () { show(d, !d.el.classList.contains("is-open")); });
+        d.rack.addEventListener("pointermove", function (e) {
+            if (e.pointerType === "mouse") { turn(d, under(d, e.clientX)); return; }
+            if (!e.isPrimary || Math.abs(e.clientX - startX) < 8) { return; }
+            moved = true;
+            turn(d, startAt + Math.round((startX - e.clientX) / 62));
         });
-        opener.addEventListener("click", function () { show(book, !book.classList.contains("is-open")); });
-        book.querySelector(".cover").addEventListener("click", close);
-        book.querySelector(".book-close").addEventListener("click", close);
-        book.addEventListener("keydown", function (e) { if (e.key === "Escape" && book.classList.contains("is-open")) { close(); } });
+        d.rack.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; startX = e.clientX; startAt = d.at; moved = false; });
+        d.rack.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) { turn(d, d.items.indexOf(e.target.closest("li"))); } });
+        // With a finger, the first tap turns a CD to the front and the next one plays it.
+        d.rack.addEventListener("click", function (e) {
+            var i = d.items.indexOf(e.target.closest("li"));
+            if (e.detail && touch && (moved || i !== d.at)) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!moved && i >= 0) { turn(d, i); }
+            }
+        });
+        d.rack.addEventListener("keydown", function (e) {
+            var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            var next = step && d.items[d.at + step];
+            if (next) { e.preventDefault(); turn(d, d.at + step); next.firstElementChild.focus({ preventScroll: true }); }
+        });
     });
+    show(drawers[0], true);
+    new ResizeObserver(function () {
+        cabinet.classList.add("is-resizing");
+        drawers.forEach(place);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { cabinet.classList.remove("is-resizing"); }); });
+    }).observe(cabinet);
+
+    return function (id) {
+        var d = drawers.find(function (o) { return o.el.id === id; });
+        if (!d) { return false; }
+        show(d, true);
+        document.getElementById("videos").scrollIntoView();
+        return true;
+    };
 })();
 
 // Sideways sections: tabs, arrows and links from anywhere on the page bring the right slide into view.
@@ -94,6 +208,7 @@
     if (!sliders.length) { return; }
 
     var open = function (id, link) {
+        if (openDrawer(id)) { return true; }
         return sliders.some(function (s) {
             var i = s.slides.findIndex(function (el) { return el.id === id; });
             if (i < 0) { return false; }
@@ -115,14 +230,6 @@
     });
     if (location.hash) { open(location.hash.slice(1)); }
     window.addEventListener("hashchange", function () { open(location.hash.slice(1)); });
-
-    // Pointing at a video puts its cover on the case.
-    document.querySelectorAll(".tracks").forEach(function (list) {
-        var art = list.closest(".slide").querySelector(".case img");
-        var swap = function (e) { var a = e.target.closest("[data-cover]"); if (a) { art.src = a.dataset.cover; } };
-        list.addEventListener("pointerover", swap);
-        list.addEventListener("focusin", swap);
-    });
 })();
 
 // Video links play on the page; YouTube loads only then. Without JS they open YouTube.
@@ -136,7 +243,7 @@
         e.preventDefault();
         var frame = document.createElement("iframe");
         frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(link.dataset.videoId) + "?autoplay=1&playsinline=1&rel=0";
-        frame.title = link.textContent.trim() || "Video";
+        frame.title = link.getAttribute("aria-label") || link.textContent.trim();
         frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allowFullscreen = true;
