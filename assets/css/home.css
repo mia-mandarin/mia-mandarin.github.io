@@ -1,45 +1,40 @@
-/* Header shares the hero's celadon ground until the page scrolls */
-.is-home .site-header:not(.is-scrolled):not(:has(.menu[open])) { background: var(--celadon); }
-
-/* The hero's directory already lists the sections, so the header adds them only once it is out of sight. */
-.is-home .header-nav .to-section { transition: opacity 0.3s, visibility 0.3s; }
-.is-home .site-header:not(.is-past-hero) .header-nav .to-section { opacity: 0; visibility: hidden; }
-
-/* Hero: the title beside a directory set in ruled columns, like a page of an old Chinese book. Each rule is a string, heavy to fine. */
-.is-home main { background: linear-gradient(var(--celadon), #dfe8e3 900px); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(1.5rem, 4vw, 4rem); min-height: min(calc(100svh - 76px), 860px); }
-.hero h1 { align-self: end; font-family: var(--font-display); font-weight: 400; font-size: clamp(4rem, 8.6vw, 8.4rem); line-height: 0.92; letter-spacing: -0.035em; padding-bottom: clamp(2rem, 6svh, 3.75rem); }
-.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.columns a { position: relative; display: flex; flex-direction: column; padding: clamp(2rem, 6svh, 3.75rem) 1.4rem; color: var(--ink); text-decoration: none; transition: color 0.45s; }
-.columns a::before { content: ""; position: absolute; inset: 0; background: var(--accent-dark); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
-.columns a > span, .down { position: relative; }
-.hanzi { align-self: flex-start; font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 400; font-size: clamp(2.6rem, 4.6vw, 4.5rem); line-height: 1; color: var(--accent-dark); transition: color 0.45s; }
-.hanzi .py { display: grid; gap: 0.16em; }
-.hanzi ruby { display: grid; justify-items: center; }
-.hanzi rt { order: -1; font: 400 0.29em/1.3 var(--font-display); }
-.name { margin-top: auto; font-family: var(--font-display); font-size: clamp(1.4rem, 2.1vw, 2rem); line-height: 1.05; min-height: 2.1em; display: flex; align-items: flex-end; }
-.down { width: 1.7rem; margin: 1rem 0 0 -0.25rem; color: var(--accent); transition: transform 0.45s, color 0.45s; }
-.string { position: absolute; z-index: 1; left: -20px; top: 0; width: 40px; height: 100%; clip-path: inset(0 -20px); overflow: visible; pointer-events: none; }
-.string path { fill: none; stroke: var(--accent-dark); stroke-width: 3.5; }
-.columns a:nth-child(2) .string path { stroke-width: 2; }
-.columns a:nth-child(3) .string path { stroke-width: 1; }
-@media (hover: hover) {
-    .columns a:hover { color: var(--paper); }
-    .columns a:hover::before { transform: none; }
-    .columns a:hover .hanzi, .columns a:hover .down { color: var(--celadon); }
-    .columns a:hover .down { transform: translateY(6px); }
-}
-.columns a:active { color: var(--paper); }
-.columns a:active::before { transform: none; }
-.columns a:active .hanzi, .columns a:active .down { color: var(--celadon); }
-.columns a:focus-visible { outline-offset: -6px; }
+/* Opening: clips from the course, darkened, behind its title. The header lies over them until the page scrolls. */
+.is-home .site-header { margin-bottom: -77px; }
+.is-home .site-header:not(.is-past-hero):not(:has(.menu[open])) { background: none; border-color: transparent; }
+.is-home .site-header:not(.is-past-hero):not(:has(.menu[open])) :is(.brand, .menu summary, .header-nav a:not(.btn)) { color: #fff; }
+.is-home .site-header:not(.is-past-hero):not(:has(.menu[open])) .header-nav a:not(.btn):hover { color: var(--celadon) !important; }
+.is-home .site-header:not(.is-past-hero) .header-nav .after-hero { display: none; }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: min(100svh, 1000px); background: #22322f; color: #fff; }
+.hero-film { position: absolute; inset: 0; z-index: -1; }
+.hero-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s; }
+.hero-film video.is-on { opacity: 1; }
+.hero-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(22 36 33 / 0.55), transparent 25%), linear-gradient(80deg, rgb(20 38 34 / 0.55), transparent 75%), rgb(20 38 34 / 0.64); }
+.hero-in { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2.5rem, 9svh, 6rem); padding-top: 110px; padding-bottom: clamp(1.5rem, 4svh, 2.5rem); }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.9rem, 11.2vw, 11.5rem); line-height: 0.88; letter-spacing: -0.035em; margin-left: -0.04em; }
+.hero-text p { margin-top: 1.5rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+.hero-play { margin-top: 1.75rem; min-height: 56px; padding-inline: 1.9rem; background: #fbfcfa; color: var(--accent-dark); font-size: 1.05rem; }
+.hero-play:hover { background: var(--celadon); }
+.hero-play svg { width: 1.2rem; margin-left: -0.2rem; }
+.hero :focus-visible { outline-color: #fff; }
+.hero-lessons { display: flex; align-items: flex-end; gap: 1.5rem; }
+.hero-lessons ol { flex: 1; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: clamp(1rem, 3vw, 2.5rem); }
+.hero-lessons li { --p: 0; position: relative; border-top: 1px solid rgb(255 255 255 / 0.45); }
+.hero-lessons li::before { content: ""; position: absolute; left: 0; top: -2px; width: 100%; height: 3px; background: #fff; transform: scaleX(var(--p)); transform-origin: 0 0; transition: transform 0.3s linear; }
+.hero-lessons a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 1.25rem; padding: 0.9rem 0; color: #fff; text-decoration: none; }
+.hero-lessons .n { font-weight: 600; }
+.hero-lessons .t { font-variant-numeric: tabular-nums; }
+.hero-lessons a:hover span:nth-child(2) { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.hero-pause { flex: none; width: 48px; height: 48px; display: grid; place-items: center; background: none; border: 0; color: #fff; cursor: pointer; }
+.hero-pause[hidden] { display: none; }
+.hero-pause svg { width: 22px; }
+.hero-pause .i-play, .hero-pause.is-paused .i-pause { display: none; }
+.hero-pause.is-paused .i-play { display: block; }
+@media (max-width: 1000px) { .is-home .site-header { margin-bottom: -69px; } }
 @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; min-height: calc(100svh - 68px); }
-    .hero h1 { font-size: min(19.5vw, 8rem); padding-block: 2.25rem 2rem; }
-    .columns a { padding: 1.5rem 0.5rem 1.5rem 0.9rem; }
-    .hanzi { font-size: clamp(2.4rem, 12vw, 4rem); }
-    .hanzi rt { font-size: 0.34em; }
-    .name { font-size: clamp(1.2rem, 5.2vw, 1.8rem); }
+    .hero h1 { font-size: min(21vw, 9rem); }
+    .hero-lessons { gap: 0.5rem; }
+    .hero-lessons ol { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .hero-lessons a { grid-template-columns: 4.6rem minmax(0, 1fr) auto; gap: 0 0.5rem; font-size: 0.95rem; }
 }
 
 /* Sideways sections: tabs and arrows above a native scroller */

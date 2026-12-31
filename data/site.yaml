@@ -17,9 +17,9 @@ brand:
     tiktok: "https://www.tiktok.com/@miazhaomandarin"
 
 nav:
-  - { name: "Video Lessons", url: "/#videos", in_hero: true }
-  - { name: "Tools", url: "/#tools", in_hero: true }
-  - { name: "Private Lessons", url: "/lessons/", in_hero: true }
+  - { name: "Video Lessons", url: "/#videos" }
+  - { name: "Tools", url: "/#tools" }
+  - { name: "Private Lessons", url: "/lessons/" }
   - { name: "About", url: "/about/" }
 
 footer:
@@ -80,13 +80,14 @@ pinyin:
   狐假虎威: "hú jiǎ hǔ wēi"
   画龙点睛: "huà lóng diǎn jīng"
 
-# Homepage opening: the title and a short directory. Each entry jumps to its section.
+# Homepage opening. The clips are short, silent, softened cuts from the lessons and play behind the title in turn;
+# "still" is the first frame of the clip.
 hero:
-  title: "Mandarin, well taught."
-  directory:
-    - { title: "Video Lessons", hanzi: "视频课", section: "videos" }
-    - { title: "Tools", hanzi: "工具", section: "tools" }
-    - { title: "Private Lessons", hanzi: "一对一", section: "private" }
+  title: "Chinese from Scratch"
+  text: "A free video course for complete beginners, taught in English."
+  lessons:
+    - { video: "UAr274jpBXk", title: "Pinyin and your first 6 vowels", length: "23:47", clip: "/videos/hero-lesson-1.mp4", still: "/images/home/hero-lesson-1.webp" }
+    - { video: "ETSHhb9x2sw", title: "Mandarin tones and how they change", length: "36:36", clip: "/videos/hero-lesson-2.mp4", still: "/images/home/hero-lesson-2.webp" }
 
 # Video playlists on the homepage, one drawer each. "list" is the YouTube playlist ID.
 # tracks: [YouTube video ID, title, length], one CD each. Each needs a cover at static/images/videos/<video ID>.jpg.

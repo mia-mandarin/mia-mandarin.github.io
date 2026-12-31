@@ -4,12 +4,25 @@
 
 {{ define "main" }}
 {{- $d := hugo.Data.site -}}
-<section class="hero wrap">
-    <h1>{{ $d.hero.title }}</h1>
-    <nav class="columns" aria-label="Sections">
-        {{ range $d.hero.directory }}<a href="#{{ .section }}"><svg class="string" aria-hidden="true"><path d="M20 0V9999"/></svg><span class="hanzi" aria-hidden="true">{{ partial "pinyin.html" .hanzi }}</span><span class="name">{{ .title }}</span><svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 3v17M5 13.5l7 7 7-7"/></svg></a>
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-film" aria-hidden="true">
+        {{ range $i, $l := $d.hero.lessons }}<video muted playsinline preload="none" poster="{{ $l.still | relURL }}" data-src="{{ $l.clip | relURL }}?v={{ readFile (printf "static%s" $l.clip) | md5 | truncate 8 "" }}"{{ if not $i }} class="is-on"{{ end }}></video>
         {{ end }}
-    </nav>
+    </div>
+    <div class="wrap hero-in">
+        <div class="hero-text">
+            <h1 id="hero-title">{{ $d.hero.title }}</h1>
+            <p>{{ $d.hero.text }}</p>
+            {{ with index $d.hero.lessons 0 }}<a class="btn hero-play" href="https://www.youtube.com/watch?v={{ .video }}" data-video-id="{{ .video }}" aria-label="Watch lesson 1: {{ .title }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Watch lesson 1</a>{{ end }}
+        </div>
+        <div class="hero-lessons">
+            <ol>
+                {{ range $i, $l := $d.hero.lessons }}<li{{ if not $i }} class="is-on"{{ end }}><a href="https://www.youtube.com/watch?v={{ $l.video }}" data-video-id="{{ $l.video }}" aria-label="Watch lesson {{ add $i 1 }}: {{ $l.title }}"><span class="n">Lesson {{ add $i 1 }}</span><span>{{ $l.title }}</span><span class="t">{{ $l.length }}</span></a></li>
+                {{ end }}
+            </ol>
+            <button type="button" class="hero-pause" aria-label="Pause background video" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+        </div>
+    </div>
 </section>
 
 <section class="section videos" id="videos">
@@ -21,7 +34,7 @@
         <div class="cabinet">
             <div class="cab-top"></div>
             {{ range $n, $p := $d.playlists }}
-            <div class="drawer cloth-{{ .color }}{{ if not $n }} is-open{{ end }}" id="playlist-{{ .id }}" style="--n: {{ $n }}">
+            <div class="drawer cloth-{{ .color }}{{ if eq $n 1 }} is-open{{ end }}" id="playlist-{{ .id }}" style="--n: {{ $n }}">
                 <div class="drawer-in" id="cds-{{ .id }}">
                     <ul class="rack" aria-label="{{ .title }}">
                         {{ $spines := .spines }}{{ range $i, $t := .tracks }}
@@ -39,7 +52,7 @@
                         </a></li>
                     </ul>
                 </div>
-                <h3><button class="drawer-front" type="button" aria-expanded="{{ if $n }}false{{ else }}true{{ end }}" aria-controls="cds-{{ .id }}"><span>{{ .title }}</span></button></h3>
+                <h3><button class="drawer-front" type="button" aria-expanded="{{ eq $n 1 }}" aria-controls="cds-{{ .id }}"><span>{{ .title }}</span></button></h3>
             </div>
             {{ end }}
             <div class="cab-base"></div>

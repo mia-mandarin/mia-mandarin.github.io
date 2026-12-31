@@ -26,48 +26,50 @@ document.querySelectorAll('a[href^="http"]:not([data-video-id])').forEach(functi
     window.matchMedia("(min-width: 1001px)").addEventListener("change", function () { menu.open = false; });
 })();
 
-// Homepage directory: each rule is a string that quivers when the pointer crosses it.
+// Homepage opening: the lesson clips play in turn behind the title, each fading into the next.
 (function () {
-    var nav = document.querySelector(".columns");
-    if (!nav || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-    var strings = Array.from(nav.querySelectorAll(".string")).map(function (svg, i) {
-        return { svg: svg, path: svg.firstElementChild, y: 0, amp: 0, start: 0, hz: 7 + i * 2 };
-    });
-    var running = false;
-    var frame = function (now) {
-        running = false;
-        strings.forEach(function (s) {
-            if (!s.amp) { return; }
-            var t = (now - s.start) / 1000;
-            var x = s.amp * Math.exp(-2.6 * t) * Math.cos(2 * Math.PI * s.hz * t);
-            var h = s.svg.clientHeight;
-            if (t > 1.8) { s.amp = 0; x = 0; } else { running = true; }
-            // Bent at the point of contact, still at both ends.
-            s.path.setAttribute("d", x ? "M20 0C20 " + s.y * 0.5 + " " + (20 + x) + " " + s.y * 0.7 + " " + (20 + x) + " " + s.y + "S20 " + (s.y + (h - s.y) * 0.5) + " 20 " + h : "M20 0V9999");
-        });
-        if (running) { requestAnimationFrame(frame); }
+    var hero = document.querySelector(".hero");
+    if (!hero) { return; }
+    var clips = Array.from(hero.querySelectorAll("video"));
+    var items = Array.from(hero.querySelectorAll(".hero-lessons li"));
+    var button = hero.querySelector(".hero-pause");
+    var player = document.querySelector(".player");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+    var at = 0, paused = false, visible = true;
+    if (still) { return; }
+
+    var load = function (v) { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; } };
+    var run = function () {
+        if (paused || !visible || document.hidden || player.open) { clips.forEach(function (v) { v.pause(); }); return; }
+        load(clips[at]);
+        clips[at].play().then(function () { button.hidden = false; }).catch(function () {});
     };
-    var pluck = function (s, y, amp) {
-        s.y = y; s.amp = amp; s.start = performance.now();
-        if (!running) { running = true; requestAnimationFrame(frame); }
+    var next = function () {
+        at = (at + 1) % clips.length;
+        load(clips[at]);
+        clips[at].currentTime = 0;
+        clips.forEach(function (v, i) { v.classList.toggle("is-on", i === at); });
+        items.forEach(function (li, i) { li.classList.toggle("is-on", i === at); li.style.setProperty("--p", 0); });
+        run();
     };
-    var last = null;
-    nav.addEventListener("pointermove", function (e) {
-        strings.forEach(function (s) {
-            var box = s.svg.getBoundingClientRect();
-            var x = box.left + 20;
-            if (last !== null && (last - x) * (e.clientX - x) <= 0 && last !== e.clientX) {
-                pluck(s, e.clientY - box.top, Math.sign(e.clientX - last) * Math.min(13, 6 + Math.abs(e.clientX - last) * 0.5));
-            }
+    clips.forEach(function (v, i) {
+        v.addEventListener("timeupdate", function () {
+            if (i !== at || !v.duration) { return; }
+            items[i].style.setProperty("--p", v.currentTime / v.duration);
+            // The next clip is fetched only when this one is well under way.
+            if (v.duration - v.currentTime < 10) { load(clips[(i + 1) % clips.length]); }
         });
-        last = e.clientX;
+        v.addEventListener("ended", function () { if (i === at) { next(); } });
     });
-    nav.addEventListener("pointerleave", function () { last = null; });
-    nav.addEventListener("focusin", function (e) {
-        var i = Array.from(nav.children).indexOf(e.target);
-        if (i >= 0 && e.target.matches(":focus-visible")) { pluck(strings[i], 240, 8); }
+    button.addEventListener("click", function () {
+        paused = !paused;
+        button.classList.toggle("is-paused", paused);
+        button.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
+        run();
     });
-    strings.forEach(function (s, i) { setTimeout(function () { pluck(s, s.svg.clientHeight * (0.3 + i * 0.2), 9); }, 700 + i * 170); });
+    new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; run(); }).observe(hero);
+    document.addEventListener("visibilitychange", run);
+    new MutationObserver(run).observe(player, { attributes: true, attributeFilter: ["open"] });
 })();
 
 // Video cabinet: one drawer open at a time. The CD being pointed at turns to face front; clicking it plays.
@@ -167,7 +169,7 @@ var openDrawer = (function () {
             if (next) { e.preventDefault(); turn(d, d.at + step); next.firstElementChild.focus({ preventScroll: true }); }
         });
     });
-    show(drawers[0]);
+    show(drawers.find(function (d) { return d.el.classList.contains("is-open"); }) || drawers[0]);
     new ResizeObserver(function () {
         cabinet.classList.add("is-resizing");
         drawers.forEach(place);

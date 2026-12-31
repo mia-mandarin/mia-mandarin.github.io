@@ -19,7 +19,7 @@
 </header>
 {{- define "nav-links" -}}
 {{- $path := .page.RelPermalink -}}
-{{ range .links }}<a href="{{ .url | relURL }}"{{ if .in_hero }} class="to-section"{{ end }}{{ if eq (.url | relURL) $path }} aria-current="page"{{ end }}>{{ .name }}</a>
+{{ range .links }}<a href="{{ .url | relURL }}"{{ if eq (.url | relURL) $path }} aria-current="page"{{ end }}>{{ .name }}</a>
 {{ end }}<a href="{{ "/portal/" | relURL }}" data-mia-account>Sign in</a>
-<a href="{{ "/#videos" | relURL }}" class="btn btn-primary">Start learning</a>
+<a href="{{ "/#videos" | relURL }}" class="btn btn-primary after-hero">Start learning</a>
 {{- end -}}
