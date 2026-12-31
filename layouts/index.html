@@ -5,19 +5,16 @@
 {{ define "main" }}
 {{- $d := hugo.Data.site -}}
 <section class="hero">
-    <h1><span class="wrap">{{ $d.hero.title }}</span></h1>
-    {{/* Pitch contours on the five-level tone scale: 55, 35, 214, 51. */}}
-    <div class="tones">
-        {{ range $i, $t := $d.hero.tones }}
-        <a class="tone" href="{{ $t.url | relURL }}" style="--i: {{ $i }}">
-            <span class="tone-chart" aria-hidden="true">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                    {{ range (slice 4 27 50 73 96) }}<line x1="0" x2="100" y1="{{ . }}" y2="{{ . }}"/>{{ end }}
-                </svg>
-                <svg class="contour" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="{{ $t.contour }}"/></svg>
-            </span>
-            <span class="tone-label">{{ $t.name }} <i lang="zh-Latn" aria-hidden="true">{{ $t.syllable }}</i></span>
-        </a>
+    <div class="wrap">
+        <div class="hero-text">
+            <h1>{{ $d.hero.title }}</h1>
+            <a class="btn btn-primary" href="{{ "/courses/" | relURL }}">Start learning</a>
+        </div>
+        {{ with $d.hero.character }}
+        <div class="leaf">
+            <div class="leaf-main"><b lang="zh-Hans">{{ .hanzi }}</b><p><i lang="zh-Latn">{{ .pinyin }}</i>{{ .meaning }}</p></div>
+            <ul>{{ range .words }}<li><span lang="zh-Hans">{{ index . 0 }}</span><small>{{ index . 1 }}</small></li>{{ end }}</ul>
+        </div>
         {{ end }}
     </div>
 </section>

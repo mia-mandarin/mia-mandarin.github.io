@@ -40,14 +40,14 @@ footer:
       - { name: "Instagram", url: "https://www.instagram.com/miazhaomandarin" }
       - { name: "TikTok", url: "https://www.tiktok.com/@miazhaomandarin" }
 
-# Homepage opening. Each product line carries one of the four tones, drawn on the five-level pitch chart.
+# Homepage opening: one character, its meaning, and words built from it.
 hero:
   title: "Made for Mandarin."
-  tones:
-    - { name: "Courses", syllable: "mā", url: "/courses/", contour: "M22 4 L88 4" }
-    - { name: "Tools", syllable: "má", url: "/tools/", contour: "M14 50 C40 46 62 28 86 4" }
-    - { name: "For teachers", syllable: "mǎ", url: "/teachers/", contour: "M14 73 C30 92 40 96 48 96 C62 96 74 62 86 27" }
-    - { name: "Private lessons", syllable: "mà", url: "/lessons/", contour: "M14 4 C40 22 64 58 86 96" }
+  character:
+    hanzi: "文"
+    pinyin: "wén"
+    meaning: "writing, language, culture"
+    words: [["中文", "Chinese"], ["文字", "script"], ["文化", "culture"]]
 
 pinyin_sample: [["学", "xué"], ["中", "zhōng"], ["文", "wén"], ["很", "hěn"], ["有", "yǒu"], ["趣", "qù"]]
 word_sample: [["电影", "movie"], ["电话", "phone"], ["电脑", "computer"]]
