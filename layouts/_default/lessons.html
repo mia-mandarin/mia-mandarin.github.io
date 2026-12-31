@@ -70,7 +70,7 @@
     </div>
 </section>
 
-{{- $reviews := (where site.AllPages "Section" "reviews").ByDate.Reverse -}}
+{{- $reviews := (where site.RegularPages "Section" "reviews").ByDate.Reverse -}}
 {{- $reviews = where $reviews "Params.reviewer" "ne" nil }}
 <section class="section wrap" id="reviews">
     <div class="section-head"><h2>Student reviews</h2></div>
