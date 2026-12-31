@@ -32,10 +32,10 @@
                             <span class="face"><span class="insert"><b>{{ index $t 1 }}</b>{{ with index $t 2 }}<time>{{ . }}</time>{{ end }}<img src="{{ printf "/images/videos/%s.jpg" (index $t 0) | relURL }}" alt="" loading="lazy" draggable="false"></span><i class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
                         </a></li>
                         {{ end }}
-                        <li><a class="cd" href="https://www.youtube.com/playlist?list={{ .list }}" aria-label="{{ .title }}: full playlist on YouTube" draggable="false">
+                        <li><a class="cd is-set" href="https://www.youtube.com/playlist?list={{ .list }}" aria-label="{{ .title }}: full playlist on YouTube" draggable="false">
                             <span class="disc"></span>
                             <span class="spine"><i>Full playlist</i></span>
-                            <span class="face"><span class="insert"><b>Full playlist</b><span class="quad{{ if lt (len .tracks) 4 }} is-pair{{ end }}">{{ range first 4 .tracks }}<img src="{{ printf "/images/videos/%s.jpg" (index . 0) | relURL }}" alt="" loading="lazy" draggable="false">{{ end }}</span></span><i class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+                            <span class="face"><span class="insert"><b>{{ .title }}</b><em>Full playlist</em></span><i class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
                         </a></li>
                     </ul>
                 </div>

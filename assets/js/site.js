@@ -110,7 +110,7 @@ var openDrawer = (function () {
     };
     var settle;
     var show = function (d, on) {
-        // Opening and closing keep one steady pace; the class also lets the CDs rise one after another.
+        // While anything opens, the drawer closing keeps the same pace.
         cabinet.classList.add("is-moving");
         clearTimeout(settle);
         settle = setTimeout(function () { cabinet.classList.remove("is-moving"); }, 1400);
@@ -127,7 +127,6 @@ var openDrawer = (function () {
         var startX = 0;
         var startAt = 0;
         var moved = false;
-        d.items.forEach(function (li, i) { li.style.setProperty("--i", i); });
         place(d);
         d.button.addEventListener("click", function () { show(d, !d.el.classList.contains("is-open")); });
         d.rack.addEventListener("pointermove", function (e) {
