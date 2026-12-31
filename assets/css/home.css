@@ -68,7 +68,7 @@
 .cloth-ochre { --cloth: #9a6f49; --foil: #fdf4e2; }
 .cloth-plum { --cloth: #74555b; --foil: #f7e8dc; }
 .cloth-sage { --cloth: #71897b; --foil: #fbf8ec; }
-.cabinet { --units: 13.08; --deep: 3.46; --high: 2.95; --wood: url("/images/cabinet/closed.webp"); --felt: url("/images/cabinet/open.webp"); --tall: 4.067; --post: 0.4; --peek-out: 0.16; --ease: cubic-bezier(0.3, 0.7, 0.2, 1); --glide: cubic-bezier(0.5, 0.02, 0.12, 1); --pull: 0.95s; position: relative; container-type: inline-size; }
+.cabinet { --units: 13.08; --deep: 3.46; --high: 2.95; --wood: url("/images/cabinet/closed.webp"); --felt: url("/images/cabinet/open.webp"); --tall: 4.067; --post: 0.4; --peek-out: 0.32; --ease: cubic-bezier(0.3, 0.7, 0.2, 1); --glide: cubic-bezier(0.5, 0.02, 0.12, 1); --pull: 0.95s; position: relative; container-type: inline-size; }
 .cabinet::before { content: ""; position: absolute; inset: 2% calc(15% / var(--units)) 0.5%; box-shadow: 0 26px 46px 4px rgb(50 36 20 / 0.38); }
 .cabinet > * { --u: calc(100cqw / var(--units)); position: relative; }
 .cab-top, .cab-base, .drawer-front, .drawer::before { background: var(--wood) 0 calc(var(--y) * var(--u) * -1) / 100% auto no-repeat; }
@@ -85,19 +85,22 @@
 .drawer-front::after { content: ""; position: absolute; inset: 0 calc(0.4 * var(--u)); background: #ffdca0; mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.25s; }
 .drawer:not(.is-open) .drawer-front:hover::after { opacity: 0.3; }
 .drawer-front:focus-visible { outline: 3px solid #f0d9a0; outline-offset: -5px; }
-/* The nameplate stays where it is and its CDs come out below it, so a title always stands over its own videos. Every drawer sits above the next, so the order never changes mid-movement. */
+/* The drawer that is out hangs forward and shades the one below it. Every drawer always sits above the next, so the order never changes mid-movement. */
 .drawer { z-index: calc(9 - var(--n)); transition: margin-bottom var(--pull) var(--glide); }
-.drawer-in { position: relative; height: 0; margin-inline: calc(0.14 * var(--u)); display: flex; align-items: flex-start; overflow: hidden; background: var(--felt) 0 0 / 100% auto no-repeat #140b06; transition: height var(--pull) var(--glide); }
+.drawer::after { content: ""; position: absolute; z-index: 2; top: 100%; left: calc(var(--post) * var(--u)); right: calc(var(--post) * var(--u)); height: calc(0.5 * var(--u)); background: linear-gradient(rgb(12 6 2 / 0.75), transparent); opacity: 0; transition: opacity var(--pull) var(--glide); pointer-events: none; }
+.drawer-in { position: relative; height: 0; margin-inline: calc(0.14 * var(--u)); display: flex; align-items: flex-end; overflow: hidden; background: var(--felt) 0 calc(100% + (var(--tall) - var(--deep)) * var(--u)) / 100% auto no-repeat #140b06; transition: height var(--pull) var(--glide); }
 /* Shadow the cabinet throws into the drawer, whatever its position */
 .drawer-in::before { content: ""; position: absolute; z-index: 1; inset: 0 calc((var(--post) - 0.14) * var(--u)) auto; height: calc(0.34 * var(--u)); background: linear-gradient(rgb(6 4 2 / 0.92), transparent); pointer-events: none; }
 .is-open .drawer-in { height: calc(var(--deep) * var(--u)); }
+.drawer.is-open::after { opacity: 1; }
 /* Pointed at, a closed drawer eases out a little. It passes over its neighbour, so nothing else moves. */
 @media (hover: hover) and (pointer: fine) {
-    .drawer:not(.is-open), .drawer:not(.is-open) .drawer-in { transition-duration: 0.5s; transition-timing-function: cubic-bezier(0.25, 0.8, 0.3, 1); }
+    .drawer:not(.is-open), .drawer:not(.is-open) .drawer-in, .drawer:not(.is-open)::after { transition-duration: 0.5s; transition-timing-function: cubic-bezier(0.25, 0.8, 0.3, 1); }
     /* While one drawer opens, the one closing keeps the same pace. */
-    .is-moving .drawer.drawer, .is-moving .drawer.drawer .drawer-in { transition-duration: var(--pull); transition-timing-function: var(--glide); }
+    .is-moving .drawer.drawer, .is-moving .drawer.drawer .drawer-in, .is-moving .drawer.drawer::after { transition-duration: var(--pull); transition-timing-function: var(--glide); }
     .drawer:not(.is-open):hover { margin-bottom: calc(var(--peek-out) * var(--u) * -1); }
     .drawer:not(.is-open):hover .drawer-in { height: calc(var(--peek-out) * var(--u)); }
+    .drawer:not(.is-open):hover::after { opacity: 0.8; }
 }
 .drawer:not(.is-open):has(:focus-visible) { margin-bottom: calc(var(--peek-out) * var(--u) * -1); }
 .drawer:not(.is-open):has(:focus-visible) .drawer-in { height: calc(var(--peek-out) * var(--u)); }
