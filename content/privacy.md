@@ -1,11 +1,11 @@
 ---
 title: "Privacy Policy"
-description: "How Mia Zhao Mandarin collects, uses and protects your personal information."
+description: "How Mia Zhao collects, uses and protects your personal information."
 layout: "legal"
 lastmod: 2026-12-10
 ---
 
-This policy explains what personal information Mia Zhao Mandarin ("we", "us") collects when you use miazhao.com, the student portal and the lesson booking system, and what we do with it. We are a small online Mandarin teaching business based in Canada.
+This policy explains what personal information Mia Zhao ("we", "us") collects when you use miazhao.com, the student portal and the lesson booking system, and what we do with it. We are a small online Mandarin teaching business based in Canada.
 
 If you have any question about this policy or your information, email [mia@miazhao.com](mailto:mia@miazhao.com).
 

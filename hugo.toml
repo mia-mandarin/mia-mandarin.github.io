@@ -1,6 +1,6 @@
 baseURL = 'https://miazhao.com/'
 locale = 'en-us'
-title = 'Mia Zhao Mandarin'
+title = 'Mia Zhao'
 
 [markup]
   [markup.goldmark]

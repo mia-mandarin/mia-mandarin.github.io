@@ -1,10 +1,10 @@
-# Site content & pricing configuration for Mia Zhao Mandarin
+# Site content & pricing configuration for Mia Zhao
 # Edit this file to update pricing, trial duration, portrait photo, tools, or FAQs
 # without touching any HTML templates.
 
 brand:
   name: "Mia Zhao"
-  description: "Free Mandarin video courses, study tools, and resources for Chinese teachers from Mia Zhao Mandarin."
+  description: "Free Mandarin video courses, study tools, and resources for Chinese teachers from Mia Zhao."
   chinese_name: "Mingxia"
   role: "Mandarin Teacher"
   location: "Canada"

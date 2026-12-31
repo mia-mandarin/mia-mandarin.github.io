@@ -1,11 +1,11 @@
 ---
 title: "Terms of Service"
-description: "The terms that apply when you book and take lessons with Mia Zhao Mandarin."
+description: "The terms that apply when you book and take lessons with Mia Zhao."
 layout: "legal"
 lastmod: 2026-12-10
 ---
 
-These terms apply when you use miazhao.com, the student portal and the lesson booking system, and when you take lessons with Mia Zhao Mandarin ("we", "us"). By creating an account, booking a lesson or making a purchase, you agree to them.
+These terms apply when you use miazhao.com, the student portal and the lesson booking system, and when you take lessons with Mia Zhao ("we", "us"). By creating an account, booking a lesson or making a purchase, you agree to them.
 
 Questions? Email [mia@miazhao.com](mailto:mia@miazhao.com).
 
