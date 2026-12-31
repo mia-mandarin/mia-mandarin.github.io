@@ -2,7 +2,7 @@
 {{- $links := hugo.Data.site.nav -}}
 <header class="site-header">
     <div class="wrap header-inner">
-        <a href="{{ "/" | relURL }}" class="brand"><img src="{{ "/logo.png" | relURL }}" alt="" width="40" height="40">{{ site.Title }}</a>
+        <a href="{{ "/" | relURL }}" class="brand"><img src="{{ "/logo.png" | relURL }}?v={{ readFile "static/logo.png" | md5 | truncate 8 "" }}" alt="" width="40" height="40">{{ site.Title }}</a>
         <nav class="header-nav" aria-label="Main">
             {{ template "nav-links" (dict "page" $page "links" $links) }}
         </nav>
