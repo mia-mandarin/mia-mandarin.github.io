@@ -263,7 +263,8 @@ var openDrawer = (function () {
     window.addEventListener("hashchange", function () { open(location.hash.slice(1)); });
 })();
 
-// Video links play on the page; YouTube loads only then. Without JS they open YouTube.
+// Video links open on the page; YouTube loads only then. Without JS they open YouTube.
+// No autoplay: YouTube counts a view only when its own play button is pressed.
 (function () {
     var player = document.querySelector(".player");
     if (!player) { return; }
@@ -273,9 +274,9 @@ var openDrawer = (function () {
         if (!link || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
         e.preventDefault();
         var frame = document.createElement("iframe");
-        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(link.dataset.videoId) + "?autoplay=1&playsinline=1&rel=0";
+        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(link.dataset.videoId) + "?playsinline=1&rel=0";
         frame.title = link.getAttribute("aria-label") || link.textContent.trim();
-        frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+        frame.allow = "encrypted-media; fullscreen; picture-in-picture";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allowFullscreen = true;
         box.replaceChildren(frame);
