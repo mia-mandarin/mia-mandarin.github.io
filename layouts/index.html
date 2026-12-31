@@ -35,6 +35,7 @@
             <div class="cab-top"></div>
             {{ range $n, $p := $d.playlists }}
             <div class="drawer cloth-{{ .color }}{{ if eq $n 1 }} is-open{{ end }}" id="playlist-{{ .id }}" style="--n: {{ $n }}">
+                <h3><button class="drawer-front" type="button" aria-expanded="{{ eq $n 1 }}" aria-controls="cds-{{ .id }}"><span>{{ .title }}</span></button></h3>
                 <div class="drawer-in" id="cds-{{ .id }}">
                     <ul class="rack" aria-label="{{ .title }}">
                         {{ $spines := .spines }}{{ range $i, $t := .tracks }}
@@ -52,7 +53,6 @@
                         </a></li>
                     </ul>
                 </div>
-                <h3><button class="drawer-front" type="button" aria-expanded="{{ eq $n 1 }}" aria-controls="cds-{{ .id }}"><span>{{ .title }}</span></button></h3>
             </div>
             {{ end }}
             <div class="cab-base"></div>
