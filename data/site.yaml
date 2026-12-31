@@ -17,22 +17,21 @@ brand:
     tiktok: "https://www.tiktok.com/@miazhaomandarin"
 
 nav:
-  - { name: "Courses", url: "/courses/" }
-  - { name: "Tools", url: "/tools/" }
-  - { name: "For Teachers", url: "/teachers/" }
+  - { name: "Video Lessons", url: "/#videos" }
+  - { name: "Tools", url: "/#tools" }
   - { name: "Private Lessons", url: "/lessons/" }
   - { name: "About", url: "/about/" }
 
 footer:
   - title: "Learn"
     links:
-      - { name: "Video courses", url: "/courses/" }
+      - { name: "Video lessons", url: "/#videos" }
       - { name: "Vocabulary", url: "https://words.miazhao.com/" }
       - { name: "Private lessons", url: "/lessons/" }
   - title: "Teach"
     links:
-      - { name: "For teachers", url: "/teachers/" }
       - { name: "Pinyin Tool", url: "/pinyin/" }
+      - { name: "MiaRecorder", url: "/#tool-miarecorder" }
   - title: "Company"
     links:
       - { name: "About", url: "/about/" }
@@ -40,96 +39,151 @@ footer:
       - { name: "Instagram", url: "https://www.instagram.com/miazhaomandarin" }
       - { name: "TikTok", url: "https://www.tiktok.com/@miazhaomandarin" }
 
-# Homepage opening: a bookshelf. Each book opens a section of the homepage.
-# "url" is the section it leads to, "h" its height (100 = tallest), "t" its thickness, "contents" the page inside.
+# Homepage opening: a bookshelf. Clicking a book opens it; its contents page lists the items of the matching
+# homepage section (videos: "playlists" below, tools: "homepage_tools", private: "homepage_lessons").
+# "h" is the book's height (100 = tallest), "t" its thickness.
 hero:
   title: "Made for Mandarin."
   books:
-    - title: "Video Courses"
-      hanzi: "课"
-      pinyin: "kè"
-      meaning: "lesson"
-      url: "#courses"
-      color: "pine"
-      h: 100
-      t: 20
-      contents: ["Chinese from Scratch", "Pronunciation Tips", "Beginner Grammar", "Measure Words", "Animal Idioms"]
-    - title: "Pinyin Tool"
-      hanzi: "音"
-      pinyin: "yīn"
-      meaning: "sound"
-      url: "#pinyin"
-      color: "ivory"
-      h: 91
-      t: 16
-      contents: ["Paste text or open a Word file", "Add pinyin", "Export to PDF or Word"]
-    - title: "Vocabulary"
-      hanzi: "词"
-      pinyin: "cí"
-      meaning: "word"
-      url: "#words"
-      color: "indigo"
-      h: 96
-      t: 18
-      contents: ["电影 movie", "电话 phone", "电脑 computer"]
-    - title: "For Teachers"
-      hanzi: "教"
-      pinyin: "jiāo"
-      meaning: "to teach"
-      url: "#teachers"
-      color: "ochre"
-      h: 88
-      t: 17
-      contents: ["Annotate reading texts", "Export handouts", "Find words by character"]
-    - title: "Private Lessons"
-      hanzi: "谈"
-      pinyin: "tán"
-      meaning: "to talk"
-      url: "#private"
-      color: "plum"
-      h: 94
-      t: 18
-      contents: ["Trial lesson", "One-on-one lessons"]
+    - { title: "Video Lessons", hanzi: "看", pinyin: "kàn", meaning: "to watch", section: "videos", color: "pine", h: 100, t: 25 }
+    - { title: "Tools", hanzi: "用", pinyin: "yòng", meaning: "to use", section: "tools", color: "ivory", h: 90, t: 18 }
+    - { title: "Private Lessons", hanzi: "课", pinyin: "kè", meaning: "lesson", section: "private", color: "indigo", h: 95, t: 21 }
 
-pinyin_sample: [["学", "xué"], ["中", "zhōng"], ["文", "wén"], ["很", "hěn"], ["有", "yǒu"], ["趣", "qù"]]
-word_sample: [["电影", "movie"], ["电话", "phone"], ["电脑", "computer"]]
+# Video playlists on the homepage, one disc each. "list" is the YouTube playlist ID.
+# tracks: [YouTube video ID, title, length]. Each needs a cover at static/images/videos/<video ID>.jpg.
+# "wide: true" marks playlists whose covers are 16:9 instead of 9:16.
+playlists:
+  - id: "scratch"
+    title: "Chinese from Scratch"
+    hanzi: "始"
+    color: "pine"
+    note: "Full lessons for complete beginners"
+    list: "PLTEDalr_CQbo"
+    wide: true
+    tracks:
+      - ["UAr274jpBXk", "Pinyin and your first 6 vowels", "23:47"]
+      - ["ETSHhb9x2sw", "Mandarin tones and how they change in real speech", "36:36"]
+  - id: "pronunciation"
+    title: "Pronunciation Tips"
+    hanzi: "声"
+    color: "indigo"
+    note: "Shorts, about a minute each"
+    list: "PLyJnr8GbPbRcS0gEHm7EX-pYlXdqp03vD"
+    tracks:
+      - ["JvtEP5Yjf8w", "i, u and ü", ""]
+      - ["UC4M1gxxaVs", "How to pronounce e", ""]
+      - ["SB6G_PvkSm8", "Third tone, part 1: nǐ hǎo", ""]
+      - ["Z0Z_d7UxxQc", "Third tone, part 2", ""]
+      - ["8cVJQnjIa0I", "The neutral tone", ""]
+      - ["Mdh-fW4GlDA", "How to pronounce 不", ""]
+  - id: "grammar"
+    title: "Beginner Grammar"
+    hanzi: "语"
+    color: "ochre"
+    note: "HSK 1–2"
+    list: "PLPGSqmnFmAE0"
+    tracks:
+      - ["AKlcQ_7WxAA", "会, 能 and 可以: three ways to say can", "1:45"]
+      - ["o296-NRUM38", "不 and 没", "3:00"]
+      - ["g3Tdz7lK88U", "会 and 要: talking about the future", "2:37"]
+      - ["4RMLUf33750", "想 and 要", "2:42"]
+      - ["SdKPiutySgQ", "想 and 觉得: two ways to say think", "1:24"]
+  - id: "measure-words"
+    title: "Measure Words"
+    hanzi: "量"
+    color: "sage"
+    note: "One measure word per video, with 10 examples"
+    list: "PLJudLOzKqp1o"
+    tracks:
+      - ["RHAqF_yD-Qo", "条 or 根: are they interchangeable?", "2:26"]
+      - ["CWQjkO4ZR4g", "Same water, different measure words", "1:09"]
+      - ["T6hkRWwsYDQ", "块 kuài", "1:05"]
+      - ["6Orsm2xJpxI", "片 piàn", "1:04"]
+      - ["yMlgBMw56DI", "张 zhāng", "1:01"]
+  - id: "one-character"
+    title: "One Character, Many Words"
+    hanzi: "字"
+    color: "plum"
+    note: "10 everyday words from each character"
+    list: "PLDTghNTlPMGg"
+    tracks:
+      - ["xi0vdIX90kQ", "打 dǎ", ""]
+      - ["WJeTXaj4r4M", "包 bāo", ""]
+      - ["40nUQ3Nb2bY", "白 bái", ""]
+      - ["OGmtHM1MEWQ", "爱 ài", ""]
+      - ["ATvUPzoFoHo", "发 fā", ""]
+      - ["x6emAcbEU4Y", "开 kāi", ""]
+  - id: "particles"
+    title: "Sentence-Final Particles"
+    hanzi: "吧"
+    color: "ivory"
+    note: "吧, 呢, 吗, 啊, 了 and 的"
+    list: "PLyJnr8GbPbRdidr8IWDIiFUyXd0YhLOtw"
+    tracks:
+      - ["X9J2ET8QxpY", "4 ways to use 吧", ""]
+      - ["RVw7IvxQkUc", "6 ways to use 呢", ""]
+      - ["fGofSvCOlSs", "How to answer 吗 questions", ""]
+      - ["eQbAQtUr_20", "What 啊 adds to a sentence", ""]
+      - ["V_JBw_Wa_Sw", "10 useful phrases with 了", ""]
+      - ["3VDmtQsMLR4", "的 at the end of a sentence", ""]
+  - id: "idioms"
+    title: "Animal Idioms"
+    hanzi: "龙"
+    color: "pine"
+    note: "10 illustrated stories"
+    list: "PLFcBntdu5-GY"
+    tracks:
+      - ["RKqafcvlwS0", "画蛇添足: don't overdo it", ""]
+      - ["z_aLYMbxa4o", "守株待兔: don't just wait for luck", ""]
+      - ["r2MteE3O6zY", "井底之蛙: don't be narrow-minded", ""]
+      - ["N6MRKJqc-a0", "叶公好龙: do you really like it?", ""]
+      - ["xSsJQcFWx8U", "狐假虎威: borrowed power", ""]
+      - ["gWdBVQkf4t8", "画龙点睛: the finishing touch", ""]
 
-# Covers fanned out behind the first lesson on the homepage (x: position, y: height, r: angle, z: layer).
-deck:
-  - { cover: "/images/courses/idioms.jpg", x: -43, y: 5, r: -9, z: 1 }
-  - { cover: "/images/courses/water.jpg", x: -34, y: -3, r: -5, z: 2 }
-  - { cover: "/images/courses/one-character.jpg", x: -25, y: 4, r: -2, z: 3 }
-  - { cover: "/images/courses/measure-words.jpg", x: 25, y: -4, r: 2, z: 3 }
-  - { cover: "/images/courses/pronunciation.jpg", x: 34, y: 3, r: 5, z: 2 }
-  - { cover: "/images/courses/fox.jpg", x: 43, y: -3, r: 9, z: 1 }
-  - { cover: "/images/courses/dragon.jpg", x: -12, y: -13, r: -2, z: 4 }
-  - { cover: "/images/courses/pian.jpg", x: 12, y: -13, r: 2, z: 4 }
+# Tools on the homepage. Tools without a "url" show as coming soon.
+homepage_tools:
+  - id: "pinyin"
+    title: "Pinyin Tool"
+    summary: "Turns Chinese text into a reading page with pinyin above every character."
+    image: "/images/tools/pinyin.jpg"
+    url: "/pinyin/"
+    cta: "Open Pinyin Tool"
+    features:
+      - "Chooses the reading of 多音字 from context; click any pinyin to correct it"
+      - "Annotates Word documents as well as pasted text"
+      - "Translates text and collects word lists"
+    learners: "Read texts above your level."
+    teachers: "Prepare handouts and export them to PDF or Word."
+  - id: "vocabulary"
+    title: "One Character, Many Words"
+    summary: "A vocabulary explorer that shows how one character builds many everyday words."
+    image: "/images/tools/words.jpg"
+    url: "https://words.miazhao.com/"
+    cta: "Open vocabulary explorer"
+    features:
+      - "Search by character, pinyin or English"
+      - "See what each part of a word means"
+      - "Watch a short video for each character"
+    learners: "Grow your vocabulary from characters you know."
+    teachers: "Find example words and a video for a character you are teaching."
+  - id: "miaspeak"
+    title: "MiaSpeak"
+    summary: "Pronunciation assessment for Mandarin."
+    sketch: "tones"
+    learners: "Check your pronunciation between lessons."
+  - id: "miarecorder"
+    title: "MiaRecorder"
+    summary: "Lesson recording for Chinese teachers, on Mac."
+    sketch: "wave"
+    teachers: "Record the audio of your online lessons."
 
-# The lead video on the homepage. "video" is the YouTube video ID.
-lead_lesson:
-  title: "Chinese from Scratch, Lesson 1: Pinyin and your first 6 vowels"
-  video: "UAr274jpBXk"
-  duration: "24 min"
-  cover: "/images/courses/chinese-from-scratch.jpg"
-
-# Free video courses. "playlist" is the YouTube playlist ID; "home: true" also shows it on the homepage.
-courses:
-  - title: "Pronunciation Tips"
-    playlist: "PLyJnr8GbPbRcS0gEHm7EX-pYlXdqp03vD"
-    cover: "/images/courses/pronunciation.jpg"
-    home: true
-  - title: "Beginner Grammar, HSK 1–2"
-    playlist: "PLPGSqmnFmAE0"
-    cover: "/images/courses/grammar.jpg"
-    home: true
-  - title: "Chinese Measure Words"
-    playlist: "PLJudLOzKqp1o"
-    cover: "/images/courses/measure-words.jpg"
-    home: true
-  - title: "One Character, Many Words"
-    playlist: "PLDTghNTlPMGg"
-    cover: "/images/courses/one-character.jpg"
-    home: true
+# Private lessons on the homepage: the three panels of the section.
+homepage_lessons:
+  - { id: "meet-mia", title: "Meet Mia" }
+  - { id: "prices", title: "Lessons and prices" }
+  - { id: "reviews", title: "Student reviews" }
+# File names in content/reviews shown on the homepage.
+homepage_reviews: ["vinod-2025-09-24", "erica-2026-06-12", "aileen-2025-11-27"]
 
 stats:
   years: "5+"
@@ -219,7 +273,7 @@ pricing:
     title: "Learn with a partner or friend."
     note: "Shared 50-minute online sessions for two learners."
     # Write e.g. "$XX / session" or "$XX / person", or leave "" to hide the figure.
-    price: "CAD$70"
+    price: "CAD$89"
     price_label: "per 50-min lesson for two"
     # Per-lesson price on a lesson plan (filled in from the booking system); leave "" to hide the line.
     plan_price: "CAD$69"

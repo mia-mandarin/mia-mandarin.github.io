@@ -17,68 +17,136 @@
     window.matchMedia("(min-width: 1001px)").addEventListener("change", function () { menu.open = false; });
 })();
 
-// Homepage bookshelf: point at a book to see its cover, click to open it and go to its section.
+// Homepage bookshelf: point at a book to see its cover, click to open it on its contents page.
 (function () {
     var hero = document.querySelector(".hero");
-    var books = document.querySelectorAll(".book");
-    if (!books.length) { return; }
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var shelf = document.querySelector(".shelf");
+    if (!shelf) { return; }
+    var books = shelf.querySelectorAll(".book");
     var timer;
-    var show = function (book) {
+    var show = function (book, open) {
+        clearTimeout(timer);
         hero.classList.remove("is-intro");
-        books.forEach(function (b) { b.classList.toggle("is-active", b === book); });
+        shelf.classList.toggle("has-open", !!open);
+        books.forEach(function (b) {
+            var on = b === book;
+            b.classList.toggle("is-active", on);
+            b.classList.toggle("is-open", on && !!open);
+            b.querySelector(".book-open").setAttribute("aria-expanded", String(on && !!open));
+        });
     };
     setTimeout(function () { hero.classList.remove("is-intro"); }, 2200);
     books.forEach(function (book) {
-        var link = book.querySelector("a");
-        var touch = false;
+        var opener = book.querySelector(".book-open");
+        var close = function () { show(book); opener.focus({ preventScroll: true }); };
         book.addEventListener("pointerenter", function (e) {
-            if (e.pointerType !== "mouse") { return; }
+            if (e.pointerType !== "mouse" || shelf.classList.contains("has-open")) { return; }
             clearTimeout(timer);
             timer = setTimeout(show, 70, book);
         });
         book.addEventListener("pointerleave", function () { clearTimeout(timer); });
-        link.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; });
-        link.addEventListener("focus", function () { if (link.matches(":focus-visible")) { show(book); } });
-        link.addEventListener("click", function (e) {
-            if (e.metaKey || e.ctrlKey || e.shiftKey) { return; }
-            // On touch screens the first tap turns the book, the second opens it.
-            if (touch && !book.classList.contains("is-active")) { e.preventDefault(); touch = false; show(book); return; }
-            show(book);
-            if (still.matches) { return; }
-            e.preventDefault();
-            if (book.classList.contains("is-opening")) { return; }
-            book.classList.add("is-opening");
-            setTimeout(function () {
-                var target = document.querySelector(link.getAttribute("href"));
-                target.scrollIntoView();
-                target.setAttribute("tabindex", "-1");
-                target.focus({ preventScroll: true });
-                try { history.pushState(null, "", link.getAttribute("href")); } catch (err) {}
-            }, 1050);
-            setTimeout(function () { book.classList.remove("is-opening"); }, 2200);
+        opener.addEventListener("focus", function () {
+            if (opener.matches(":focus-visible") && !shelf.classList.contains("has-open")) { show(book); }
         });
+        opener.addEventListener("click", function () { show(book, !book.classList.contains("is-open")); });
+        book.querySelector(".cover").addEventListener("click", close);
+        book.querySelector(".book-close").addEventListener("click", close);
+        book.addEventListener("keydown", function (e) { if (e.key === "Escape" && book.classList.contains("is-open")) { close(); } });
     });
 })();
 
-// Video covers: YouTube loads only when the visitor presses play. Without JS the cover links to YouTube.
-document.querySelectorAll("a[data-video-id]").forEach(function (cover) {
-    cover.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) { return; }
+// Sideways sections: tabs, arrows and links from anywhere on the page bring the right slide into view.
+(function () {
+    var sliders = [];
+    document.querySelectorAll(".slider").forEach(function (section) {
+        var track = section.querySelector(".slides");
+        var slides = Array.from(track.children);
+        var tabs = Array.from(section.querySelectorAll(".tabs a"));
+        var arrows = section.querySelectorAll("[data-step]");
+        var index = 0;
+        var fit = function () {
+            track.style.height = window.innerWidth <= 860 ? slides[index].offsetHeight + parseFloat(getComputedStyle(track).paddingTop) + 24 + "px" : "";
+        };
+        var mark = function (i) {
+            index = i;
+            slides.forEach(function (s, n) { s.classList.toggle("is-current", n === i); s.inert = n !== i; });
+            tabs.forEach(function (t, n) { if (n === i) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); } });
+            arrows[0].disabled = i === 0;
+            arrows[1].disabled = i === slides.length - 1;
+            var bar = tabs[i].parentElement;
+            bar.scrollTo({ left: tabs[i].offsetLeft - bar.offsetLeft - 24, behavior: "smooth" });
+            fit();
+        };
+        var go = function (i, behavior) {
+            track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: behavior || "auto" });
+        };
+        var nearest = function () {
+            var x = track.scrollLeft + slides[0].offsetLeft;
+            return slides.reduce(function (best, s, n) { return Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x) ? n : best; }, 0);
+        };
+        track.addEventListener("scroll", function () { var n = nearest(); if (n !== index) { mark(n); } }, { passive: true });
+        arrows.forEach(function (b) { b.addEventListener("click", function () { go(Math.max(0, Math.min(slides.length - 1, index + Number(b.dataset.step)))); }); });
+        window.addEventListener("resize", function () { go(index, "instant"); fit(); });
+        new ResizeObserver(fit).observe(slides[0]);
+        mark(0);
+        sliders.push({ section: section, slides: slides, tabs: tabs, go: go });
+    });
+    if (!sliders.length) { return; }
+
+    var open = function (id, link) {
+        return sliders.some(function (s) {
+            var i = s.slides.findIndex(function (el) { return el.id === id; });
+            if (i < 0) { return false; }
+            var fromTab = link && s.tabs.indexOf(link) !== -1;
+            // From elsewhere on the page the section turns to its slide once it is in view.
+            if (!fromTab) { s.section.scrollIntoView(); }
+            setTimeout(function () { s.go(i); }, fromTab || !link ? 0 : 650);
+            return true;
+        });
+    };
+    document.addEventListener("click", function (e) {
+        var link = e.target.closest('a[href*="#"]');
+        if (!link || link.pathname !== location.pathname || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
+        var id = link.hash.slice(1);
+        if (id && open(id, link)) {
+            e.preventDefault();
+            try { history.replaceState(null, "", link.hash); } catch (err) {}
+        }
+    });
+    if (location.hash) { open(location.hash.slice(1)); }
+    window.addEventListener("hashchange", function () { open(location.hash.slice(1)); });
+
+    // Pointing at a video puts its cover on the case.
+    document.querySelectorAll(".tracks").forEach(function (list) {
+        var art = list.closest(".slide").querySelector(".case img");
+        var swap = function (e) { var a = e.target.closest("[data-cover]"); if (a) { art.src = a.dataset.cover; } };
+        list.addEventListener("pointerover", swap);
+        list.addEventListener("focusin", swap);
+    });
+})();
+
+// Video links play on the page; YouTube loads only then. Without JS they open YouTube.
+(function () {
+    var player = document.querySelector(".player");
+    if (!player) { return; }
+    var box = player.querySelector("div");
+    document.addEventListener("click", function (e) {
+        var link = e.target.closest("a[data-video-id]");
+        if (!link || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
         e.preventDefault();
-        var box = document.createElement("div");
-        box.className = cover.className + " is-playing";
         var frame = document.createElement("iframe");
-        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(cover.dataset.videoId) + "?autoplay=1&playsinline=1&rel=0";
-        frame.title = cover.dataset.videoTitle || "Video";
+        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(link.dataset.videoId) + "?autoplay=1&playsinline=1&rel=0";
+        frame.title = link.textContent.trim() || "Video";
         frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allowFullscreen = true;
-        box.appendChild(frame);
-        cover.replaceWith(box);
-        frame.focus();
+        box.replaceChildren(frame);
+        player.classList.toggle("is-tall", "tall" in link.dataset);
+        player.showModal();
     });
-});
+    player.addEventListener("close", function () { box.replaceChildren(); });
+    player.addEventListener("click", function (e) { if (e.target === player || e.target.closest(".player-close")) { player.close(); } });
+})();
 
 // Signed-in students see their account and remaining credits in place of "Sign in".
 (function () {

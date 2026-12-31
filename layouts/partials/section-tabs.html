@@ -1,0 +1,16 @@
+{{- /* Heading row of a sideways section: tabs plus previous and next. Call with title, link, items, prefix. */ -}}
+<div class="wrap">
+    <div class="section-head">
+        <h2>{{ .title }}</h2>
+        {{ with .link }}<a class="text-link" href="{{ .url }}">{{ .name }}</a>{{ end }}
+    </div>
+    <div class="tabs-row">
+        <nav class="tabs" aria-label="{{ .title }}">
+            {{ $prefix := .prefix }}{{ range $i, $x := .items }}<a href="#{{ $prefix }}{{ .id }}"{{ if not $i }} aria-current="true"{{ end }}>{{ .title }}</a>{{ end }}
+        </nav>
+        <div class="arrows">
+            <button type="button" data-step="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+            <button type="button" data-step="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </div>
+    </div>
+</div>
