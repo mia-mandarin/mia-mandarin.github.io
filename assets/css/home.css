@@ -63,10 +63,11 @@
 .videos { scroll-margin-top: -20px; background: linear-gradient(var(--paper), var(--silk) 70%); padding-top: clamp(2.5rem, 3.5vw, 3.5rem); }
 .videos .section-head { margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem); }
 .cloth-pine { --cloth: #35594f; --foil: #f0e6cb; }
-.cloth-ivory { --cloth: #d9cfb9; --foil: #2e2d25; }
+.cloth-violet { --cloth: #5e5877; --foil: #f3ecf4; }
 .cloth-indigo { --cloth: #40566a; --foil: #f0eadb; }
 .cloth-ochre { --cloth: #9a6f49; --foil: #fdf4e2; }
 .cloth-plum { --cloth: #74555b; --foil: #f7e8dc; }
+.cloth-olive { --cloth: #757044; --foil: #fbf6df; }
 .cloth-sage { --cloth: #71897b; --foil: #fbf8ec; }
 .cabinet { --units: 13.08; --deep: 3.46; --high: 2.95; --wood: url("/images/cabinet/closed.webp"); --felt: url("/images/cabinet/open.webp"); --tall: 4.067; --post: 0.4; --peek-out: 0.32; --plate: 2.8; --ease: cubic-bezier(0.3, 0.7, 0.2, 1); --glide: cubic-bezier(0.5, 0.02, 0.12, 1); --pull: 0.95s; position: relative; container-type: inline-size; }
 .cabinet::before { content: ""; position: absolute; inset: 2% calc(15% / var(--units)) 0.5%; box-shadow: 0 26px 46px 4px rgb(50 36 20 / 0.38); }

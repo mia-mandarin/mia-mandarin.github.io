@@ -100,14 +100,6 @@ hero:
 # Add "wide" as a fourth value for full-length 16:9 videos; the others are vertical Shorts.
 # The cabinet artwork (static/images/cabinet) has seven drawers, so keep seven playlists here.
 playlists:
-  - id: "scratch"
-    title: "Chinese from Scratch"
-    color: "pine"
-    list: "PLTEDalr_CQbo"
-    spines: ["Pinyin", "Tones"]
-    tracks:
-      - ["UAr274jpBXk", "Pinyin and your first 6 vowels", "23:47", "wide"]
-      - ["ETSHhb9x2sw", "Mandarin tones and how they change in real speech", "36:36", "wide"]
   - id: "pronunciation"
     title: "Pronunciation Tips"
     color: "indigo"
@@ -120,6 +112,14 @@ playlists:
       - ["Z0Z_d7UxxQc", "Third tone, part 2", ""]
       - ["8cVJQnjIa0I", "The neutral tone", ""]
       - ["1KA_3DZFS3M", "How to pronounce 不", ""]
+  - id: "scratch"
+    title: "Chinese from Scratch"
+    color: "pine"
+    list: "PLTEDalr_CQbo"
+    spines: ["Pinyin", "Tones"]
+    tracks:
+      - ["UAr274jpBXk", "Pinyin and your first 6 vowels", "23:47", "wide"]
+      - ["ETSHhb9x2sw", "Mandarin tones and how they change in real speech", "36:36", "wide"]
   - id: "grammar"
     title: "Beginner Grammar"
     color: "ochre"
@@ -158,7 +158,7 @@ playlists:
       - ["x6emAcbEU4Y", "开", ""]
   - id: "particles"
     title: "Sentence-Final Particles"
-    color: "ivory"
+    color: "violet"
     list: "PLyJnr8GbPbRdidr8IWDIiFUyXd0YhLOtw"
     spines: ["吧", "呢", "吗", "啊", "了", "的"]
     tracks:
@@ -170,7 +170,7 @@ playlists:
       - ["3VDmtQsMLR4", "的 at the end of a sentence", ""]
   - id: "idioms"
     title: "Animal Idioms"
-    color: "pine"
+    color: "olive"
     list: "PLFcBntdu5-GY"
     spines: ["画蛇添足", "守株待兔", "井底之蛙", "叶公好龙", "狐假虎威", "画龙点睛"]
     tracks:
