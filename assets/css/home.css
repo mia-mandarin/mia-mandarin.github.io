@@ -1,22 +1,48 @@
 /* Header shares the hero's celadon ground until the page scrolls */
 .is-home .site-header:not(.is-scrolled):not(:has(.menu[open])) { background: var(--celadon); }
 
-/* Hero: the title over a three-line directory. Each line is a string, heavy to fine. */
-.hero { background: linear-gradient(var(--celadon), #dfe8e3); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: min(calc(100svh - 76px), 900px); }
-.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: min(12.1vw, 10.6rem); line-height: 0.95; letter-spacing: -0.035em; padding-block: clamp(2.5rem, 9svh, 6rem) 2rem; text-indent: -0.04em; }
-.strings { padding-bottom: clamp(2.5rem, 7svh, 4.5rem); }
-.strings a { position: relative; display: block; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1; }
-.strings a > .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: clamp(1.4rem, 3.4svh, 2.1rem) 0.62em; }
-.string { position: absolute; left: 0; bottom: -20px; width: 100%; height: 40px; overflow: visible; pointer-events: none; }
+/* The hero's directory already lists the sections, so the header adds them only once it is out of sight. */
+.is-home .header-nav .to-section { transition: opacity 0.3s, visibility 0.3s; }
+.is-home .site-header:not(.is-past-hero) .header-nav .to-section { opacity: 0; visibility: hidden; }
+
+/* Hero: the title beside a directory set in ruled columns, like a page of an old Chinese book. Each rule is a string, heavy to fine. */
+.is-home main { background: linear-gradient(var(--celadon), #dfe8e3 900px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(1.5rem, 4vw, 4rem); min-height: min(calc(100svh - 76px), 860px); }
+.hero h1 { align-self: end; font-family: var(--font-display); font-weight: 400; font-size: clamp(4rem, 8.6vw, 8.4rem); line-height: 0.92; letter-spacing: -0.035em; padding-bottom: clamp(2rem, 6svh, 3.75rem); }
+.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.columns a { position: relative; display: flex; flex-direction: column; padding: clamp(2rem, 6svh, 3.75rem) 1.4rem; color: var(--ink); text-decoration: none; transition: color 0.45s; }
+.columns a::before { content: ""; position: absolute; inset: 0; background: var(--accent-dark); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.py { white-space: nowrap; }
+.py rt { font: 500 0.5em/1.1 var(--font-body); letter-spacing: 0; -webkit-user-select: none; user-select: none; }
+.columns a > span, .down { position: relative; }
+.hanzi { align-self: flex-start; font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 400; font-size: clamp(2.6rem, 4.6vw, 4.5rem); line-height: 1; color: var(--accent-dark); transition: color 0.45s; }
+.hanzi .py { display: grid; gap: 0.16em; }
+.hanzi ruby { display: grid; justify-items: center; }
+.hanzi rt { order: -1; font: 400 0.29em/1.3 var(--font-display); }
+.name { margin-top: auto; font-family: var(--font-display); font-size: clamp(1.4rem, 2.1vw, 2rem); line-height: 1.05; min-height: 2.1em; display: flex; align-items: flex-end; }
+.down { width: 1.7rem; margin: 1rem 0 0 -0.25rem; color: var(--accent); transition: transform 0.45s, color 0.45s; }
+.string { position: absolute; z-index: 1; left: -20px; top: 0; width: 40px; height: 100%; clip-path: inset(0 -20px); overflow: visible; pointer-events: none; }
 .string path { fill: none; stroke: var(--accent-dark); stroke-width: 3.5; }
-.strings a:nth-child(2) .string path { stroke-width: 2; }
-.strings a:nth-child(3) .string path { stroke-width: 1; }
-@media (max-width: 600px) {
-    .hero { min-height: calc(100svh - 68px); }
-    .hero h1 { font-size: 22.6vw; line-height: 0.88; }
+.columns a:nth-child(2) .string path { stroke-width: 2; }
+.columns a:nth-child(3) .string path { stroke-width: 1; }
+@media (hover: hover) {
+    .columns a:hover { color: var(--paper); }
+    .columns a:hover::before { transform: none; }
+    .columns a:hover .hanzi, .columns a:hover .down { color: var(--celadon); }
+    .columns a:hover .down { transform: translateY(6px); }
 }
-.down { width: 0.75em; color: var(--accent); }
-.strings a:focus-visible { outline-offset: -4px; }
+.columns a:active { color: var(--paper); }
+.columns a:active::before { transform: none; }
+.columns a:active .hanzi, .columns a:active .down { color: var(--celadon); }
+.columns a:focus-visible { outline-offset: -6px; }
+@media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; min-height: calc(100svh - 68px); }
+    .hero h1 { font-size: min(19.5vw, 8rem); padding-block: 2.25rem 2rem; }
+    .columns a { padding: 1.5rem 0.5rem 1.5rem 0.9rem; }
+    .hanzi { font-size: clamp(2.4rem, 12vw, 4rem); }
+    .hanzi rt { font-size: 0.34em; }
+    .name { font-size: clamp(1.2rem, 5.2vw, 1.8rem); }
+}
 
 /* Sideways sections: tabs and arrows above a native scroller */
 .slider { overflow: hidden; scroll-margin-top: -30px; padding-block: clamp(3.5rem, 6vw, 5.5rem); }
@@ -59,10 +85,13 @@
 .drawer { --top: calc(0.368 + var(--n) * 0.62); }
 .drawer::before { --y: var(--top); content: ""; display: block; height: calc(0.043 * var(--u)); }
 .drawer h3 { font: inherit; }
+.drawer:not(.is-open) { cursor: pointer; }
+.is-open .drawer-front { cursor: default; }
+.drawer:not(.is-open) .rack { pointer-events: none; }
 .drawer-front { --y: calc(var(--top) + 0.043); position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: calc(0.577 * var(--u)); border: 0; cursor: pointer; color: #2b2217; }
 .drawer-front span { font: 500 calc(0.2 * var(--u))/1 var(--font-display); letter-spacing: 0.005em; padding-top: calc(0.055 * var(--u)); white-space: nowrap; }
 .drawer-front::after { content: ""; position: absolute; inset: 0 calc(0.4 * var(--u)); background: #ffdca0; mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.25s; }
-.drawer-front:hover::after { opacity: 0.3; }
+.drawer:not(.is-open) .drawer-front:hover::after { opacity: 0.3; }
 .drawer-front:focus-visible { outline: 3px solid #f0d9a0; outline-offset: -5px; }
 /* The drawer that is out hangs forward and shades the one below it. Every drawer always sits above the next, so the order never changes mid-movement. */
 .drawer { z-index: calc(9 - var(--n)); transition: margin-bottom var(--pull) var(--glide); }
@@ -108,9 +137,14 @@
 /* Unlit until it turns to the front */
 .face::before { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgb(8 16 14 / 0.05), rgb(8 16 14 / 0.42)); transition: opacity 0.5s; pointer-events: none; }
 .is-front .face::before { opacity: 0; }
-.spine { position: absolute; left: 0; top: 0; width: 9em; height: 100%; display: flex; align-items: center; transform-origin: 0 50%; transform: translateZ(-9em) rotateY(-90deg); background: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 30% 70%, rgb(255 255 255 / 0.35)), var(--cloth); box-shadow: inset 0 0 0 0.3em rgb(255 255 255 / 0.3); }
+.spine { position: absolute; left: 0; top: 0; width: 12em; height: 100%; display: flex; align-items: center; transform-origin: 0 50%; transform: translateZ(-12em) rotateY(-90deg); background: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 30% 70%, rgb(255 255 255 / 0.35)), var(--cloth); box-shadow: inset 0 0 0 0.3em rgb(255 255 255 / 0.3); }
 .spine { writing-mode: vertical-rl; justify-content: flex-start; font-weight: 500; line-height: 1; white-space: nowrap; overflow: hidden; }
-.spine i { font-size: 4.8em; font-style: normal; line-height: 1.6; padding-inline: 1em; }
+.spine i { font: 500 7.6em/1 "EB Garamond", "Noto Serif SC", serif; letter-spacing: 0.02em; padding-inline: 1em; }
+.spine.is-hanzi { writing-mode: horizontal-tb; justify-content: center; align-items: flex-start; }
+.spine.is-hanzi i { display: grid; justify-items: center; gap: 0.2em; padding: 0.7em 0 0; white-space: normal; text-align: center; }
+.spine .py { display: grid; gap: 0.2em; }
+.spine ruby { display: grid; justify-items: center; }
+.spine rt { order: -1; font: 500 0.46em/1.1 var(--font-body); }
 .disc { position: absolute; top: 4%; left: 14%; height: 92%; aspect-ratio: 1; border-radius: 50%; background: url("/images/cabinet/disc.webp") center / 100%; transform: translateZ(-4em); opacity: 0; transition: transform 0.8s var(--ease), opacity 0.15s 0.3s; }
 .is-front .disc { opacity: 1; transform: translate3d(23%, 0, -4em) rotate(50deg); transition: transform 0.9s 0.15s var(--ease), opacity 0.1s; }
 /* Last in each drawer: the complete set, in black lacquer with gold lettering */

@@ -17,9 +17,9 @@ brand:
     tiktok: "https://www.tiktok.com/@miazhaomandarin"
 
 nav:
-  - { name: "Video Lessons", url: "/#videos" }
-  - { name: "Tools", url: "/#tools" }
-  - { name: "Private Lessons", url: "/lessons/" }
+  - { name: "Video Lessons", url: "/#videos", in_hero: true }
+  - { name: "Tools", url: "/#tools", in_hero: true }
+  - { name: "Private Lessons", url: "/lessons/", in_hero: true }
   - { name: "About", url: "/about/" }
 
 footer:
@@ -32,20 +32,60 @@ footer:
     links:
       - { name: "Pinyin Tool", url: "/pinyin/" }
       - { name: "MiaRecorder", url: "/#tool-miarecorder" }
-  - title: "Company"
+  - title: "About"
     links:
       - { name: "About", url: "/about/" }
       - { name: "YouTube", url: "https://www.youtube.com/@miazhaomandarin" }
       - { name: "Instagram", url: "https://www.instagram.com/miazhaomandarin" }
       - { name: "TikTok", url: "https://www.tiktok.com/@miazhaomandarin" }
 
+# Pinyin for every Chinese word on the homepage, one syllable per character. The build stops if one is missing.
+pinyin:
+  视频课: "shì pín kè"
+  工具: "gōng jù"
+  一对一: "yī duì yī"
+  多音字: "duō yīn zì"
+  谢谢老师: "xiè xie lǎo shī"
+  不: "bù"
+  没: "méi"
+  会: "huì"
+  能: "néng"
+  可以: "kě yǐ"
+  要: "yào"
+  想: "xiǎng"
+  觉得: "jué de"
+  条: "tiáo"
+  根: "gēn"
+  水: "shuǐ"
+  块: "kuài"
+  片: "piàn"
+  张: "zhāng"
+  白: "bái"
+  打: "dǎ"
+  包: "bāo"
+  爱: "ài"
+  发: "fā"
+  开: "kāi"
+  吧: "ba"
+  呢: "ne"
+  吗: "ma"
+  啊: "a"
+  了: "le"
+  的: "de"
+  画蛇添足: "huà shé tiān zú"
+  守株待兔: "shǒu zhū dài tù"
+  井底之蛙: "jǐng dǐ zhī wā"
+  叶公好龙: "yè gōng hào lóng"
+  狐假虎威: "hú jiǎ hǔ wēi"
+  画龙点睛: "huà lóng diǎn jīng"
+
 # Homepage opening: the title and a short directory. Each entry jumps to its section.
 hero:
-  title: "Made for Mandarin."
+  title: "Mandarin, well taught."
   directory:
-    - { title: "Video Lessons", section: "videos" }
-    - { title: "Tools", section: "tools" }
-    - { title: "Private Lessons", section: "private" }
+    - { title: "Video Lessons", hanzi: "视频课", section: "videos" }
+    - { title: "Tools", hanzi: "工具", section: "tools" }
+    - { title: "Private Lessons", hanzi: "一对一", section: "private" }
 
 # Video playlists on the homepage, one drawer each. "list" is the YouTube playlist ID.
 # tracks: [YouTube video ID, title, length], one CD each. Each needs a cover at static/images/videos/<video ID>.jpg.
@@ -56,6 +96,7 @@ playlists:
     title: "Chinese from Scratch"
     color: "pine"
     list: "PLTEDalr_CQbo"
+    spines: ["Pinyin", "Tones"]
     tracks:
       - ["UAr274jpBXk", "Pinyin and your first 6 vowels", "23:47", "wide"]
       - ["ETSHhb9x2sw", "Mandarin tones and how they change in real speech", "36:36", "wide"]
@@ -63,6 +104,7 @@ playlists:
     title: "Pronunciation Tips"
     color: "indigo"
     list: "PLyJnr8GbPbRcS0gEHm7EX-pYlXdqp03vD"
+    spines: ["i u ü", "e", "Third tone 1", "Third tone 2", "Neutral tone", "不"]
     tracks:
       - ["JvtEP5Yjf8w", "i, u and ü", ""]
       - ["UC4M1gxxaVs", "How to pronounce e", ""]
@@ -74,6 +116,7 @@ playlists:
     title: "Beginner Grammar"
     color: "ochre"
     list: "PLPGSqmnFmAE0"
+    spines: ["不 / 没", "会 / 能 / 可以", "会 / 要", "想 / 要", "想 / 觉得"]
     tracks:
       - ["MVnfTRzHGx0", "不 and 没: how to say no and not", "11:07", "wide"]
       - ["AKlcQ_7WxAA", "会, 能 and 可以: three ways to say can", "1:45"]
@@ -84,29 +127,32 @@ playlists:
     title: "Measure Words"
     color: "sage"
     list: "PLJudLOzKqp1o"
+    spines: ["Measure words", "条 / 根", "水", "块", "片", "张"]
     tracks:
       - ["Y1pP5w9FuOk", "How to choose and remember measure words", "11:52", "wide"]
       - ["RHAqF_yD-Qo", "条 or 根: are they interchangeable?", "2:26"]
       - ["CWQjkO4ZR4g", "Same water, different measure words", "1:09"]
-      - ["T6hkRWwsYDQ", "块 kuài", "1:05"]
-      - ["6Orsm2xJpxI", "片 piàn", "1:04"]
-      - ["yMlgBMw56DI", "张 zhāng", "1:01"]
+      - ["T6hkRWwsYDQ", "块", "1:05"]
+      - ["6Orsm2xJpxI", "片", "1:04"]
+      - ["yMlgBMw56DI", "张", "1:01"]
   - id: "one-character"
     title: "One Character, Many Words"
     color: "plum"
     list: "PLDTghNTlPMGg"
+    spines: ["白 × 6", "打", "包", "白", "爱", "发", "开"]
     tracks:
       - ["29wqSRKNClg", "白: six meanings beyond white", "9:09", "wide"]
-      - ["xi0vdIX90kQ", "打 dǎ", ""]
-      - ["WJeTXaj4r4M", "包 bāo", ""]
-      - ["40nUQ3Nb2bY", "白 bái", ""]
-      - ["OGmtHM1MEWQ", "爱 ài", ""]
-      - ["ATvUPzoFoHo", "发 fā", ""]
-      - ["x6emAcbEU4Y", "开 kāi", ""]
+      - ["xi0vdIX90kQ", "打", ""]
+      - ["WJeTXaj4r4M", "包", ""]
+      - ["40nUQ3Nb2bY", "白", ""]
+      - ["OGmtHM1MEWQ", "爱", ""]
+      - ["ATvUPzoFoHo", "发", ""]
+      - ["x6emAcbEU4Y", "开", ""]
   - id: "particles"
     title: "Sentence-Final Particles"
     color: "ivory"
     list: "PLyJnr8GbPbRdidr8IWDIiFUyXd0YhLOtw"
+    spines: ["吧", "呢", "吗", "啊", "了", "的"]
     tracks:
       - ["X9J2ET8QxpY", "4 ways to use 吧", ""]
       - ["RVw7IvxQkUc", "6 ways to use 呢", ""]
@@ -118,6 +164,7 @@ playlists:
     title: "Animal Idioms"
     color: "pine"
     list: "PLFcBntdu5-GY"
+    spines: ["画蛇添足", "守株待兔", "井底之蛙", "叶公好龙", "狐假虎威", "画龙点睛"]
     tracks:
       - ["RKqafcvlwS0", "画蛇添足: don't overdo it", ""]
       - ["z_aLYMbxa4o", "守株待兔: don't just wait for luck", ""]
@@ -136,7 +183,7 @@ homepage_tools:
     cta: "Open Pinyin Tool"
     features:
       - "Chooses the reading of 多音字 from context; click any pinyin to correct it"
-      - "Annotates Word documents as well as pasted text"
+      - "Marks HSK levels and tones in color"
       - "Translates text and collects word lists"
     learners: "Read texts above your level."
     teachers: "Prepare handouts and export them to PDF or Word."

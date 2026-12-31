@@ -1,8 +1,17 @@
+// Links to other sites open in a new window. CDs play on the page instead.
+document.querySelectorAll('a[href^="http"]:not([data-video-id])').forEach(function (a) {
+    if (a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+});
+
 // Header line once the page has scrolled.
 (function () {
     var header = document.querySelector(".site-header");
     if (!header) { return; }
-    var sync = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
+    var hero = document.querySelector(".hero");
+    var sync = function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+        header.classList.toggle("is-past-hero", !hero || hero.getBoundingClientRect().bottom < 160);
+    };
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     var menu = header.querySelector(".menu");
@@ -17,12 +26,12 @@
     window.matchMedia("(min-width: 1001px)").addEventListener("change", function () { menu.open = false; });
 })();
 
-// Homepage directory: each line is a string that quivers when the pointer crosses it.
+// Homepage directory: each rule is a string that quivers when the pointer crosses it.
 (function () {
-    var nav = document.querySelector(".strings");
+    var nav = document.querySelector(".columns");
     if (!nav || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
     var strings = Array.from(nav.querySelectorAll(".string")).map(function (svg, i) {
-        return { svg: svg, path: svg.firstElementChild, x: 0, amp: 0, start: 0, hz: 7 + i * 2 };
+        return { svg: svg, path: svg.firstElementChild, y: 0, amp: 0, start: 0, hz: 7 + i * 2 };
     });
     var running = false;
     var frame = function (now) {
@@ -30,34 +39,35 @@
         strings.forEach(function (s) {
             if (!s.amp) { return; }
             var t = (now - s.start) / 1000;
-            var y = s.amp * Math.exp(-2.6 * t) * Math.cos(2 * Math.PI * s.hz * t);
-            var w = s.svg.clientWidth;
-            if (t > 1.8) { s.amp = 0; y = 0; } else { running = true; }
+            var x = s.amp * Math.exp(-2.6 * t) * Math.cos(2 * Math.PI * s.hz * t);
+            var h = s.svg.clientHeight;
+            if (t > 1.8) { s.amp = 0; x = 0; } else { running = true; }
             // Bent at the point of contact, still at both ends.
-            s.path.setAttribute("d", y ? "M0 20C" + s.x * 0.5 + " 20 " + s.x * 0.7 + " " + (20 + y) + " " + s.x + " " + (20 + y) + "S" + (s.x + (w - s.x) * 0.5) + " 20 " + w + " 20" : "M0 20H9999");
+            s.path.setAttribute("d", x ? "M20 0C20 " + s.y * 0.5 + " " + (20 + x) + " " + s.y * 0.7 + " " + (20 + x) + " " + s.y + "S20 " + (s.y + (h - s.y) * 0.5) + " 20 " + h : "M20 0V9999");
         });
         if (running) { requestAnimationFrame(frame); }
     };
-    var pluck = function (s, x, amp) {
-        s.x = x; s.amp = amp; s.start = performance.now();
+    var pluck = function (s, y, amp) {
+        s.y = y; s.amp = amp; s.start = performance.now();
         if (!running) { running = true; requestAnimationFrame(frame); }
     };
     var last = null;
     nav.addEventListener("pointermove", function (e) {
         strings.forEach(function (s) {
-            var y = s.svg.getBoundingClientRect().top + 20;
-            if (last !== null && (last - y) * (e.clientY - y) <= 0 && last !== e.clientY) {
-                pluck(s, e.clientX, Math.sign(e.clientY - last) * Math.min(15, 6 + Math.abs(e.clientY - last) * 0.6));
+            var box = s.svg.getBoundingClientRect();
+            var x = box.left + 20;
+            if (last !== null && (last - x) * (e.clientX - x) <= 0 && last !== e.clientX) {
+                pluck(s, e.clientY - box.top, Math.sign(e.clientX - last) * Math.min(13, 6 + Math.abs(e.clientX - last) * 0.5));
             }
         });
-        last = e.clientY;
+        last = e.clientX;
     });
     nav.addEventListener("pointerleave", function () { last = null; });
     nav.addEventListener("focusin", function (e) {
         var i = Array.from(nav.children).indexOf(e.target);
         if (i >= 0 && e.target.matches(":focus-visible")) { pluck(strings[i], 240, 8); }
     });
-    strings.forEach(function (s, i) { setTimeout(function () { pluck(s, s.svg.clientWidth * (0.3 + i * 0.2), 9); }, 700 + i * 170); });
+    strings.forEach(function (s, i) { setTimeout(function () { pluck(s, s.svg.clientHeight * (0.3 + i * 0.2), 9); }, 700 + i * 170); });
 })();
 
 // Video cabinet: one drawer open at a time. The CD being pointed at turns to face front; clicking it plays.
@@ -78,7 +88,7 @@ var openDrawer = (function () {
         var gap = parseFloat(style.getPropertyValue("--gap")) * cd;
         var peek = parseFloat(style.getPropertyValue("--peek")) * cd;
         var side = cd * 0.66;
-        var edge = cd * 0.09;
+        var edge = cd * 0.12;
         var flat = cd + peek + gap;
         var most = cd * 0.62;
         var pitch = Math.min(most, (width - 2 * edge - flat - side) / (n - 2));
@@ -109,15 +119,17 @@ var openDrawer = (function () {
         return i;
     };
     var settle;
-    var show = function (d, on) {
+    var show = function (d) {
         // While anything opens, the drawer closing keeps the same pace.
         cabinet.classList.add("is-moving");
         clearTimeout(settle);
         settle = setTimeout(function () { cabinet.classList.remove("is-moving"); }, 1400);
         drawers.forEach(function (o) {
-            var open = o === d && on;
+            var open = o === d;
             o.el.classList.toggle("is-open", open);
             o.button.setAttribute("aria-expanded", String(open));
+            // One drawer always stays open.
+            o.button.setAttribute("aria-disabled", String(open));
             o.box.inert = !open;
         });
     };
@@ -128,7 +140,10 @@ var openDrawer = (function () {
         var startAt = 0;
         var moved = false;
         place(d);
-        d.button.addEventListener("click", function () { show(d, !d.el.classList.contains("is-open")); });
+        // A closed drawer opens from anywhere on it, including the part that slides out on hover.
+        d.el.addEventListener("click", function () {
+            if (!d.el.classList.contains("is-open")) { show(d); }
+        });
         d.rack.addEventListener("pointermove", function (e) {
             if (e.pointerType === "mouse") { turn(d, under(d, e.clientX)); return; }
             if (!e.isPrimary || Math.abs(e.clientX - startX) < 8) { return; }
@@ -152,7 +167,7 @@ var openDrawer = (function () {
             if (next) { e.preventDefault(); turn(d, d.at + step); next.firstElementChild.focus({ preventScroll: true }); }
         });
     });
-    show(drawers[0], true);
+    show(drawers[0]);
     new ResizeObserver(function () {
         cabinet.classList.add("is-resizing");
         drawers.forEach(place);
@@ -162,7 +177,7 @@ var openDrawer = (function () {
     return function (id) {
         var d = drawers.find(function (o) { return o.el.id === id; });
         if (!d) { return false; }
-        show(d, true);
+        show(d);
         document.getElementById("videos").scrollIntoView();
         return true;
     };

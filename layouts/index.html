@@ -4,10 +4,10 @@
 
 {{ define "main" }}
 {{- $d := hugo.Data.site -}}
-<section class="hero">
-    <h1 class="wrap">{{ $d.hero.title }}</h1>
-    <nav class="strings" aria-label="Sections">
-        {{ range $d.hero.directory }}<a href="#{{ .section }}"><span class="wrap">{{ .title }}<svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 3v17M5 13.5l7 7 7-7"/></svg></span><svg class="string" aria-hidden="true"><path d="M0 20H9999"/></svg></a>
+<section class="hero wrap">
+    <h1>{{ $d.hero.title }}</h1>
+    <nav class="columns" aria-label="Sections">
+        {{ range $d.hero.directory }}<a href="#{{ .section }}"><svg class="string" aria-hidden="true"><path d="M20 0V9999"/></svg><span class="hanzi" aria-hidden="true">{{ partial "pinyin.html" .hanzi }}</span><span class="name">{{ .title }}</span><svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 3v17M5 13.5l7 7 7-7"/></svg></a>
         {{ end }}
     </nav>
 </section>
@@ -24,12 +24,12 @@
             <div class="drawer cloth-{{ .color }}{{ if not $n }} is-open{{ end }}" id="playlist-{{ .id }}" style="--n: {{ $n }}">
                 <div class="drawer-in" id="cds-{{ .id }}">
                     <ul class="rack" aria-label="{{ .title }}">
-                        {{ range $i, $t := .tracks }}
+                        {{ $spines := .spines }}{{ range $i, $t := .tracks }}
                         {{ $wide := gt (len $t) 3 }}
                         <li><a class="cd{{ if $wide }} is-wide{{ end }}" href="{{ printf (cond $wide "https://www.youtube.com/watch?v=%s" "https://www.youtube.com/shorts/%s") (index $t 0) }}" data-video-id="{{ index $t 0 }}"{{ if not $wide }} data-tall{{ end }} aria-label="{{ index $t 1 }}" draggable="false">
                             <span class="disc"></span>
-                            <span class="spine"><i>{{ index $t 1 }}</i></span>
-                            <span class="face"><span class="insert"><b>{{ index $t 1 }}</b>{{ with index $t 2 }}<time>{{ . }}</time>{{ end }}<img src="{{ printf "/images/videos/%s.jpg" (index $t 0) | relURL }}" alt="" loading="lazy" draggable="false"></span><i class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+                            {{ $spine := index $spines $i }}<span class="spine{{ if findRE `\p{Han}` $spine }} is-hanzi{{ end }}"><i>{{ partial "pinyin.html" $spine }}</i></span>
+                            <span class="face"><span class="insert"><b>{{ partial "pinyin.html" (index $t 1) }}</b>{{ with index $t 2 }}<time>{{ . }}</time>{{ end }}<img src="{{ printf "/images/videos/%s.jpg" (index $t 0) | relURL }}" alt="" loading="lazy" draggable="false"></span><i class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
                         </a></li>
                         {{ end }}
                         <li><a class="cd is-set" href="https://www.youtube.com/playlist?list={{ .list }}" aria-label="{{ .title }}: full playlist on YouTube" draggable="false">
@@ -62,7 +62,7 @@
             <div class="slide-text">
                 <h3>{{ .title }}</h3>
                 <p>{{ .summary }}</p>
-                {{ with .features }}<ul class="features">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+                {{ with .features }}<ul class="features">{{ range . }}<li>{{ partial "pinyin.html" . }}</li>{{ end }}</ul>{{ end }}
                 <dl class="uses">
                     {{ with .learners }}<div><dt>For learners</dt><dd>{{ . }}</dd></div>{{ end }}
                     {{ with .teachers }}<div><dt>For Chinese teachers</dt><dd>{{ . }}</dd></div>{{ end }}
@@ -98,7 +98,7 @@
         </article>
         <article class="slide review-slide" id="lessons-reviews">
             <h3 class="visually-hidden">Student reviews</h3>
-            {{ range $d.homepage_reviews }}{{ with site.GetPage (printf "/reviews/%s" .) }}<figure><blockquote>{{ .Plain }}</blockquote><figcaption>{{ upper (substr .Params.reviewer 0 1) }}****, {{ .Date.Format "January 2006" }}</figcaption></figure>{{ end }}{{ end }}
+            {{ range $d.homepage_reviews }}{{ with site.GetPage (printf "/reviews/%s" .) }}<figure><blockquote>{{ partial "pinyin.html" (.Plain | htmlUnescape) }}</blockquote><figcaption>{{ upper (substr .Params.reviewer 0 1) }}****, {{ .Date.Format "January 2006" }}</figcaption></figure>{{ end }}{{ end }}
         </article>
     </div>
 </section>

@@ -1,0 +1,11 @@
+{{- /* Text with pinyin above each Chinese character. Readings come from "pinyin" in data/site.yaml. */ -}}
+{{- $readings := hugo.Data.site.pinyin -}}
+{{- range split (replaceRE `(\p{Han}+)` "¦$1¦" .) "¦" -}}
+{{- if findRE `^\p{Han}+$` . -}}
+{{- $word := . -}}
+{{- $reading := index $readings $word -}}
+{{- if not $reading }}{{ errorf "No pinyin for %q in data/site.yaml" $word }}{{ end -}}
+{{- $syllables := split $reading " " -}}
+<span class="py" lang="zh-Hans">{{ range $i, $char := split $word "" }}<ruby>{{ $char }}<rt>{{ index $syllables $i }}</rt></ruby>{{ end }}</span>
+{{- else }}{{ . }}{{ end -}}
+{{- end -}}
