@@ -65,7 +65,7 @@
     <div class="slides">
         {{ range $d.homepage_tools }}
         <article class="slide" id="tool-{{ .id }}">
-            {{ if .image }}<a class="shot" href="{{ .url | relURL }}" tabindex="-1" aria-hidden="true"><img src="{{ .image | relURL }}" alt="" width="1500" height="938" loading="lazy"></a>
+            {{ if .image }}{{/* The picture of a download is not a link: a stray click would fetch the whole installer. */}}{{ if .guide }}<div class="shot">{{ else }}<a class="shot" href="{{ .url | relURL }}" tabindex="-1" aria-hidden="true">{{ end }}<img src="{{ .image | relURL }}" alt="" width="1500" height="938" loading="lazy">{{ if .guide }}</div>{{ else }}</a>{{ end }}
             {{ else if eq .sketch "tones" }}
             {{/* Pitch contours of the four tones on the five-level scale: 55, 35, 214, 51. */}}
             <div class="sketch" aria-hidden="true"><svg viewBox="0 0 480 300" fill="none"><g class="rule">{{ range (slice 60 105 150 195 240) }}<path d="M30 {{ . }}H450"/>{{ end }}</g><g class="stroke"><path d="M48 60h72"/><path d="M156 150c26-8 48-38 66-90"/><path d="M258 195c14 34 26 45 36 45 14 0 26-60 36-135"/><path d="M366 60c26 36 48 100 66 180"/></g></svg><p><span>mā</span><span>má</span><span>mǎ</span><span>mà</span></p></div>
@@ -80,7 +80,7 @@
                     {{ with .learners }}<div><dt>For learners</dt><dd>{{ . }}</dd></div>{{ end }}
                     {{ with .teachers }}<div><dt>For Chinese teachers</dt><dd>{{ . }}</dd></div>{{ end }}
                 </dl>
-                {{ if .url }}<a class="btn btn-primary" href="{{ .url | relURL }}">{{ .cta }}</a>{{ else }}<span class="soon">Coming soon</span>{{ end }}
+                {{ if .url }}<a class="btn btn-primary" href="{{ .url | relURL }}">{{ .cta }}</a>{{ with .guide }} <a class="text-link guide" href="{{ . }}">Installation guide</a>{{ end }}{{ with .needs }}<p class="needs">{{ . }}</p>{{ end }}{{ else }}<span class="soon">Coming soon</span>{{ end }}
             </div>
         </article>
         {{ end }}

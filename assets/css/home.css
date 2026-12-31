@@ -58,6 +58,8 @@
 .slide-text > p { margin-top: 0.7rem; color: var(--ink-soft); font-size: 1.1rem; max-width: 32em; }
 .slide-text .btn, .slide-text .text-link, .slide-text .soon { margin-top: 1.75rem; }
 .slide-text > .text-link { display: inline-block; }
+.slide-text > .guide { margin-left: 1.5rem; }
+.slide-text > .needs { margin-top: 1rem; font-size: 0.95rem; }
 
 /* Video cabinet. The wood, brass and felt are rendered images cut into rows; one --u is a unit of that render. */
 .videos { scroll-margin-top: -20px; background: linear-gradient(var(--paper), var(--silk) 70%); padding-top: clamp(2.5rem, 3.5vw, 3.5rem); }

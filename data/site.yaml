@@ -182,7 +182,7 @@ playlists:
       - ["xSsJQcFWx8U", "狐假虎威: borrowed power", ""]
       - ["gWdBVQkf4t8", "画龙点睛: the finishing touch", ""]
 
-# Tools on the homepage. Tools without a "url" show as coming soon.
+# Tools on the homepage. Tools without a "url" show as coming soon; "guide" and "needs" are for downloads.
 homepage_tools:
   - id: "vocabulary"
     title: "One Character, Many Words"
@@ -223,7 +223,11 @@ homepage_tools:
   - id: "miarecorder"
     title: "MiaRecorder"
     summary: "Records and edits voiceovers in Chinese and English from your script, on Mac."
-    sketch: "wave"
+    image: "/images/tools/miarecorder.jpg"
+    url: "https://github.com/mia-mandarin/miarecorder/releases/latest/download/MiaRecorder.dmg"
+    cta: "Download for Mac"
+    guide: "https://github.com/mia-mandarin/miarecorder/blob/main/INSTALL.md"
+    needs: "Free. Needs an Apple silicon Mac (M1 or later) with macOS 14 or later. The app is in Chinese. macOS blocks it the first time you open it; the installation guide shows how to allow it."
     features:
       - "Record line by line and keep the take you like best"
       - "Trims silence and slips; you can adjust every cut"
