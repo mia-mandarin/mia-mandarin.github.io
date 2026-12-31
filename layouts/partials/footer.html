@@ -1,23 +1,21 @@
 {{- $d := hugo.Data.site -}}
 <footer class="site-footer">
-    <div class="wrap">
-        <div class="footer-top">
-            <p class="footer-brand">{{ site.Title }}</p>
-            {{ range $d.footer }}
-            <div>
-                <h2>{{ .title }}</h2>
-                <ul>
-                    {{ range .links }}<li><a href="{{ .url | relURL }}">{{ .name }}</a></li>
-                    {{ end }}
-                </ul>
-            </div>
-            {{ end }}
+    <div class="wrap footer-top">
+        {{ range $d.footer }}
+        <div>
+            <h2>{{ .title }}</h2>
+            <ul>
+                {{ range .links }}<li><a href="{{ .url | relURL }}">{{ .name }}</a></li>
+                {{ end }}
+            </ul>
         </div>
-        <div class="footer-base">
-            <span>&copy; {{ now.Year }} {{ $d.brand.name }}</span>
+        {{ end }}
+        <div class="footer-legal">
             <a href="mailto:{{ $d.brand.email_primary }}">{{ $d.brand.email_primary }}</a>
             <a href="{{ "/privacy/" | relURL }}">Privacy</a>
             <a href="{{ "/terms/" | relURL }}">Terms</a>
+            <span>&copy; {{ now.Year }} {{ $d.brand.name }}</span>
         </div>
     </div>
+    <p class="footer-mark" aria-hidden="true">{{ site.Title }}</p>
 </footer>

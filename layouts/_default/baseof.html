@@ -20,7 +20,7 @@
     <link rel="apple-touch-icon" href="{{ "/logo.png" | relURL }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     {{ if $legacy }}{{ partial "legacy-styles.html" . }}{{ else }}
     {{- with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
     {{- end }}
@@ -28,7 +28,7 @@
     <script data-goatcounter="https://miazhao.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body{{ if .IsHome }} class="is-home"{{ end }}>
     {{ if $legacy }}{{ block "main" . }}{{ end }}{{ else }}
     <a class="skip-link" href="#main">Skip to content</a>
     {{ partial "header.html" . }}
