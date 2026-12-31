@@ -186,7 +186,7 @@ homepage_tools:
   - id: "vocabulary"
     title: "One Character, Many Words"
     summary: "A vocabulary explorer that shows how one character builds many everyday words."
-    image: "/images/tools/words.jpg"
+    image: "/images/tools/words-explorer.jpg"
     url: "https://words.miazhao.com/"
     cta: "Open vocabulary explorer"
     features:
