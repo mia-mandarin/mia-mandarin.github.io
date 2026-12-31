@@ -183,18 +183,6 @@ playlists:
 
 # Tools on the homepage. Tools without a "url" show as coming soon.
 homepage_tools:
-  - id: "pinyin"
-    title: "Pinyin Tool"
-    summary: "Turns Chinese text into a reading page with pinyin above every character."
-    image: "/images/tools/pinyin.jpg"
-    url: "/pinyin/"
-    cta: "Open Pinyin Tool"
-    features:
-      - "Chooses the reading of 多音字 from context; click any pinyin to correct it"
-      - "Marks HSK levels and tones in color"
-      - "Translates text and collects word lists"
-    learners: "Read texts above your level."
-    teachers: "Prepare handouts and export them to PDF or Word."
   - id: "vocabulary"
     title: "One Character, Many Words"
     summary: "A vocabulary explorer that shows how one character builds many everyday words."
@@ -207,6 +195,18 @@ homepage_tools:
       - "Watch a short video for each character"
     learners: "Grow your vocabulary from characters you know."
     teachers: "Find example words and a video for a character you are teaching."
+  - id: "pinyin"
+    title: "Pinyin Tool"
+    summary: "Turns Chinese text into a reading page with pinyin above every character."
+    image: "/images/tools/pinyin.jpg"
+    url: "/pinyin/"
+    cta: "Open Pinyin Tool"
+    features:
+      - "Chooses the reading of 多音字 from context; click any pinyin to correct it"
+      - "Marks HSK levels and tones in color"
+      - "Translates text and collects word lists"
+    learners: "Read texts above your level."
+    teachers: "Prepare handouts and export them to PDF or Word."
   - id: "miaspeak"
     title: "MiaSpeak"
     summary: "Pronunciation assessment for Mandarin."
