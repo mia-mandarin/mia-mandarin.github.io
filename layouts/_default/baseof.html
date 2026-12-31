@@ -30,8 +30,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=EB+Garamond:ital,wght@0,400..600;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
         {{- with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
     {{ block "styles" . }}{{ end }}
-    <script data-goatcounter="https://miazhao.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script>
+        // Visit counts. A page opened with a sign-in code or payment return in its address is not counted, and
+        // addresses within this site are never passed on as the referrer.
+        window.goatcounter = {
+            no_onload: /[?&](magic_token|email|code|state|auth_error|checkout|session_id)=/.test(location.search),
+            referrer: function (r) { return r.indexOf(location.origin) === 0 ? "" : r; }
+        };
+    </script>
+    <script data-goatcounter="https://mia-mandarin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body{{ if .IsHome }} class="is-home"{{ else if .Params.wide }} class="is-tinted"{{ end }}>
     <a class="skip-link" href="#main">Skip to content</a>

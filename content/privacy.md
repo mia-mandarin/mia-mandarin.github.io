@@ -2,7 +2,7 @@
 title: "Privacy Policy"
 description: "How Mia Zhao collects, uses and protects your personal information."
 layout: "legal"
-lastmod: 2026-12-10
+lastmod: 2026-12-31
 ---
 
 This policy explains what personal information Mia Zhao ("we", "us") collects when you use miazhao.com, the student portal and the lesson booking system, and what we do with it. We are a small online Mandarin teaching business based in Canada.
@@ -31,7 +31,7 @@ If you have any question about this policy or your information, email [mia@miazh
 - To reply to your questions and requests.
 - To keep records that tax and accounting rules require.
 
-We do not sell your personal information, we do not use it for advertising, and we do not run third-party advertising or analytics trackers on this site.
+We do not sell your personal information, we do not use it for advertising, and we do not run advertising trackers on this site. We count page visits with GoatCounter, which sets no cookies.
 
 ## Cookies
 
@@ -45,6 +45,7 @@ We share information only with the providers that run the service for us, and on
 - **[Stripe](https://stripe.com/privacy)** processes payments and manages lesson plans.
 - **Google** provides Google sign-in, and Google Calendar and Google Meet for scheduling lessons. When you book, the lesson is added to the teacher's own Google Calendar with your email address as a guest, so that a meeting link can be created. Nothing is read from or written to your calendar.
 - **Resend** delivers our service emails.
+- **[GoatCounter](https://www.goatcounter.com/help/privacy)** counts visits to our public pages. It receives the page address, the site you came from, and basic details of your browser and screen.
 - **GitHub Pages** hosts the public website, and the site loads fonts from Google Fonts.
 - **Frankfurter** supplies daily exchange rates. If you choose certain currencies on the lessons page, your browser asks it for the rates. We send it no account or lesson information.
 
