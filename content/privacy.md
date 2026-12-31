@@ -21,6 +21,8 @@ If you have any question about this policy or your information, email [mia@miazh
 
 **Messages.** Emails you send us, and a log of the service emails we send you (for example sign-in codes, confirmations and reminders). If you use the Messages page in the student portal, we also store the messages you exchange with your teacher, including any files, images and voice recordings you send, and whether you have opened the teacher's messages. Only you and your teacher can see your conversation.
 
+**MiaSpeak.** Your recordings are analysed in your browser and are not uploaded. The phrase and measurements of your speech, such as pitch and timing, are sent to our server to be scored, and we do not keep them. The speech model is downloaded from Hugging Face, and part of the software that runs it from jsDelivr, so those services receive your IP address.
+
 **Technical data.** Our hosting provider processes your IP address and browser details in order to deliver the site and protect it from abuse. When you ask for a sign-in email, Cloudflare Turnstile checks your browser to keep out automated requests, and we store a scrambled form of your IP address with the code, for about a day, to limit how many emails one network can request.
 
 ## How we use it

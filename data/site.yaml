@@ -37,6 +37,7 @@ footer:
     links:
       - { name: "Video lessons", url: "/#videos" }
       - { name: "Vocabulary", url: "https://words.miazhao.com/" }
+      - { name: "MiaSpeak", url: "/miaspeak/" }
       - { name: "Private lessons", url: "/lessons/" }
   - title: "Teach"
     links:
@@ -195,6 +196,18 @@ homepage_tools:
       - "Watch a short video for each character"
     learners: "Grow your vocabulary from characters you know."
     teachers: "Find example words and a video for a character you are teaching."
+  - id: "miaspeak"
+    title: "MiaSpeak"
+    summary: "Say a phrase in Mandarin and see which initials, finals and tones to work on."
+    image: "/images/tools/miaspeak.jpg"
+    url: "/miaspeak/"
+    cta: "Open MiaSpeak"
+    features:
+      - "Scores and advice for every syllable"
+      - "Your pitch drawn against the target tone"
+      - "Free with an account; downloads a 241 MB speech model once"
+    learners: "Check your pronunciation between lessons."
+    teachers: "Show students exactly which sound to fix."
   - id: "pinyin"
     title: "Pinyin Tool"
     summary: "Turns Chinese text into a reading page with pinyin above every character."
@@ -207,11 +220,6 @@ homepage_tools:
       - "Translates text and collects word lists"
     learners: "Read texts above your level."
     teachers: "Prepare handouts and export them to PDF or Word."
-  - id: "miaspeak"
-    title: "MiaSpeak"
-    summary: "Pronunciation assessment for Mandarin."
-    sketch: "tones"
-    learners: "Check your pronunciation between lessons."
   - id: "miarecorder"
     title: "MiaRecorder"
     summary: "Records and edits voiceovers in Chinese and English from your script, on Mac."
