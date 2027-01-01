@@ -46,8 +46,9 @@
 .slider:is(.is-tight, .is-long) .section-head { margin-bottom: 0.5rem; }
 .slider:is(.is-tight, .is-long) .slides { padding-block: 1.5rem; }
 /* Slides taller than the window: the heading scrolls off, the tabs stay, and each slide moves up before the next one comes. */
-.slider.is-long { height: calc(100svh - var(--header) + var(--head) + var(--travel)); }
-.is-long .slider-in { top: calc(var(--header) - var(--head)); height: calc(100svh - var(--header) + var(--head)); min-height: 0; }
+/* As tall as the window ever gets: a phone's browser bars come and go, and nothing may be cut off when they go. */
+.slider.is-long { height: calc(100lvh - var(--header) + var(--head) + var(--travel)); }
+.is-long .slider-in { top: calc(var(--header) - var(--head)); height: calc(100lvh - var(--header) + var(--head)); min-height: 0; }
 .is-long .slides { flex: 1; min-height: 0; align-items: flex-start; overflow-y: hidden; }
 .slider .section-head { margin-bottom: 1.5rem; }
 .tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--line-strong); }

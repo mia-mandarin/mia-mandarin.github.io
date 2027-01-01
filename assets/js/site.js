@@ -329,7 +329,10 @@ var push = (function () {
             var still = size && held();
             hold = null;
             section.classList.remove("is-pinned", "is-tight", "is-long");
+            section.style.height = "100lvh";
+            var bars = section.offsetHeight;
             section.style.height = "100svh";
+            bars -= section.offsetHeight;
             var room = section.offsetHeight - header.offsetHeight;
             section.style.height = "";
             if (inner.offsetHeight > room) { section.classList.add("is-tight"); }
@@ -338,7 +341,7 @@ var push = (function () {
             section.style.setProperty("--header", header.offsetHeight + "px");
             section.style.setProperty("--head", Math.round(bar.getBoundingClientRect().top - section.getBoundingClientRect().top) + "px");
             section.classList.add("is-pinned");
-            var pad = getComputedStyle(track), space = track.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+            var pad = getComputedStyle(track), space = track.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom) - bars; // what shows while the phone's browser bars are there
             step = Math.round(room * (window.innerWidth > 860 ? 0.75 : 0.5));
             rest = Math.round(room * 0.5);
             var sum = rest;
