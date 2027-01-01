@@ -23,6 +23,8 @@ If you have any question about this policy or your information, email [mia@miazh
 
 **MiaSpeak.** Your recordings are analysed in your browser and are not uploaded. The phrase and measurements of your speech, such as pitch and timing, are sent to our server to be scored, and we do not keep them. The speech model is downloaded from Hugging Face, and part of the software that runs it from jsDelivr, so those services receive your IP address.
 
+In the future we may offer you the option to share recordings with us, for example to improve MiaSpeak or to get feedback from a teacher. We would ask you first and explain what is shared, why, and how long we keep it. Nothing is uploaded unless you agree, and you can use MiaSpeak without agreeing.
+
 **Technical data.** Our hosting provider processes your IP address and browser details in order to deliver the site and protect it from abuse. When you ask for a sign-in email, Cloudflare Turnstile checks your browser to keep out automated requests, and we store a scrambled form of your IP address with the code, for about a day, to limit how many emails one network can request.
 
 ## How we use it
