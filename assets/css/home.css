@@ -187,7 +187,9 @@
 /* A finger needs more room than the circle */
 .tip::after { content: ""; position: absolute; inset: -0.85rem; }
 .tip:hover, .tip:focus { color: var(--accent); }
-.tip-text { position: absolute; z-index: 5; left: 0; top: calc(100% + 0.5rem); width: min(100%, 21rem); padding: 0.75rem 0.9rem; border-radius: 4px; background: var(--ink); color: #fff; font-size: 0.92rem; line-height: 1.5; visibility: hidden; opacity: 0; transition: opacity 0.15s, visibility 0.15s; }
+/* The second sentence and its question mark move to the next line together */
+.whole { white-space: nowrap; }
+.tip-text { white-space: normal; position: absolute; z-index: 5; left: 0; top: calc(100% + 0.5rem); width: min(100%, 21rem); padding: 0.75rem 0.9rem; border-radius: 4px; background: var(--ink); color: #fff; font-size: 0.92rem; line-height: 1.5; visibility: hidden; opacity: 0; transition: opacity 0.15s, visibility 0.15s; }
 .tip:hover + .tip-text, .tip:focus + .tip-text { visibility: visible; opacity: 1; }
 .promise b { color: var(--ink); }
 .promise svg { flex: none; width: 1.35rem; height: 1.35rem; margin-top: 0.1rem; color: var(--accent); }
