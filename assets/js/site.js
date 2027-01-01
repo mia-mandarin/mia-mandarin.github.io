@@ -8,12 +8,11 @@ document.querySelectorAll('a[href^="http"]:not([data-video-id])').forEach(functi
     var header = document.querySelector(".site-header");
     if (!header) { return; }
     var hero = document.querySelector(".hero, .lesson-hero");
-    var sync = function () {
-        header.classList.toggle("is-scrolled", window.scrollY > 8);
-        header.classList.toggle("is-past-hero", !hero || hero.getBoundingClientRect().bottom < 160);
-    };
+    var sync = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     sync();
     window.addEventListener("scroll", sync, { passive: true });
+    header.classList.toggle("is-past-hero", !hero || hero.getBoundingClientRect().bottom < 160);
+    if (hero) { new IntersectionObserver(function (e) { header.classList.toggle("is-past-hero", !e[e.length - 1].isIntersecting); }, { rootMargin: "-160px 0px 0px" }).observe(hero); }
     var menu = header.querySelector(".menu");
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && menu.open) {
@@ -31,14 +30,14 @@ document.querySelectorAll('a[href^="http"]:not([data-video-id])').forEach(functi
     var links = Array.from(document.querySelectorAll(".site-header [data-section]"));
     var parts = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
     if (!links.length) { return; }
-    var sync = function () {
-        var line = window.innerHeight * 0.4, now = null;
-        document.querySelectorAll("main > section").forEach(function (s) { if (s.getBoundingClientRect().top <= line) { now = s; } });
-        links.forEach(function (a, i) { if (parts[i] === now) { a.setAttribute("aria-current", "location"); } else { a.removeAttribute("aria-current"); } });
-    };
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
+    // The part that crosses a line 40% down the window is the one being read.
+    var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) { return; }
+            links.forEach(function (a, i) { if (parts[i] === e.target) { a.setAttribute("aria-current", "location"); } else { a.removeAttribute("aria-current"); } });
+        });
+    }, { rootMargin: "-40% 0px -59%" });
+    document.querySelectorAll("main > section").forEach(function (s) { watch.observe(s); });
 })();
 
 // Homepage opening: the lesson clips play in turn behind the title, each fading into the next.
@@ -204,11 +203,11 @@ var openDrawer = (function () {
     };
 })();
 
-// Tells scrolling by hand from momentum. Browsers do not say which it is: with a finger on the glass it shows,
-// with a trackpad or wheel momentum is a run of events that keeps getting weaker.
+// Tells scrolling by hand from momentum, for a trackpad or wheel. Browsers do not say which it is:
+// momentum is a run of events that keeps getting weaker.
 var push = (function () {
     var PAUSE = 120, SPAN = 120;
-    var wheel = [], heard = 0, from = 0, first = 0, count = 0, finger = false, glide = false, free = true;
+    var wheel = [], heard = 0, from = 0, first = 0, free = true;
     // Strength of a typical event between two moments. Events often arrive in bunches, so their sum would mislead.
     var strength = function (a, b) {
         var d = wheel.filter(function (e) { return e.t > a && e.t <= b; }).map(function (e) { return e.d; }).sort(function (x, y) { return x - y; });
@@ -220,10 +219,9 @@ var push = (function () {
         var t = e.timeStamp, last = wheel[wheel.length - 1];
         heard = performance.now();
         // A new push: after a pause, or the other way.
-        if (!last || t - last.t > PAUSE || Math.sign(e.deltaY) !== last.way) { wheel = []; from = 0; free = true; count++; }
+        if (!last || t - last.t > PAUSE || Math.sign(e.deltaY) !== last.way) { wheel = []; from = 0; free = true; }
         wheel.push({ t: t, d: Math.abs(e.deltaY), way: Math.sign(e.deltaY) });
         wheel = wheel.filter(function (w) { return t - w.t <= 2 * SPAN; });
-        glide = false;
         // Still scrolling: no weaker than a moment ago, or than when the page was stopped.
         if (!free && t - from > SPAN) {
             var recent = strength(t - SPAN, t);
@@ -231,44 +229,37 @@ var push = (function () {
             free = t - from > 2 * SPAN && recent >= 5 && recent >= 0.95 * strength(t - 2 * SPAN, t - SPAN) || t - from > 400 && recent >= 0.9 * first;
         }
     }, { passive: true });
-    window.addEventListener("touchstart", function () { finger = true; glide = false; wheel = []; free = true; count++; }, { passive: true });
-    window.addEventListener("touchmove", function () { glide = true; }, { passive: true });
-    ["touchend", "touchcancel"].forEach(function (name) { window.addEventListener(name, function (e) { finger = e.touches.length > 0; }, { passive: true }); });
-    // Links, tabs and keys may go as far as they like.
-    ["click", "keydown"].forEach(function (name) { window.addEventListener(name, function () { glide = false; wheel = []; free = true; }, true); });
+    // Links, tabs, keys and a finger may go as far as they like.
+    ["click", "keydown", "touchstart"].forEach(function (name) { window.addEventListener(name, function () { wheel = []; free = true; }, { capture: true, passive: true }); });
     return {
-        // Is the page moving because of a wheel, a trackpad or a finger that has let go?
-        carried: function () {
-            return !finger && (glide || wheel.length > 0 && performance.now() - heard <= 2 * PAUSE);
-        },
-        // Goes up by one with every new push.
-        count: function () { return count; },
-        touching: function () { return finger; },
+        // Is the page moving because of a wheel or a trackpad?
+        carried: function () { return wheel.length > 0 && performance.now() - heard <= 2 * PAUSE; },
         // After wait(): true until there is a new push, or the same one goes on by hand.
         waiting: function () { return !free && this.carried(); },
         wait: function () { from = wheel.length ? wheel[wheel.length - 1].t : 0; first = 0; free = false; }
     };
 })();
 
-// Sideways sections: tabs, arrows and links from anywhere on the page bring the right slide into view.
-// The section holds still while scrolling the page goes through its slides, so none is passed over.
+// Sideways sections. Everywhere they are the browser's own sideways scroller, with tabs and arrows, and on phones and tablets
+// nothing else: the page scrolls past them freely. With a mouse or trackpad, where a slide fits the window, the section also
+// holds still while scrolling the page goes through its slides.
 (function () {
     var sliders = [];
+    var mouse = window.matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine)");
     document.querySelectorAll(".slider").forEach(function (section) {
         var track = section.querySelector(".slides");
         var slides = Array.from(track.children);
         var tabs = Array.from(section.querySelectorAll(".tabs a"));
         var arrows = section.querySelectorAll("[data-step]");
         var inner = section.querySelector(".slider-in");
-        var bar = section.querySelector(".tabs-row");
         var header = document.querySelector(".site-header");
-        // index: the slide in view. aim: the one being moved to. at[i]: how far down the section slide i begins.
-        // extra[i]: how much of slide i does not fit the window.
-        // rest: the scrolling it takes to leave the section from its first or last slide.
-        var index = 0, aim = 0, step = 0, rest = 0, at = [], extra = [], settled;
+        // The browser would jump to a slide named in the address by itself, across this script.
+        var names = slides.map(function (s) { var id = s.id; s.removeAttribute("id"); return id; });
+        // index: the slide in view. aim: the one being moved to.
+        var index = 0, aim = 0, pinned = false;
         var mark = function (i) {
             index = i;
-            slides.forEach(function (s, n) { s.classList.toggle("is-current", n === i); s.inert = n !== i; });
+            slides.forEach(function (s, n) { s.classList.toggle("is-current", n === i); s.inert = pinned && n !== i; });
             tabs.forEach(function (t, n) { if (n === i) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); } });
             arrows[0].disabled = i === 0;
             arrows[1].disabled = i === slides.length - 1;
@@ -280,155 +271,138 @@ var push = (function () {
             track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: behavior || "auto" });
         };
         var nearest = function () {
+            // The last one may not reach the left edge.
+            if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) { return slides.length - 1; }
             var x = track.scrollLeft + slides[0].offsetLeft;
             return slides.reduce(function (best, s, n) { return Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x) ? n : best; }, 0);
         };
-        var start = function () { return section.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(inner).top); };
+
+        // ---- Held still, with a mouse or trackpad ----
+        // rest: the scrolling it takes to leave the section from its first or last slide. step: from one slide to the next.
+        // head: how much of the heading scrolls off first, in a low window.
+        var step = 0, rest = 0, head = 0, now = -1, hold = null, ready = false, wide = 0;
+        // here: the middle of the window is in this section.
+        var here = false;
+        new IntersectionObserver(function (e) { here = e[e.length - 1].isIntersecting; }, { rootMargin: "-50% 0px -49%" }).observe(section);
+        var start = function () { return section.getBoundingClientRect().top + window.scrollY - header.offsetHeight + head; };
+        var at = function (i) { return rest + i * step; };
         // Which slide belongs to place y: -1 above the section, slides.length below it.
         var zone = function (y) {
-            var last = slides.length - 1, i = 0;
             if (y < -1) { return -1; }
-            if (y > at[last] + extra[last] + rest + 1) { return last + 1; }
-            while (i < last && y >= at[i + 1] - step / 2) { i++; }
-            return i;
+            if (y > at(slides.length - 1) + rest + 1) { return slides.length; }
+            return Math.max(0, Math.min(slides.length - 1, Math.round((y - rest) / step)));
         };
-        // Momentum goes no further than the next slide: there the page is held until the reader scrolls again or keeps scrolling.
-        // Inside the section the page's own position is not visible, so putting it back does not show.
-        // turned: the finger on the glass has already brought a new slide, shown from edge; letting go brings no other.
-        // from: where the page was when this push began.
-        var now = -1, hold = null, turned = false, edge = 0, lift = null, from = 0, place = 0, seen = 0;
-        var inside = function (z) { return z >= 0 && z < slides.length; };
-        var stop = function (y) { hold = y; push.wait(); };
         var follow = function () {
+            if (!pinned) { return; }
             var top = start(), y = window.scrollY - top, z = zone(y);
-            if (push.count() !== seen) { seen = push.count(); from = place; turned = false; }
-            if (hold === null) {
-                // A slide taller than the window is read to its end first: a push that began before the end stops there, and
-                // the next one turns the slide. Only a finger that goes on a long way past the end turns it at once.
-                var end = null;
-                if (inside(now) && extra[now] && !turned) {
-                    var head = at[now], foot = head + extra[now];
-                    if (y > foot && from > head - step / 2 && from < foot - 3) { end = foot; }
-                    if (y < head && from < foot + step / 2 && from > head + 3) { end = head; }
-                }
-                if (push.touching()) {
-                    lift = null;
-                    if (end !== null && Math.abs(y - end) < step) { z = now; lift = end; }
-                    if (z !== now) {
-                        turned = inside(z);
-                        edge = turned ? at[z] + (z < now ? extra[z] : 0) : 0;
-                    }
-                    if (turned) { lift = edge; }
-                } else if (push.carried()) {
-                    if (end !== null) { stop(end); }
-                    // The finger has already turned to this slide: it stays at its beginning.
-                    else if (turned) { stop(edge); }
-                    else if (z !== now) {
-                        z = now + Math.sign(z - now);
-                        if (inside(z)) { stop(at[z] + (z < now ? extra[z] : 0)); }
-                    }
-                }
+            // Momentum goes no further than the next slide: there the page is held until the reader scrolls again or keeps scrolling.
+            // Inside the section the page's own position is not visible, so putting it back does not show.
+            if (hold === null && push.carried() && z !== now) {
+                z = now + Math.sign(z - now);
+                if (z >= 0 && z < slides.length) { hold = at(z); push.wait(); }
             }
             if (hold !== null) {
                 if (push.waiting()) {
                     if (Math.abs(y - hold) > 1) { window.scrollTo({ top: top + hold, behavior: "instant" }); }
-                    y = hold;
-                    z = zone(y);
-                } else {
-                    hold = null;
-                    from = y;
-                }
+                    z = zone(hold);
+                } else { hold = null; z = zone(y); }
             }
             now = z;
-            place = y;
-            var seenAt = turned && hold === null && push.touching() ? edge : y;
-            slides.forEach(function (s, n) { s.style.translate = extra[n] ? "0 " + -Math.max(0, Math.min(extra[n], seenAt - at[n])) + "px" : ""; });
             z = Math.max(0, Math.min(slides.length - 1, z));
             if (z !== aim) { go(z); }
         };
-        // lift: where the page comes to rest when the finger leaves the glass, if not where it is.
-        window.addEventListener("touchend", function () {
-            if (lift !== null && hold === null && !push.touching()) { stop(lift); follow(); }
-            lift = null;
-        }, { passive: true });
-        var held = function () { var y = window.scrollY - start(); return y > -3 && y < at[at.length - 1] + extra[extra.length - 1] + rest + 3; };
-        // Brings up slide i: the page moves to the place that belongs to it.
-        var turn = function (i, behavior) {
+        var held = function () { var y = window.scrollY - start(); return pinned && y > -3 && y < at(slides.length - 1) + rest + 3; };
+
+        // Brings up slide i; away: the reader comes from elsewhere on the page.
+        var turn = function (i, behavior, away) {
+            if (!pinned) {
+                go(i, behavior);
+                if (away) { section.scrollIntoView({ behavior: behavior || "auto" }); }
+                return;
+            }
             hold = null;
             var still = held();
-            if (still) { go(i, behavior); }
-            window.scrollTo({ top: start() + at[i], behavior: still || behavior === "instant" ? "instant" : "auto" });
+            if (still || behavior === "instant") { go(i, behavior); }
+            window.scrollTo({ top: start() + at(i), behavior: still || behavior === "instant" ? "instant" : "auto" });
         };
-        var size = "";
+
         var measure = function () {
-            // On a phone the address bar coming and going changes only the window's height.
-            var now = [window.innerWidth, window.innerWidth > 860 && window.innerHeight].concat(slides.map(function (s) { return s.offsetHeight; })).join();
-            if (now === size) { return; }
-            var still = size && held();
+            // A new width moves everything above the section, so where the reader was is what counts, not where the page is now.
+            var was = pinned, still = held() || here && track.clientWidth !== wide;
             hold = null;
-            section.classList.remove("is-pinned", "is-tight", "is-long");
-            section.style.height = "100lvh";
-            var bars = section.offsetHeight;
-            section.style.height = "100svh";
-            bars -= section.offsetHeight;
-            var room = section.offsetHeight - header.offsetHeight;
-            section.style.height = "";
-            if (inner.offsetHeight > room) { section.classList.add("is-tight"); }
-            var long = inner.offsetHeight > room;
-            if (long) { section.classList.replace("is-tight", "is-long"); }
-            section.style.setProperty("--header", header.offsetHeight + "px");
-            section.style.setProperty("--head", Math.round(bar.getBoundingClientRect().top - section.getBoundingClientRect().top) + "px");
-            section.classList.add("is-pinned");
-            var pad = getComputedStyle(track), space = track.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom) - bars; // what shows while the phone's browser bars are there
-            step = Math.round(room * (window.innerWidth > 860 ? 0.75 : 0.5));
-            rest = Math.round(room * 0.5);
-            var sum = rest;
-            slides.forEach(function (s, n) {
-                extra[n] = long ? Math.max(0, s.offsetHeight - Math.floor(space)) : 0;
-                at[n] = sum;
-                sum += extra[n] + step;
-            });
-            section.style.setProperty("--travel", sum - step + rest + "px");
-            size = [window.innerWidth, window.innerWidth > 860 && window.innerHeight].concat(slides.map(function (s) { return s.offsetHeight; })).join();
-            go(index, "instant");
-            if (still) { window.scrollTo({ top: start() + at[index], behavior: "instant" }); }
+            section.classList.remove("is-pinned", "is-tight", "is-low");
+            head = 0;
+            pinned = mouse.matches;
+            if (pinned) {
+                var room = window.innerHeight - header.offsetHeight;
+                if (inner.offsetHeight > room) { section.classList.add("is-tight"); }
+                if (inner.offsetHeight > room) { section.classList.add("is-low"); }
+                if (inner.offsetHeight > room) {
+                    head = Math.round(section.querySelector(".tabs-row").getBoundingClientRect().top - section.getBoundingClientRect().top);
+                }
+                pinned = inner.offsetHeight - head <= room;
+                if (!pinned) { section.classList.remove("is-tight", "is-low"); head = 0; }
+                step = Math.round(room * 0.75);
+                rest = Math.round(room * 0.5);
+                section.style.setProperty("--header", header.offsetHeight + "px");
+                section.style.setProperty("--head", head + "px");
+                section.style.setProperty("--travel", at(slides.length - 1) + rest + "px");
+            }
+            section.classList.toggle("is-pinned", pinned);
+            wide = track.clientWidth;
+            if (pinned || was || ready) {
+                go(aim, "instant");
+                if (still && (pinned || was)) { window.scrollTo({ top: start() + (pinned ? at(aim) : 0), behavior: "instant" }); }
+            }
+            mark(aim);
+            ready = true;
+            now = pinned ? zone(window.scrollY - start()) : -1;
             follow();
         };
+        var settled;
         track.addEventListener("scroll", function () {
-            // Moving to a button below the window's edge with the keyboard scrolls the page instead.
-            if (track.scrollTop) { var down = track.scrollTop; track.scrollTop = 0; window.scrollBy({ top: down, behavior: "instant" }); }
+            // The window has just changed and the slides are not in place yet.
+            if (track.clientWidth !== wide) { return; }
             var n = nearest();
             if (n !== index) { mark(n); }
+            if (!pinned) { aim = n; return; }
             // Slid by hand: the page moves along, unseen, so that scrolling goes on from this slide.
             clearTimeout(settled);
             settled = setTimeout(function () {
                 var to = nearest();
                 if (to === aim || !held()) { return; }
                 hold = null;
-                now = to;
-                window.scrollTo({ top: start() + at[to] + (to < aim ? extra[to] : 0), behavior: "instant" });
-                aim = to;
+                now = aim = to;
+                window.scrollTo({ top: start() + at(to), behavior: "instant" });
             }, 150);
         }, { passive: true });
         arrows.forEach(function (b) { b.addEventListener("click", function () { turn(Math.max(0, Math.min(slides.length - 1, index + Number(b.dataset.step)))); }); });
         window.addEventListener("scroll", follow, { passive: true });
-        window.addEventListener("resize", measure);
         measure();
-        mark(0);
-        now = zone(window.scrollY - start());
-        follow();
-        var watch = new ResizeObserver(measure);
-        slides.forEach(function (s) { watch.observe(s); });
-        sliders.push({ section: section, slides: slides, tabs: tabs, turn: turn });
+        // On a phone the browser's bars coming and going change only the window's height, which matters to nothing here.
+        var size = window.innerWidth + "x" + window.innerHeight;
+        var resized = function () {
+            var next = window.innerWidth + "x" + (mouse.matches ? window.innerHeight : 0);
+            if (next !== size) { size = next; measure(); }
+        };
+        window.addEventListener("resize", resized);
+        mouse.addEventListener("change", measure);
+        // Fonts and pictures may change how tall the slides are.
+        var tall = 0;
+        new ResizeObserver(function () {
+            var h = Math.max.apply(null, slides.map(function (s) { return s.offsetHeight; }));
+            if (mouse.matches && h !== tall) { tall = h; measure(); }
+        }).observe(track);
+        sliders.push({ section: section, names: names, turn: turn });
     });
     if (!sliders.length) { return; }
 
     var open = function (id, link) {
         if (openDrawer(id)) { return true; }
         return sliders.some(function (s) {
-            var i = s.slides.findIndex(function (el) { return el.id === id; });
+            var i = s.names.indexOf(id);
             if (i < 0) { return false; }
-            s.turn(i, link ? "auto" : "instant");
+            s.turn(i, link ? "auto" : "instant", !link || !s.section.contains(link));
             return true;
         });
     };
@@ -448,7 +422,11 @@ var push = (function () {
         };
         arrive();
         // The browser makes its own jump to the address once everything has loaded; on a reload it goes back to where the reader was.
-        if (performance.getEntriesByType("navigation")[0].type === "navigate") { window.addEventListener("load", function () { setTimeout(arrive, 60); }); }
+        if (performance.getEntriesByType("navigation")[0].type === "navigate") { 
+            // Without an animation, which would go on past the place set here.
+            document.documentElement.style.scrollBehavior = "auto";
+            window.addEventListener("load", function () { setTimeout(function () { arrive(); document.documentElement.style.scrollBehavior = ""; }, 60); });
+        }
     }
     window.addEventListener("hashchange", function () { open(location.hash.slice(1)); });
 })();
