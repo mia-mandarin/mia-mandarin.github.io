@@ -107,12 +107,12 @@ playlists:
     list: "PLyJnr8GbPbRcS0gEHm7EX-pYlXdqp03vD"
     spines: ["i u ü", "e", "Third tone 1", "Third tone 2", "Neutral tone", "不"]
     tracks:
-      - ["JvtEP5Yjf8w", "i, u and ü", ""]
-      - ["UC4M1gxxaVs", "How to pronounce e", ""]
-      - ["SB6G_PvkSm8", "Third tone, part 1: nǐ hǎo", ""]
-      - ["Z0Z_d7UxxQc", "Third tone, part 2", ""]
-      - ["8cVJQnjIa0I", "The neutral tone", ""]
-      - ["1KA_3DZFS3M", "How to pronounce 不", ""]
+      - ["JvtEP5Yjf8w", "i, u and ü", "1:20"]
+      - ["UC4M1gxxaVs", "How to pronounce e", "1:17"]
+      - ["SB6G_PvkSm8", "Third tone, part 1: nǐ hǎo", "1:40"]
+      - ["Z0Z_d7UxxQc", "Third tone, part 2", "1:21"]
+      - ["8cVJQnjIa0I", "The neutral tone", "1:55"]
+      - ["1KA_3DZFS3M", "How to pronounce 不", "2:19"]
   - id: "scratch"
     title: "Chinese from Scratch"
     color: "pine"
@@ -151,36 +151,36 @@ playlists:
     spines: ["白 × 6", "打", "包", "白", "爱", "发", "开"]
     tracks:
       - ["29wqSRKNClg", "白: six meanings beyond white", "9:09", "wide"]
-      - ["xi0vdIX90kQ", "打", ""]
-      - ["WJeTXaj4r4M", "包", ""]
-      - ["40nUQ3Nb2bY", "白", ""]
-      - ["OGmtHM1MEWQ", "爱", ""]
-      - ["ATvUPzoFoHo", "发", ""]
-      - ["x6emAcbEU4Y", "开", ""]
+      - ["xi0vdIX90kQ", "打", "2:59"]
+      - ["WJeTXaj4r4M", "包", "3:00"]
+      - ["40nUQ3Nb2bY", "白", "2:59"]
+      - ["OGmtHM1MEWQ", "爱", "2:46"]
+      - ["ATvUPzoFoHo", "发", "2:55"]
+      - ["x6emAcbEU4Y", "开", "2:50"]
   - id: "particles"
     title: "Sentence-Final Particles"
     color: "violet"
     list: "PLyJnr8GbPbRdidr8IWDIiFUyXd0YhLOtw"
     spines: ["吧", "呢", "吗", "啊", "了", "的"]
     tracks:
-      - ["X9J2ET8QxpY", "4 ways to use 吧", ""]
-      - ["RVw7IvxQkUc", "6 ways to use 呢", ""]
-      - ["fGofSvCOlSs", "How to answer 吗 questions", ""]
-      - ["eQbAQtUr_20", "What 啊 adds to a sentence", ""]
-      - ["V_JBw_Wa_Sw", "10 useful phrases with 了", ""]
-      - ["3VDmtQsMLR4", "的 at the end of a sentence", ""]
+      - ["X9J2ET8QxpY", "4 ways to use 吧", "0:39"]
+      - ["RVw7IvxQkUc", "6 ways to use 呢", "0:49"]
+      - ["fGofSvCOlSs", "How to answer 吗 questions", "1:02"]
+      - ["eQbAQtUr_20", "What 啊 adds to a sentence", "2:05"]
+      - ["V_JBw_Wa_Sw", "10 useful phrases with 了", "0:36"]
+      - ["3VDmtQsMLR4", "的 at the end of a sentence", "1:27"]
   - id: "idioms"
     title: "Animal Idioms"
     color: "olive"
     list: "PLFcBntdu5-GY"
     spines: ["画蛇添足", "守株待兔", "井底之蛙", "叶公好龙", "狐假虎威", "画龙点睛"]
     tracks:
-      - ["RKqafcvlwS0", "画蛇添足: don't overdo it", ""]
-      - ["z_aLYMbxa4o", "守株待兔: don't just wait for luck", ""]
-      - ["r2MteE3O6zY", "井底之蛙: don't be narrow-minded", ""]
-      - ["N6MRKJqc-a0", "叶公好龙: do you really like it?", ""]
-      - ["xSsJQcFWx8U", "狐假虎威: borrowed power", ""]
-      - ["gWdBVQkf4t8", "画龙点睛: the finishing touch", ""]
+      - ["RKqafcvlwS0", "画蛇添足: don't overdo it", "1:44"]
+      - ["z_aLYMbxa4o", "守株待兔: don't just wait for luck", "1:46"]
+      - ["r2MteE3O6zY", "井底之蛙: don't be narrow-minded", "2:14"]
+      - ["N6MRKJqc-a0", "叶公好龙: do you really like it?", "2:21"]
+      - ["xSsJQcFWx8U", "狐假虎威: borrowed power", "2:34"]
+      - ["gWdBVQkf4t8", "画龙点睛: the finishing touch", "2:09"]
 
 # Tools on the homepage. Tools without a "url" show as coming soon; "guide" and "needs" are for downloads.
 homepage_tools:
@@ -202,6 +202,7 @@ homepage_tools:
     image: "/images/tools/miaspeak.jpg"
     url: "/miaspeak/"
     cta: "Open MiaSpeak"
+    promise: ["Your recordings stay on your device.", "No audio is uploaded."]
     features:
       - "Scores and advice for every syllable"
       - "Your pitch drawn against the target tone"

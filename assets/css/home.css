@@ -181,6 +181,9 @@
 
 /* Tools */
 .tools { background: var(--sand); }
+.slide-text > .promise { display: flex; gap: 0.7rem; margin-top: 1.4rem; font-size: 1rem; }
+.promise b { color: var(--ink); }
+.promise svg { flex: none; width: 1.35rem; height: 1.35rem; margin-top: 0.1rem; color: var(--accent); }
 .features { list-style: none; margin-top: 1.4rem; }
 .features li { position: relative; padding: 0.35rem 0 0.35rem 1.4rem; }
 .features li::before { content: ""; position: absolute; left: 0; top: 1.12em; width: 0.7rem; height: 1px; background: var(--accent); }
