@@ -200,6 +200,49 @@ var openDrawer = (function () {
     };
 })();
 
+// Tells scrolling by hand from momentum. Browsers do not say which it is: with a finger on the glass it shows,
+// with a trackpad or wheel momentum is a run of events that keeps getting weaker.
+var push = (function () {
+    var PAUSE = 120, SPAN = 120;
+    var wheel = [], from = 0, first = 0, finger = false, glide = false, free = true;
+    // Strength of a typical event between two moments. Events often arrive in bunches, so their sum would mislead.
+    var strength = function (a, b) {
+        var d = wheel.filter(function (e) { return e.t > a && e.t <= b; }).map(function (e) { return e.d; }).sort(function (x, y) { return x - y; });
+        return d.length ? d[d.length >> 1] : 0;
+    };
+    window.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) { return; }
+        var t = performance.now(), last = wheel[wheel.length - 1];
+        // A new push: after a pause, or the other way.
+        if (!last || t - last.t > PAUSE || Math.sign(e.deltaY) !== last.way) { wheel = []; from = 0; free = true; }
+        wheel.push({ t: t, d: Math.abs(e.deltaY), way: Math.sign(e.deltaY) });
+        wheel = wheel.filter(function (w) { return t - w.t <= 2 * SPAN; });
+        glide = false;
+        // Still scrolling: no weaker than a moment ago, or than when the page was stopped.
+        if (!free && t - from > SPAN) {
+            var recent = strength(t - SPAN, t);
+            first = first || recent;
+            free = t - from > 2 * SPAN && recent >= 5 && recent >= 0.95 * strength(t - 2 * SPAN, t - SPAN) || t - from > 400 && recent >= 0.9 * first;
+        }
+    }, { passive: true });
+    window.addEventListener("touchstart", function () { finger = true; glide = false; wheel = []; free = true; }, { passive: true });
+    window.addEventListener("touchmove", function () { glide = true; }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function (name) { window.addEventListener(name, function (e) { finger = e.touches.length > 0; }, { passive: true }); });
+    // Links, tabs and keys may go as far as they like.
+    ["click", "keydown"].forEach(function (name) { window.addEventListener(name, function () { glide = false; wheel = []; free = true; }, true); });
+    return {
+        // Is the page moving because of a wheel, a trackpad or a finger that has let go?
+        carried: function () {
+            var last = wheel[wheel.length - 1];
+            return !finger && (glide || !!last && performance.now() - last.t <= PAUSE);
+        },
+        touching: function () { return finger; },
+        // After wait(): true until there is a new push, or the same one goes on by hand.
+        waiting: function () { return !free && this.carried(); },
+        wait: function () { from = performance.now(); first = 0; free = false; }
+    };
+})();
+
 // Sideways sections: tabs, arrows and links from anywhere on the page bring the right slide into view.
 // The section holds still while scrolling the page goes through its slides, so none is passed over.
 (function () {
@@ -214,7 +257,7 @@ var openDrawer = (function () {
         var header = document.querySelector(".site-header");
         // index: the slide in view. aim: the one being moved to. at[i]: how far down the section slide i begins.
         // extra[i]: how much of slide i does not fit the window.
-        // rest: scrolling the first and last slides take in before the page moves on, so a strong push does not carry past them.
+        // rest: the scrolling it takes to leave the section from its first or last slide.
         var index = 0, aim = 0, step = 0, rest = 0, at = [], extra = [], settled;
         var mark = function (i) {
             index = i;
@@ -234,15 +277,46 @@ var openDrawer = (function () {
             return slides.reduce(function (best, s, n) { return Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x) ? n : best; }, 0);
         };
         var start = function () { return section.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(inner).top); };
+        // Which slide belongs to place y: -1 above the section, slides.length below it.
+        var zone = function (y) {
+            var last = slides.length - 1, i = 0;
+            if (y < -1) { return -1; }
+            if (y > at[last] + extra[last] + rest + 1) { return last + 1; }
+            while (i < last && y >= at[i + 1] - step / 2) { i++; }
+            return i;
+        };
+        // Momentum goes no further than the next slide: there the page is held until the reader scrolls again or keeps scrolling.
+        // Inside the section the page's own position is not visible, so putting it back does not show.
+        // turned: the finger on the glass has already brought a new slide, so letting go brings no other.
+        var now = -1, hold = null, turned = false;
+        window.addEventListener("touchstart", function () { turned = false; }, { passive: true });
         var follow = function () {
-            var y = window.scrollY - start(), i = 0;
-            while (i < slides.length - 1 && y >= at[i + 1] - step / 2) { i++; }
+            var top = start(), y = window.scrollY - top, z = zone(y);
+            if (hold === null && z !== now && push.carried()) {
+                z = turned ? now : now + Math.sign(z - now);
+                if (z >= 0 && z < slides.length) { hold = at[z] + (z < now ? extra[z] : 0); push.wait(); }
+            }
+            if (z !== now && push.touching()) { turned = true; }
+            if (hold === null && turned && z === now && z >= 0 && z < slides.length && push.carried()) {
+                hold = Math.max(at[z], Math.min(at[z] + extra[z], y));
+                push.wait();
+            }
+            if (hold !== null) {
+                if (push.waiting()) {
+                    z = zone(hold);
+                    if (Math.abs(y - hold) > 1) { window.scrollTo({ top: top + hold, behavior: "instant" }); }
+                    y = hold;
+                } else { hold = null; }
+            }
+            now = z;
             slides.forEach(function (s, n) { s.style.translate = extra[n] ? "0 " + -Math.max(0, Math.min(extra[n], y - at[n])) + "px" : ""; });
-            if (i !== aim) { go(i); }
+            z = Math.max(0, Math.min(slides.length - 1, z));
+            if (z !== aim) { go(z); }
         };
         var held = function () { var y = window.scrollY - start(); return y > -3 && y < at[at.length - 1] + extra[extra.length - 1] + rest + 3; };
         // Brings up slide i: the page moves to the place that belongs to it.
         var turn = function (i, behavior) {
+            hold = null;
             var still = held();
             if (still) { go(i, behavior); }
             window.scrollTo({ top: start() + at[i], behavior: still || behavior === "instant" ? "instant" : "auto" });
@@ -253,6 +327,7 @@ var openDrawer = (function () {
             var now = [window.innerWidth, window.innerWidth > 860 && window.innerHeight].concat(slides.map(function (s) { return s.offsetHeight; })).join();
             if (now === size) { return; }
             var still = size && held();
+            hold = null;
             section.classList.remove("is-pinned", "is-tight", "is-long");
             section.style.height = "100svh";
             var room = section.offsetHeight - header.offsetHeight;
@@ -265,7 +340,7 @@ var openDrawer = (function () {
             section.classList.add("is-pinned");
             var pad = getComputedStyle(track), space = track.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
             step = Math.round(room * (window.innerWidth > 860 ? 0.75 : 0.5));
-            rest = Math.round(room * 0.75);
+            rest = Math.round(room * 0.5);
             var sum = rest;
             slides.forEach(function (s, n) {
                 extra[n] = long ? Math.max(0, s.offsetHeight - Math.floor(space)) : 0;
@@ -288,6 +363,8 @@ var openDrawer = (function () {
             settled = setTimeout(function () {
                 var to = nearest();
                 if (to === aim || !held()) { return; }
+                hold = null;
+                now = to;
                 window.scrollTo({ top: start() + at[to] + (to < aim ? extra[to] : 0), behavior: "instant" });
                 aim = to;
             }, 150);
@@ -297,6 +374,7 @@ var openDrawer = (function () {
         window.addEventListener("resize", measure);
         measure();
         mark(0);
+        now = zone(window.scrollY - start());
         follow();
         var watch = new ResizeObserver(measure);
         slides.forEach(function (s) { watch.observe(s); });
