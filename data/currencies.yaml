@@ -1,4 +1,0 @@
-# Currencies offered in the price switch besides those the booking system supplies (CAD, USD, EUR, GBP).
-# The page asks this address for the day's rates when a visitor picks one of them.
-source: "https://api.frankfurter.dev/v1/latest?base=CAD"
-extra: [AUD, BRL, CHF, CNY, CZK, DKK, HKD, IDR, ILS, INR, JPY, KRW, MXN, MYR, NOK, NZD, PHP, PLN, SEK, SGD, THB, ZAR]

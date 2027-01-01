@@ -201,6 +201,7 @@ var openDrawer = (function () {
 })();
 
 // Sideways sections: tabs, arrows and links from anywhere on the page bring the right slide into view.
+// The section holds still while scrolling the page goes through its slides, so none is passed over.
 (function () {
     var sliders = [];
     document.querySelectorAll(".slider").forEach(function (section) {
@@ -208,33 +209,96 @@ var openDrawer = (function () {
         var slides = Array.from(track.children);
         var tabs = Array.from(section.querySelectorAll(".tabs a"));
         var arrows = section.querySelectorAll("[data-step]");
-        var index = 0;
-        var fit = function () {
-            track.style.height = window.innerWidth <= 860 ? slides[index].offsetHeight + parseFloat(getComputedStyle(track).paddingTop) + 24 + "px" : "";
-        };
+        var inner = section.querySelector(".slider-in");
+        var bar = section.querySelector(".tabs-row");
+        var header = document.querySelector(".site-header");
+        // index: the slide in view. aim: the one being moved to. at[i]: how far down the section slide i begins.
+        // extra[i]: how much of slide i does not fit the window.
+        var index = 0, aim = 0, step = 0, at = [], extra = [], settled;
         var mark = function (i) {
             index = i;
             slides.forEach(function (s, n) { s.classList.toggle("is-current", n === i); s.inert = n !== i; });
             tabs.forEach(function (t, n) { if (n === i) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); } });
             arrows[0].disabled = i === 0;
             arrows[1].disabled = i === slides.length - 1;
-            var bar = tabs[i].parentElement;
-            bar.scrollTo({ left: tabs[i].offsetLeft - bar.offsetLeft - 24, behavior: "smooth" });
-            fit();
+            var row = tabs[i].parentElement;
+            row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - 24, behavior: "smooth" });
         };
         var go = function (i, behavior) {
+            aim = i;
             track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: behavior || "auto" });
         };
         var nearest = function () {
             var x = track.scrollLeft + slides[0].offsetLeft;
             return slides.reduce(function (best, s, n) { return Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x) ? n : best; }, 0);
         };
-        track.addEventListener("scroll", function () { var n = nearest(); if (n !== index) { mark(n); } }, { passive: true });
-        arrows.forEach(function (b) { b.addEventListener("click", function () { go(Math.max(0, Math.min(slides.length - 1, index + Number(b.dataset.step)))); }); });
-        window.addEventListener("resize", function () { go(index, "instant"); fit(); });
-        new ResizeObserver(fit).observe(slides[0]);
+        var start = function () { return section.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(inner).top); };
+        var follow = function () {
+            var y = window.scrollY - start(), i = 0;
+            while (i < slides.length - 1 && y >= at[i + 1] - step / 2) { i++; }
+            slides.forEach(function (s, n) { s.style.translate = extra[n] ? "0 " + -Math.max(0, Math.min(extra[n], y - at[n])) + "px" : ""; });
+            if (i !== aim) { go(i); }
+        };
+        var held = function () { var y = window.scrollY - start(); return y > -3 && y < at[at.length - 1] + extra[extra.length - 1] + 3; };
+        // Brings up slide i: the page moves to the place that belongs to it.
+        var turn = function (i, behavior) {
+            var still = held();
+            if (still) { go(i, behavior); }
+            window.scrollTo({ top: start() + at[i], behavior: still || behavior === "instant" ? "instant" : "auto" });
+        };
+        var size = "";
+        var measure = function () {
+            // On a phone the address bar coming and going changes only the window's height.
+            var now = [window.innerWidth, window.innerWidth > 860 && window.innerHeight].concat(slides.map(function (s) { return s.offsetHeight; })).join();
+            if (now === size) { return; }
+            var still = size && held();
+            section.classList.remove("is-pinned", "is-tight", "is-long");
+            section.style.height = "100svh";
+            var room = section.offsetHeight - header.offsetHeight;
+            section.style.height = "";
+            if (inner.offsetHeight > room) { section.classList.add("is-tight"); }
+            var long = inner.offsetHeight > room;
+            if (long) { section.classList.replace("is-tight", "is-long"); }
+            section.style.setProperty("--header", header.offsetHeight + "px");
+            section.style.setProperty("--head", Math.round(bar.getBoundingClientRect().top - section.getBoundingClientRect().top) + "px");
+            section.classList.add("is-pinned");
+            var pad = getComputedStyle(track), space = track.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+            step = Math.round(room * (window.innerWidth > 860 ? 0.75 : 0.5));
+            var sum = 0;
+            slides.forEach(function (s, n) {
+                extra[n] = long ? Math.max(0, s.offsetHeight - Math.floor(space)) : 0;
+                at[n] = sum;
+                sum += extra[n] + step;
+            });
+            section.style.setProperty("--travel", sum - step + "px");
+            size = [window.innerWidth, window.innerWidth > 860 && window.innerHeight].concat(slides.map(function (s) { return s.offsetHeight; })).join();
+            go(index, "instant");
+            if (still) { window.scrollTo({ top: start() + at[index], behavior: "instant" }); }
+            follow();
+        };
+        track.addEventListener("scroll", function () {
+            // Moving to a button below the window's edge with the keyboard scrolls the page instead.
+            if (track.scrollTop) { var down = track.scrollTop; track.scrollTop = 0; window.scrollBy({ top: down, behavior: "instant" }); }
+            var n = nearest();
+            if (n !== index) { mark(n); }
+            // Slid by hand: the page moves along, unseen, so that scrolling goes on from this slide.
+            clearTimeout(settled);
+            settled = setTimeout(function () {
+                var to = nearest();
+                if (to === aim || !held()) { return; }
+                window.scrollTo({ top: start() + at[to] + (to < aim ? extra[to] : 0), behavior: "instant" });
+                aim = to;
+            }, 150);
+        }, { passive: true });
+        arrows.forEach(function (b) { b.addEventListener("click", function () { turn(Math.max(0, Math.min(slides.length - 1, index + Number(b.dataset.step)))); }); });
+        window.addEventListener("scroll", follow, { passive: true });
+        window.addEventListener("resize", measure);
+        measure();
         mark(0);
-        sliders.push({ section: section, slides: slides, tabs: tabs, go: go });
+        follow();
+        var watch = new ResizeObserver(measure);
+        slides.forEach(function (s) { watch.observe(s); });
+        sliders.push({ section: section, slides: slides, tabs: tabs, turn: turn });
     });
     if (!sliders.length) { return; }
 
@@ -243,10 +307,7 @@ var openDrawer = (function () {
         return sliders.some(function (s) {
             var i = s.slides.findIndex(function (el) { return el.id === id; });
             if (i < 0) { return false; }
-            var fromTab = link && s.tabs.indexOf(link) !== -1;
-            // From elsewhere on the page the section turns to its slide once it is in view.
-            if (!fromTab) { s.section.scrollIntoView(); }
-            setTimeout(function () { s.go(i); }, fromTab || !link ? 0 : 650);
+            s.turn(i, link ? "auto" : "instant");
             return true;
         });
     };
@@ -259,7 +320,15 @@ var openDrawer = (function () {
             try { history.replaceState(null, "", link.hash); } catch (err) {}
         }
     });
-    if (location.hash) { open(location.hash.slice(1)); }
+    if (location.hash) {
+        var arrive = function () {
+            var id = location.hash.slice(1), target = document.getElementById(id);
+            if (!open(id) && target) { target.scrollIntoView({ behavior: "instant" }); }
+        };
+        arrive();
+        // The browser makes its own jump to the address once everything has loaded; on a reload it goes back to where the reader was.
+        if (performance.getEntriesByType("navigation")[0].type === "navigate") { window.addEventListener("load", function () { setTimeout(arrive, 60); }); }
+    }
     window.addEventListener("hashchange", function () { open(location.hash.slice(1)); });
 })();
 

@@ -49,7 +49,6 @@ We share information only with the providers that run the service for us, and on
 - **Resend** delivers our service emails.
 - **[GoatCounter](https://www.goatcounter.com/help/privacy)** counts visits to our public pages. It receives the page address, the site you came from, and basic details of your browser and screen.
 - **GitHub Pages** hosts the public website, and the site loads fonts from Google Fonts.
-- **Frankfurter** supplies daily exchange rates. If you choose certain currencies on the lessons page, your browser asks it for the rates. We send it no account or lesson information.
 
 These providers may process information outside Canada, including in the United States. We may also disclose information when the law requires it.
 

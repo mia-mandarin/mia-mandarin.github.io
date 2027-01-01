@@ -5,9 +5,7 @@
     var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
     var apiBase = window.MIA_API_BASE || (local ? "http://localhost:8787" : "https://api.miazhao.com");
     var KEY = "mia_currency", EVENT = "mia-currency-change";
-    // The booking calendar only knows CAD and the currencies in PREFIX; any other choice is kept under SITE_KEY
-    // and the calendar shows Canadian dollars, which is what is charged.
-    var SITE_KEY = "mia_currency_site";
+    // The booking calendar and the student portal use the same key and event, so one choice holds everywhere.
     var PREFIX = { USD: "US$", EUR: "€", GBP: "£" };
 
     fetch(apiBase + "/api/public/config", { credentials: "include", headers: { "X-Requested-With": "mia-client" } }).then(function (res) {
@@ -16,25 +14,13 @@
     }).then(function (config) {
         var types = {};
         (config.lesson_types || []).forEach(function (t) { types[t.id] = t; });
-        var rates = {};
-        Object.keys(PREFIX).forEach(function (c) {
-            var r = (config.fx_rates || {})[c] || (c === "USD" && config.usd_rate);
-            if (typeof r === "number" && r > 0) { rates[c] = r; }
-        });
+        var rates = config.fx_rates || {};
+        var options = ["CAD"].concat(Object.keys(rates).filter(function (c) { return rates[c] > 0; }));
         var box = document.querySelector("[data-mia-currency-box]");
-        var options = ["CAD"].concat(Object.keys(rates));
-        if (box) { options = options.concat(box.dataset.currencies.split(" ").filter(function (c) { return !rates[c]; })); }
-        var failed = "";
-        // The day's rate for a currency the booking system does not supply. No older rate is ever shown in its place.
-        function withRate(c, done) {
-            if (c === "CAD" || rates[c]) { failed = ""; done(c); return; }
-            fetch(box.dataset.ratesUrl, { credentials: "omit", referrerPolicy: "no-referrer" }).then(function (res) { return res.json(); }).then(function (day) {
-                Object.keys(day.rates).forEach(function (k) { if (!rates[k] && day.rates[k] > 0) { rates[k] = day.rates[k]; } });
-            }).catch(function () {}).then(function () { failed = rates[c] ? "" : c; done(rates[c] ? c : "CAD"); });
-        }
-        var shown = "CAD", wanted = "CAD";
-        // Pages without the switch always show the price that is charged.
-        if (box) { try { var saved = localStorage.getItem(SITE_KEY) || localStorage.getItem(KEY); if (options.indexOf(saved) !== -1) { shown = rates[saved] ? saved : "CAD"; wanted = saved; } } catch (e) {} }
+        var shown = "CAD";
+        function use(c) { shown = options.indexOf(c) === -1 ? "CAD" : c; }
+        function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+        use(saved());
 
         function format(cents, currency) {
             var cur = String(currency || "CAD").toUpperCase();
@@ -61,40 +47,22 @@
                 (pricing.one_time || []).forEach(function (t) { if (t.min_qty <= qty && (!tier || t.min_qty > tier.min_qty)) { tier = t; } });
                 if (tier) { el.textContent = format(tier.unit_price_cents * (parts[2] === "total" ? qty : 1), tier.currency); }
             });
-            if (!box || options.length < 2) { return; }
-            box.hidden = false;
-            box.querySelector("[data-mia-currency-note]").textContent = failed ? "Today's " + failed + " rate is unavailable." : shown === "CAD" ? "" : "Approximate. You pay in Canadian dollars.";
-            box.querySelector("select").value = shown;
-        }
-        var announcing = false;
-        function choose(next, announce) {
-            shown = options.indexOf(next) === -1 ? "CAD" : next;
-            if (announce) {
-                var known = shown === "CAD" || !!PREFIX[shown];
-                try {
-                    localStorage.setItem(KEY, known ? shown : "CAD");
-                    if (known) { localStorage.removeItem(SITE_KEY); } else { localStorage.setItem(SITE_KEY, shown); }
-                } catch (e) {}
-                announcing = true;
-                window.dispatchEvent(new CustomEvent(EVENT, { detail: known ? shown : "CAD" }));
-                announcing = false;
-            }
-            render();
+            document.querySelectorAll("[data-mia-currency-note]").forEach(function (el) { el.textContent = shown === "CAD" ? "" : "Approximate. You pay in Canadian dollars."; });
+            if (box && options.length > 1) { box.hidden = false; box.querySelector("select").value = shown; }
         }
         if (box) {
             var select = box.querySelector("select");
             var names = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "currency" }) : null;
             options.forEach(function (c) { select.add(new Option(names ? c + " – " + names.of(c) : c, c)); });
             select.addEventListener("change", function () {
-                var picked = select.value;
-                withRate(picked, function (c) { if (select.value === picked) { choose(c, !failed); } });
+                try { localStorage.setItem(KEY, select.value); } catch (e) {}
+                window.dispatchEvent(new CustomEvent(EVENT, { detail: select.value }));
             });
-            // The booking calendar has its own switch; both follow each other.
-            window.addEventListener(EVENT, function (e) { if (!announcing && e.detail) { try { localStorage.removeItem(SITE_KEY); } catch (x) {} choose(e.detail, false); } });
-            window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === SITE_KEY) { try { withRate(localStorage.getItem(SITE_KEY) || localStorage.getItem(KEY) || "CAD", function (c) { choose(c, false); }); } catch (x) {} } });
         }
+        window.addEventListener(EVENT, function (e) { use(e.detail); render(); });
+        // Chosen in another tab.
+        window.addEventListener("storage", function (e) { if (e.key === KEY) { use(saved()); render(); } });
         render();
-        if (wanted !== shown) { withRate(wanted, function (c) { choose(c, false); }); }
         document.querySelectorAll("[data-mia-setting]").forEach(function (el) {
             var v = config[el.dataset.miaSetting];
             if (typeof v === "number") { el.textContent = String(v); }

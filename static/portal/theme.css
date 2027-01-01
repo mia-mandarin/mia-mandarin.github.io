@@ -13,7 +13,7 @@
 .card, .credit-card { box-shadow: none; }
 .tag, .badge, .price .save, .chat-day { border-radius: 3px; }
 .badge { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.cur-switch, .cur-switch button { border-radius: 4px; }
+.cur-switch { border-radius: 4px; }
 .btn { font-weight: 600; }
 .btn-primary:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
 .cal-day { font-weight: 600; }
