@@ -214,7 +214,8 @@ var openDrawer = (function () {
         var header = document.querySelector(".site-header");
         // index: the slide in view. aim: the one being moved to. at[i]: how far down the section slide i begins.
         // extra[i]: how much of slide i does not fit the window.
-        var index = 0, aim = 0, step = 0, at = [], extra = [], settled;
+        // rest: scrolling the first and last slides take in before the page moves on, so a strong push does not carry past them.
+        var index = 0, aim = 0, step = 0, rest = 0, at = [], extra = [], settled;
         var mark = function (i) {
             index = i;
             slides.forEach(function (s, n) { s.classList.toggle("is-current", n === i); s.inert = n !== i; });
@@ -239,7 +240,7 @@ var openDrawer = (function () {
             slides.forEach(function (s, n) { s.style.translate = extra[n] ? "0 " + -Math.max(0, Math.min(extra[n], y - at[n])) + "px" : ""; });
             if (i !== aim) { go(i); }
         };
-        var held = function () { var y = window.scrollY - start(); return y > -3 && y < at[at.length - 1] + extra[extra.length - 1] + 3; };
+        var held = function () { var y = window.scrollY - start(); return y > -3 && y < at[at.length - 1] + extra[extra.length - 1] + rest + 3; };
         // Brings up slide i: the page moves to the place that belongs to it.
         var turn = function (i, behavior) {
             var still = held();
@@ -264,13 +265,14 @@ var openDrawer = (function () {
             section.classList.add("is-pinned");
             var pad = getComputedStyle(track), space = track.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
             step = Math.round(room * (window.innerWidth > 860 ? 0.75 : 0.5));
-            var sum = 0;
+            rest = Math.round(room * 0.75);
+            var sum = rest;
             slides.forEach(function (s, n) {
                 extra[n] = long ? Math.max(0, s.offsetHeight - Math.floor(space)) : 0;
                 at[n] = sum;
                 sum += extra[n] + step;
             });
-            section.style.setProperty("--travel", sum - step + "px");
+            section.style.setProperty("--travel", sum - step + rest + "px");
             size = [window.innerWidth, window.innerWidth > 860 && window.innerHeight].concat(slides.map(function (s) { return s.offsetHeight; })).join();
             go(index, "instant");
             if (still) { window.scrollTo({ top: start() + at[index], behavior: "instant" }); }
