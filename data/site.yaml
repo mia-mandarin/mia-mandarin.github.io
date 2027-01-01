@@ -202,7 +202,7 @@ homepage_tools:
     image: "/images/tools/miaspeak.jpg"
     url: "/miaspeak/"
     cta: "Open MiaSpeak"
-    promise: ["Your recordings stay on your device.", "No audio is uploaded."]
+    promise: ["Your recordings stay on your device.", "No audio is uploaded.", "Only the phrase and measurements such as pitch and timing are sent for scoring."]
     features:
       - "Scores and advice for every syllable"
       - "Your pitch drawn against the target tone"
